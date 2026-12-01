@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-17
+last_updated: 2026-11-30
 tags: ai-agents, agentic-workflow, kubernetes, mcp, agent-platforms
 canonical_path: agent-infra/README.md
 ---
@@ -201,18 +201,30 @@ own-scheduler sandbox routes. It speaks A2A, MCP, and gRPC.
 
 <a href="https://github.com/volcano-sh/agentcube">`AgentCube`</a>
 
-AgentCube is part of the Volcano ecosystem, providing agent orchestration
-capabilities on Kubernetes with a focus on batch workloads and resource
-management.
+AgentCube is a Volcano community project for stateful agent sessions and code
+interpreter workloads on Kubernetes. Its first official release, v0.1.0, was
+published on 2026-04-17. It focuses on session routing and sandbox lifecycle,
+not on batch scheduling itself.
 
 **Key Features:**
 
-- Integration with Volcano scheduling
-- Batch agent execution
-- GPU-aware agent scheduling
-- Queue-based agent management
+- `AgentRuntime` for conversational agents and `CodeInterpreter` for bounded
+  code execution
+- Session-affine Router and Workload Manager for sandbox lifecycle and garbage
+  collection
+- Warm-pool claims for `CodeInterpreter`, using upstream Agent Sandbox
+  `SandboxTemplate` and `SandboxClaim`
+- PicoD runtime daemon with code/file APIs and short-lived Router-issued JWTs
+- Redis / Valkey session state, Python SDK, LangChain integration, and Dify
+  plugin
 
-**Maintained by**: Volcano community (CNCF Graduated project)
+**Status**: v0.1.0 is the first official release; APIs are still evolving.
+Volcano's CNCF status applies to the parent project and should not be read as
+an independent maturity assessment of AgentCube.
+
+See the
+[Kubernetes v1.38 Agent execution environment briefing](../docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+for how AgentCube fits alongside Dynamic Containers and other sandbox models.
 
 ### Volcano Kthena
 
@@ -460,6 +472,7 @@ per-project notes:
 | [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) | Sandbox service | Kubernetes provider is its own `BatchSandbox` (default) or SIG agent-sandbox; Docker runtime also supported | RuntimeClass: gVisor / Kata / Firecracker | 1.3.0-rc.1 |
 | [openkruise/agents](https://github.com/openkruise/agents) | Sandbox primitive + data plane | `agents.kruise.io` CRDs plus an E2B-compatible API | RuntimeClass | v0.6.0 |
 | [agent-substrate/substrate](https://github.com/agent-substrate/substrate) | Actor runtime | `WorkerPool` / `SandboxConfig` CRDs; actor state in its own control plane + PostgreSQL | One gVisor (default) or Kata + Cloud Hypervisor microVM per running actor | v1.0.0 |
+| [volcano-sh/agentcube](https://github.com/volcano-sh/agentcube) | Agent session and sandbox platform | `AgentRuntime` / `CodeInterpreter`; session Router; reuses Agent Sandbox claims for CodeInterpreter warm pools | Sandbox runtime selected by workload template; microVM-oriented examples | v0.1.0 (2026-04-17) |
 | [kagent](https://github.com/kagent-dev/kagent) | Agent orchestration | `Agent` / `Harness` CRDs; execution delegated to Substrate | Inherits Substrate | v1.0.1 |
 | [google/ax](https://github.com/google/ax) | Agent orchestration | Runs on Substrate; own `ax-server` + PostgreSQL; `ax.io/v1alpha1` via the `ax` CLI, not CRDs | Inherits Substrate | v0.3.1 |
 | [CubeSandbox](https://github.com/TencentCloud/CubeSandbox) | Sandbox service | Own scheduler (CubeMaster); Kubernetes deployment in preview since v0.6 | One KVM microVM (RustVMM) per sandbox | v0.8.0 |
@@ -544,7 +557,8 @@ runtimes:
 | Layer | Candidate Projects | Primary Role | Selection Notes |
 | ----- | ------------------ | ------------ | --------------- |
 | Agent-facing sandbox platform | [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox), [CubeSandbox](https://github.com/TencentCloud/CubeSandbox), [E2B](https://github.com/e2b-dev/e2b), [Daytona](https://github.com/daytonaio/daytona), [Sandbox0](https://github.com/sandbox0-ai/sandbox0) | SDK/API, sandbox lifecycle, command/file/browser execution, templates | Use OpenSandbox as the broad self-hosted default; evaluate CubeSandbox for high-density E2B-compatible microVM pools. Daytona's production code went closed-source on 2026-06-11; the public repo is archived at v0.190.0 and receives no further fixes. |
-| Kubernetes lifecycle API | [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox), [agent-sandbox/agent-sandbox](https://github.com/agent-sandbox/agent-sandbox), [volcano-sh/agentcube](https://github.com/volcano-sh/agentcube) | CRD/controller, warm pools, stable sandbox identity, scheduling hooks | `kubernetes-sigs/agent-sandbox` is the neutral K8s API layer; `agent-sandbox/agent-sandbox` adds REST/MCP and E2B compatibility; AgentCube is still proposal/early design. |
+| Kubernetes lifecycle API | [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox), [agent-sandbox/agent-sandbox](https://github.com/agent-sandbox/agent-sandbox) | CRD/controller, warm pools, stable sandbox identity, scheduling hooks | `kubernetes-sigs/agent-sandbox` is the neutral K8s API layer; `agent-sandbox/agent-sandbox` adds REST/MCP and E2B compatibility. |
+| Agent session and sandbox platform | [volcano-sh/agentcube](https://github.com/volcano-sh/agentcube) | AgentRuntime / CodeInterpreter APIs, session routing, sandbox lifecycle, CodeInterpreter warm-pool claims | Volcano community project; v0.1.0 is the first official release and APIs remain early-stage. |
 | Kubernetes sandbox workload with data plane | [openkruise/agents](https://github.com/openkruise/agents) | `SandboxSet` warm pool, E2B API, in-pod L4 deny, gateway L7 / MCP ACL, credential injection, pool autoscaling, pause/resume | v0.6.0 (2026-10-07) ships `traffic-proxy` and `traffic-control-plane`. Parallel to SIG Agent Sandbox: same job (lifecycle plus isolation policy), different API group (`agents.kruise.io`). `CheckpointRestore` keeps rootfs and cannot change the business image. |
 | Managed ACK sandbox security plane | ACK Agent Sandbox 容器版 (`ack-agent-identity`, `ack-agent-sec-scanner`, `ack-sandbox-manager`) | RRSA/STS and API-key injection, OAuth user delegation, enhanced L4/L7, baseline drift scan, cloud guardrails, Tetragon | Productizes the OpenKruise data plane: `ack-sandbox-manager` 0.6.8 installs `agents.kruise.io` TrafficPolicy CRDs. Static scan does not cover ASI07/08/10. See the [security briefing](./sandbox-control-planes-zh.md). |
 | Integrated Kubernetes sandbox distribution | [K8E](https://github.com/xiaods/k8e) | Single-binary cluster, sandbox gateway, warm pools, network policy, and runtime integration | Evaluate when a self-contained sandbox appliance is preferable to assembling each layer. Treat its sub-500ms warm-pool claim and other performance figures as project-reported until reproduced in your environment. |

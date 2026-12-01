@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-10-21
+last_updated: 2026-11-30
 tags: blog, kubernetes, ai-infrastructure
 ---
 
@@ -11,6 +11,23 @@ Older posts have been archived to [docs/archive-blog](../archive-blog/README.md)
 
 This directory contains blog posts and articles about AI infrastructure,
 Kubernetes scheduling, and related topics.
+
+## 2026-11-26: Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境
+
+- [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境 (Chinese)](./2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+
+Synthesizes the user-provided Kubernetes v1.38 article and KCD Hangzhou 2026
+presentation with upstream references:
+
+- **Execution envelope**: compares Pod-per-sandbox, Actor/Worker, microVM, and
+  Wasm models.
+- **Kubernetes APIs**: covers Dynamic Containers (KEP-5972), Dynamic
+  Node-Local Volumes (KEP-6395), and Pod-level resource resize (KEP-5419).
+- **Guardrails and operations**: explains explicit authorization, fail-closed
+  admission, credential boundaries, dormant-agent upgrades, and control-plane
+  churn measurement.
+- **Volcano AgentCube**: positions its session routing, workload APIs, and
+  warm-pool claims alongside Agent Sandbox and isolation runtimes.
 
 ## 2026-09-30: Agent 沙盒十个月：从 agent-sandbox 1.0 到 Dynamic Containers
 
