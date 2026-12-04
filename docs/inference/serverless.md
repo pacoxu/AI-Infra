@@ -44,7 +44,7 @@ Based on industry analysis and platform capabilities, here's a comprehensive
 comparison of leading serverless AI inference platforms:
 
 | Platform | Cold Start | Max Execution | Pricing Model | Best Use Case |
-|----------|-----------|---------------|---------------|---------------|
+| ---------- | ----------- | --------------- | --------------- | --------------- |
 | Cyfuture AI | 3-7s | Unlimited | Enterprise hourly | Enterprise deployment |
 | AWS SageMaker | 1-10s | 15 min | Pay-per-request | Enterprise AWS integration |
 | Google Vertex AI | 2-8s | 60 min | Hourly compute | AutoML workflows |
@@ -368,7 +368,7 @@ When choosing a serverless AI inference platform, consider:
 ### Decision Matrix
 
 | Requirement | Recommended Platform |
-|-------------|---------------------|
+| ------------- | --------------------- |
 | Enterprise AWS workloads | AWS SageMaker Serverless |
 | Kubernetes-native deployment | Knative + KServe |
 | Lowest cold start (<1s) | Potassium, Modal |
@@ -448,8 +448,8 @@ When choosing a serverless AI inference platform, consider:
 
 ### Community Resources
 
-- <a href="https://github.com/kubernetes/community/blob/master/wg-serving/README.md">`Kubernetes
-  WG Serving`</a>
+- <a href="https://github.com/kubernetes/community/blob/main/archive/wg-serving/README.md">`Kubernetes
+  WG Serving`</a> (archived)
 - <a href="https://kserve.github.io/website/">`KServe Community`</a>
 - <a href="https://github.com/knative/community">`Knative Community`</a>
 

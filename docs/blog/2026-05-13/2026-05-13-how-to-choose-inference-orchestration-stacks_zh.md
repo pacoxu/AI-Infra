@@ -99,7 +99,8 @@ source_urls:
 
 ## 3. KServe
 
-截至 `2026-05-13`，KServe 官网把自己定位成 **Standardized Distributed Generative and Predictive AI Inference Platform**。当前 Generative AI 路线明确落到 `LLMInferenceService`。
+截至 `2026-05-13`，KServe 官网把自己定位成 **Standardized Distributed Generative and Predictive AI Inference Platform**。
+当前 Generative AI 路线明确落到 `LLMInferenceService`。
 
 从公开 `0.17` 文档可以看到几件事：
 

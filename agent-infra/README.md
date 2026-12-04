@@ -961,8 +961,8 @@ Initiative to coordinate efforts across the cloud-native ecosystem.
 
 ### WG AI Integration
 
-<a href="https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md">
-Kubernetes WG AI Integration Charter</a>
+<a href="https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md">
+Kubernetes WG AI Integration Charter (archived)</a>
 
 Working group focused on integrating AI capabilities into Kubernetes,
 including agent workloads.
@@ -1163,7 +1163,7 @@ Major AI model providers are making agents central to their platforms:
 ### Community Resources
 
 - [CNCF Agentic System Initiative](https://github.com/cncf/toc/issues/1746)
-- [WG AI Integration Charter](https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md)
+- [WG AI Integration Charter (archived)](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md)
 - [CNCF Tech Radar 2025](https://radar.cncf.io/)
 - [Agent Evolution Theory - WeChat Article](https://mp.weixin.qq.com/s/NUx4n5j0ftxzZ0Sz29RjOQ)
 - [CNCF: Why sandboxing your agent is not enough](https://www.cncf.io/blog/2026/07/07/why-sandboxing-your-agent-is-not-enough/)

@@ -10,7 +10,8 @@ canonical_path: case-study/aws.md
 
 ## 一句话结论
 
-AWS 的云原生开源重心在 **EKS 发行与节点供给**：从发行版（EKS Distro / Anywhere）到弹性节点（Karpenter）、微虚机（Firecracker）、容器 OS（Bottlerocket）和镜像懒加载（SOCI），把「跑 Kubernetes 的那一层」开源出来。
+AWS 的云原生开源重心在 **EKS 发行与节点供给**：从发行版（EKS Distro / Anywhere）到弹性节点（Karpenter）、微虚机（Firecracker）、容器
+OS（Bottlerocket）和镜像懒加载（SOCI），把「跑 Kubernetes 的那一层」开源出来。
 
 ## 分层视角
 

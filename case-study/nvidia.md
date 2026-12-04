@@ -16,7 +16,8 @@ canonical_path: case-study/nvidia.md
 
 ## 一句话结论
 
-NVIDIA 在 Kubernetes 上的开源不是「几个 Operator」，而是一条从裸金属发现、节点准备、GPU 栈安装、调度运行，到观测、故障修复与升级退役的完整栈；公开盘点约 **70** 个组件（`github.com/NVIDIA` 833 个公开仓库中筛出），其中约 **21** 个是 GPU Operator operands。
+NVIDIA 在 Kubernetes 上的开源不是「几个 Operator」，而是一条从裸金属发现、节点准备、GPU 栈安装、调度运行，到观测、故障修复与升级退役的完整栈；
+公开盘点约 **70** 个组件（`github.com/NVIDIA` 833 个公开仓库中筛出），其中约 **21** 个是 GPU Operator operands。
 
 | 统计 | 数量 |
 | --- | --- |

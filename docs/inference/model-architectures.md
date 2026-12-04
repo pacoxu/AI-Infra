@@ -74,7 +74,7 @@ performance for open-source dense models.
 **Key Specifications (Llama 3.1):**
 
 | Model | Parameters | Hidden Size | Layers | Attention Heads | KV Heads |
-|-------|-----------|-------------|--------|-----------------|----------|
+| ------- | ----------- | ------------- | -------- | ----------------- | ---------- |
 | Llama 3.1 8B | 8B | 4096 | 32 | 32 | 8 |
 | Llama 3.1 70B | 70B | 8192 | 80 | 64 | 8 |
 | Llama 3.1 405B | 405B | 16384 | 126 | 128 | 8 |
@@ -206,7 +206,7 @@ use cases.
 **MoE Configuration (Qwen2.5-MoE):**
 
 | Model | Total Params | Active Params | Experts | Experts/Token |
-|-------|-------------|---------------|---------|---------------|
+| ------- | ------------- | --------------- | --------- | --------------- |
 | Qwen2.5-MoE-A2.7B | ~14B | 2.7B | 60 | 8 |
 | Qwen2.5-MoE-A14B | ~65B | 14B | 64 | 8 |
 
@@ -309,7 +309,7 @@ Attention Heads: 128 (16 KV heads with GQA)
 **Performance Characteristics:**
 
 | Metric | DeepSeek-V3 | GPT-4 | Notes |
-|--------|------------|-------|-------|
+| -------- | ------------ | ------- | ------- |
 | Active Params | 37B | ~1.7T (est.) | ~46x fewer active params |
 | Inference Speed | 3x faster | Baseline | At similar quality |
 | Memory per Token | 65% lower | Baseline | Due to sparse activation |
@@ -424,7 +424,7 @@ Generated Image
 **Specifications by Variant:**
 
 | Variant | Steps | Speed | Quality | License |
-|---------|-------|-------|---------|---------|
+| --------- | ------- | ------- | --------- | --------- |
 | Flux.1 [pro] | 50 | Slower | Highest | Proprietary (API) |
 | Flux.1 [dev] | 50 | Medium | High | Non-commercial |
 | Flux.1 [schnell] | 4 | Fast | Good | Apache 2.0 |
@@ -492,7 +492,7 @@ selecting the right model for your use case.
 ### Dense vs. MoE Comparison
 
 | Aspect | Dense (Llama 3) | MoE (DeepSeek-V3, Llama 4) |
-|--------|----------------|---------------------------|
+| -------- | ---------------- | --------------------------- |
 | **Active Parameters** | All parameters | 5-20% of total parameters |
 | **Inference Speed** | Baseline | 2-3x faster (same quality) |
 | **Memory per Token** | 100% | 35-40% |
@@ -540,7 +540,7 @@ selecting the right model for your use case.
 Based on public benchmarks and production deployments:
 
 | Model | Type | Active Params | Throughput (relative) | Latency (TTFT) |
-|-------|------|--------------|---------------------|---------------|
+| ------- | ------ | -------------- | --------------------- | --------------- |
 | Llama 3 8B | Dense | 8B | 1.0x | 50ms |
 | Llama 3 70B | Dense | 70B | 0.3x | 180ms |
 | Llama 4 Scout | MoE | 17B | - | - |
@@ -603,7 +603,7 @@ while keeping inference costs manageable.
 **Real-World Example:**
 
 | Model | Total Params | Active Params | Memory (FP16) | Inference Speed |
-|-------|-------------|---------------|---------------|----------------|
+| ------- | ------------- | --------------- | --------------- | ---------------- |
 | Dense GPT-4 (est.) | ~1.7T | ~1.7T | ~3.4TB | Baseline |
 | DeepSeek-V3 | 671B | 37B | ~1.3TB | 3x faster |
 | Quality | Comparable | Comparable | 62% less | - |
@@ -636,7 +636,7 @@ models, enabling faster iteration and lower training costs.
 **Training Speed Comparison:**
 
 | Model Type | FLOPs to Target Quality | Training Time | Cost |
-|------------|------------------------|---------------|------|
+| ------------ | ------------------------ | --------------- | ------ |
 | Dense | 1.0x (baseline) | 100 days | $10M |
 | MoE (similar total params) | 0.25x | 25 days | $2.5M |
 | MoE (4x total params) | 0.4x | 40 days | $4M (better quality) |

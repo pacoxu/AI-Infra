@@ -159,7 +159,7 @@ spec:
 ### Comparison
 
 | Feature | gVisor | Kata Containers |
-|---------|--------|-----------------|
+| --------- | -------- | ----------------- |
 | Isolation | User-space kernel | Hardware virtualization |
 | Startup Time | Faster (~100ms) | Slower (~1-2s) |
 | Memory Overhead | Lower | Higher |

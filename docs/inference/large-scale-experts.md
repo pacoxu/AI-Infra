@@ -578,7 +578,7 @@ Replica 4: [GPU 25-32, E1-E8 distributed]
 **Selection Matrix:**
 
 | Model Characteristic | Recommended Strategy |
-|---------------------|---------------------|
+| --------------------- | --------------------- |
 | Many experts (>32) | EP primary, DP for throughput |
 | Large experts (>10B each) | TP + EP hybrid |
 | Very deep (>100 layers) | PP + EP hybrid |
@@ -774,7 +774,7 @@ MoE models achieve significant throughput improvements:
 **Benchmarks (tokens/second on single node):**
 
 | Model | Dense Equivalent | Throughput Gain | Memory Savings |
-|-------|-----------------|-----------------|----------------|
+| ------- | ----------------- | ----------------- | ---------------- |
 | Mixtral 8x7B | Llama 2 70B | 2.5x | 60% |
 | Mixtral 8x22B | Llama 3 70B | 2.0x | 55% |
 | DeepSeek-V3 | GPT-4 class | 3.0x | 65% |

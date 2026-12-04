@@ -334,12 +334,12 @@ monitoring strategies for DRA workloads, including:
 
 **Performance Comparison Matrix:**
 
-| Metric                    | Device Plugins | DRA        | Overhead  |
-|---------------------------|----------------|------------|-----------|
-| Pod Startup Latency (P99) | 2.5s          | 2.7s       | +8%       |
-| Scheduler CPU             | 150m          | 165m       | +10%      |
-| API Server QPS            | 500           | 520        | +4%       |
-| Memory per 1000 pods      | 500MB         | 550MB      | +10%      |
+| Metric | Device Plugins | DRA | Overhead |
+| --- | --- | --- | --- |
+| Pod Startup Latency (P99) | 2.5s | 2.7s | +8% |
+| Scheduler CPU | 150m | 165m | +10% |
+| API Server QPS | 500 | 520 | +4% |
+| Memory per 1000 pods | 500MB | 550MB | +10% |
 
 **Note:** Values are approximate and vary by workload and cluster
 configuration.

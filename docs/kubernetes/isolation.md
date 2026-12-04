@@ -315,7 +315,7 @@ on-demand execution with strong isolation guarantees.
 ### Comparison: Kata vs gVisor for AI
 
 | Feature | Kata Containers | gVisor |
-|---------|----------------|--------|
+| --------- | ---------------- | -------- |
 | GPU Support | ✅ Yes | ❌ No |
 | Overhead | Low (near-native) | Medium (syscall overhead) |
 | Boot Time | Fast (< 1s) | Very Fast (< 100ms) |
@@ -1016,7 +1016,7 @@ Combine multiple isolation mechanisms:
 Match isolation strength to threat model:
 
 | Workload Type | Isolation Level | Recommended Approach |
-|---------------|----------------|---------------------|
+| --------------- | ---------------- | --------------------- |
 | Trusted Internal Training | Standard | cgroups + SecurityContext |
 | Multi-Tenant Inference | Enhanced | + User namespaces |
 | External User Code | Strong | Kata Containers + Agent Sandbox |

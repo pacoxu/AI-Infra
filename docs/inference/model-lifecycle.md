@@ -765,7 +765,7 @@ Key metrics to track:
 - [Caching in LLM Inference](./caching.md)
 - [NVIDIA Dynamo: Panorama Architecture](./dynamo.md)
 - [KServe Model Server](https://github.com/kserve/kserve)
-- [Kubernetes Serving WG](https://github.com/kubernetes/community/blob/master/wg-serving/README.md)
+- [Kubernetes Serving WG (archived)](https://github.com/kubernetes/community/blob/main/archive/wg-serving/README.md)
 
 **Some content was organized based on provided GitHub references and blog
 posts. Please verify technical details and current project status before

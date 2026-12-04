@@ -44,7 +44,7 @@ where to focus their learning.
   - [4. Training on Kubernetes](#-4-training-on-kubernetes)
   - [5. Observability of AI Workloads](#-5-observability-of-ai-workloads)
   - [6. Ecosystem Initiatives](#6-ecosystem-initiatives)
-- [RoadMap](#️-roadmap)
+- [RoadMap](#roadmap)
 - [Contributing](#-contributing)
 - [References](#-references)
 - [Conferences](#conferences)
@@ -284,7 +284,7 @@ model serving at scale.
   - Performance testing and benchmarking
 
 - **RoadMap:**
-  - [Serving WG](https://github.com/kubernetes/community/blob/master/wg-serving/README.md)
+  - [Serving WG (archived)](https://github.com/kubernetes/community/blob/main/archive/wg-serving/README.md)
 
 **See [Inference Guide](./docs/inference/README.md)** for comprehensive coverage of
 engines (vLLM, SGLang, Triton, TGI, DeepInfer), platforms (Dynamo, AIBrix, OME,
@@ -412,7 +412,7 @@ can perceive, reason, and act.
 
 - **Community Initiatives:**
   - [CNCF Agentic System Initiative](https://github.com/cncf/toc/issues/1746)
-  - [WG AI Integration](https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md)
+  - [WG AI Integration charter (archived)](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md)
   - [CNCF Tech Radar 2025](https://radar.cncf.io/) - Agentic AI Platforms section
 
 **See [AI Agent Platforms Guide](./agent-infra/README.md)** for comprehensive
@@ -501,6 +501,8 @@ For GPU fault detection and self-healing, see the
 
 ---
 
+<a name="roadmap"></a>
+
 ## 🗺️ RoadMap
 
 For planned features, upcoming topics, and discussion on what may or may not be
@@ -536,9 +538,11 @@ learning material, or diagram update — please open a PR or issue.
 - [CNCF TAG Workloads Foundation](https://github.com/cncf/toc/blob/main/tags/tag-workloads-foundation/README.md)
 - [CNCF TAG Infrastructure](https://github.com/cncf/toc/blob/main/tags/tag-infrastructure/README.md)
 - [CNCF AI Initiative](https://github.com/cncf/toc/issues?q=is%3Aissue%20state%3Aopen%20label%3Akind%2Finitiative)
-- Kubernetes [WG AI Gateway](https://github.com/kubernetes/community/blob/master/wg-ai-gateway/README.md)
-- Kubernetes [WG AI Conformance](https://github.com/kubernetes/community/blob/master/wg-ai-conformance/README.md)
-- Kubernetes [WG AI Integration](https://github.com/kubernetes/community/blob/master/wg-ai-integration/README.md)
+- Kubernetes [WG AI Gateway](https://github.com/kubernetes/community/blob/main/archive/wg-ai-gateway/README.md) (archived)
+- Kubernetes [WG AI Conformance](https://github.com/kubernetes/community/blob/main/archive/wg-ai-conformance/README.md)
+  (archived)
+- Kubernetes [WG AI Integration](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/README.md)
+  (archived)
 - [CNCF Agentic System Initiative](https://github.com/cncf/toc/issues/1746)
 - [CNCF Tech Radar 2025](https://radar.cncf.io/) - Agentic AI Platforms
 
@@ -553,7 +557,7 @@ Here are some key conferences in the AI Infra space:
 - Open Source Summit: from 2026 the Linux Foundation runs AI_dev content inside
   Open Source Summit events instead of a standalone AI_dev summit
   ([2026 events program](https://www.linuxfoundation.org/press/linux-foundation-reveals-2026-global-events-program-advancing-open-source-ai-and-enabling-community-based-innovation))
-- [PyTorch Conference](https://pytorch.org/pytorchcon/) by PyTorch Foundation
+- [PyTorch Conference](https://events.linuxfoundation.org/pytorch-conference/) by PyTorch Foundation
 - KubeCon + CloudNativeCon AI tracks:
   [KubeCon NA 2026](https://www.cncf.io/announcements/2026/08/10/cncf-reveals-kubecon-cloudnativecon-north-america-2026-schedule-adds-new-ai-inference-agentic-track/)
   (Salt Lake City, 2026-11-09 to 11-12) added an AI Inference + Agentic track;
