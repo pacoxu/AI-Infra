@@ -5,9 +5,10 @@ last_updated: 2026-11-17
 tags: ai-infrastructure, kubernetes, learning-path, landscape
 ---
 
-<img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/fe685204-ea88-4ab6-b252-451aacb1c48a" />
-
 # AI-Infra Landscape & Learning Path 🚀
+
+<img width="256" height="256" alt="image"
+  src="https://github.com/user-attachments/assets/fe685204-ea88-4ab6-b252-451aacb1c48a" />
 
 [中文版](./README.zh-CN.md) | English
 
@@ -183,7 +184,7 @@ Infrastructure Architect. The chart is organized into nine core pillars:
 **Industry Influence**, **Architecture Vision**, **Technical Leadership**,
 **Self-Management**, **Family Time**, and **Long-term Thinking**.
 
-|  |  |  | |  | | | | |
+| | | | | | | | | |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Agent Sandbox | New subproject updates | DRA + NRI | GPU CUDA | Reservation and Backfill | Model Switching | Inference Orchestration | Training Fault Recovery | Consider multi-tenant isolation solutions |
 | API Server & ETCD & DRA Performance | **Kubernetes Core(KEPs & Coding)** | Security Upgrades | KV-cache / Prefill-Decode Summary | **AI Workloads & GPU** | Cold Start/Warm Pool | Cluster AutoScaler | **AI Platform Architecture** | Topology Management |
@@ -517,7 +518,8 @@ addressing key challenges including:
 
 ## 🤝 Contributing
 
-We welcome contributions to improve this landscape and path! Whether it's a new project, learning material, or diagram update — please open a PR or issue.
+We welcome contributions to improve this landscape and path! Whether it's a new project,
+learning material, or diagram update — please open a PR or issue.
 
 ## 📚 References
 

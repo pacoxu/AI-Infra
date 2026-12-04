@@ -19,9 +19,11 @@ Kubernetes scheduling, and related topics.
 Follow-up to the 2025-11-28 agent-sandbox article, rewritten around four beats:
 
 1. **agent-sandbox 1.0** as the lifecycle-API milestone (`v1beta1`, no conversion webhooks)
-2. **GKE stack**: Agent Substrate + google/ax + gVisor/microVM, with overseas counterparts (NVIDIA OpenShell, Azure Container Apps Sandboxes)
+2. **GKE stack**: Agent Substrate + google/ax + gVisor/microVM, with overseas counterparts
+   (NVIDIA OpenShell, Azure Container Apps Sandboxes)
 3. **China scene**: Kata + Agent Sandbox at KubeCon/OpenInfra, plus 火山 VCI / 腾讯 CubeSandbox / 阿里 OpenSandbox
-4. **KEP-5972 Dynamic Containers**: merged, **1.38 alpha** — breaks static main-container assumptions and invites co-evolution with sandbox projects
+4. **KEP-5972 Dynamic Containers**: merged, **1.38 alpha** — breaks static main-container assumptions
+   and invites co-evolution with sandbox projects
 
 2026-10-21 addendum in the post: OpenKruise Agents v0.6.0 is the missing data-plane row. Notes live in [Agent 沙箱控制面](../../agent-infra/sandbox-control-planes-zh.md).
 
@@ -34,8 +36,12 @@ A short Chinese release note focused on LWS `v0.11.0` and KEP-666 Phase 1, with 
 - **Why**: all-or-nothing admission for leader-worker replicas on Kubernetes 1.37 WAS
 - **What shipped**: alpha `spec.scheduling`, default-off `WorkloadAwareScheduling`, flat Workload + PodGroups
 - **Default shape**: `spec.scheduling: {}` → one PodGroup per replica with `minCount = size`
-- **PRs**: KEP [#979](https://github.com/kubernetes-sigs/lws/pull/979), Phase 1 [#982](https://github.com/kubernetes-sigs/lws/pull/982), Hash [#1072](https://github.com/kubernetes-sigs/lws/pull/1072)
-- **v1.0.0**: released on 2026-10-16 ([release](https://github.com/kubernetes-sigs/lws/releases/tag/v1.0.0)); the post's 2026-10-09 addendum predates it. Per that addendum this is not a new CRD group, KEP-666 stays Alpha, and pre-slices DisaggregatedSets must finish one rollout on v0.10/v0.11 before the upgrade.
+- **PRs**: KEP [#979](https://github.com/kubernetes-sigs/lws/pull/979),
+  Phase 1 [#982](https://github.com/kubernetes-sigs/lws/pull/982),
+  Hash [#1072](https://github.com/kubernetes-sigs/lws/pull/1072)
+- **v1.0.0**: released on 2026-10-16 ([release](https://github.com/kubernetes-sigs/lws/releases/tag/v1.0.0));
+  the post's 2026-10-09 addendum predates it. Per that addendum this is not a new CRD group, KEP-666 stays Alpha,
+  and pre-slices DisaggregatedSets must finish one rollout on v0.10/v0.11 before the upgrade.
 
 ## 2026-09-17: KEP-5972 Dynamic Containers（合并前快照）
 
