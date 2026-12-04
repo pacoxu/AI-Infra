@@ -1241,7 +1241,7 @@ training and inference:
 
 - [vLLM MoE Documentation](
   https://docs.vllm.ai/en/latest/models/supported_models.html)
-- [SGLang Quick Start](https://sgl-project.github.io/start/install.html)
+- [SGLang Quick Start](https://docs.sglang.io/docs/get-started/install)
 - [TensorRT-LLM Examples](
   https://github.com/NVIDIA/TensorRT-LLM/tree/main/examples)
 - [DeepSpeed MoE Tutorial](

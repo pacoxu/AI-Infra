@@ -322,7 +322,7 @@ For workloads outgrowing serverless constraints:
 
 **Learning Resources:**
 
-- <a href="https://aws.amazon.com/sagemaker/serverless-inference/">`AWS
+- <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html">`AWS
   SageMaker Serverless Overview`</a>
 - <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints-how-it-works.html">`How
   It Works Documentation`</a>
@@ -420,7 +420,7 @@ When choosing a serverless AI inference platform, consider:
 
 - <a href="https://knative.dev/">`Knative`</a>: Kubernetes-based serverless
   platform
-- <a href="https://aws.amazon.com/sagemaker/serverless-inference/">`AWS
+- <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html">`AWS
   SageMaker Serverless`</a>: AWS managed serverless inference
 - <a href="https://cloud.google.com/vertex-ai">`Google Vertex AI`</a>: Google
   Cloud AI platform

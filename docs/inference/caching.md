@@ -268,7 +268,7 @@ management within the Dynamo ecosystem.
 - Efficient memory utilization
 
 For architecture details, see the
-[KVBM README](https://github.com/ai-dynamo/dynamo/blob/main/lib/bindings/kvbm/README.md).
+[KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md).
 
 ### KV Cache Runner (KVCR)
 
@@ -509,7 +509,7 @@ Implementation details can be found in the
 - [NIXL GitHub Repository](https://github.com/ai-dynamo/nixl)
 - [LMCache GitHub Repository](https://github.com/LMCache/lmcache)
 - [Mooncake GitHub Repository](https://github.com/kvcache-ai/Mooncake)
-- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/main/lib/bindings/kvbm/README.md)
+- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md)
 - [KVCR GitHub Repository](https://github.com/ai-dynamo/kvcr)
 - [KVCR Design Overview](https://github.com/ai-dynamo/kvcr/blob/main/docs/design_overview.md)
 - [SGlang Memory Cache Storage](https://github.com/sgl-project/sglang/tree/9b5f0f64f52033f5965d5b593df5df45c9be8c24/python/sglang/srt/mem_cache/storage)

@@ -394,7 +394,7 @@ need OpenKruise (`kruise-daemon`) and the `KruiseIntegration` feature gate.
 
 Chinese briefing:
 [OpenKruise Agents v0.6.0](./sandbox-control-planes-zh.md).
-Docs: <https://openkruise.io/kruiseagents/>.
+Docs: <https://openkruise.io/kruiseagents>.
 
 ### ArgoCD Agent
 
@@ -737,7 +737,7 @@ and nothing worth preserving."*
 
 ### OpenClaw-Centric Cloud-Native Deployment
 
-[OpenClaw](https://openclawai.github.io/) is an open-source agent framework
+[OpenClaw](https://openclaw.ai/) is an open-source agent framework
 that already includes sandbox abstractions and backend plugins. In practice,
 it maps well to Kubernetes-style control-plane/data-plane separation:
 
@@ -1144,8 +1144,8 @@ Major AI model providers are making agents central to their platforms:
 - [KAgent Documentation](https://github.com/kagent-dev/kagent)
 - [Volcano AgentCube](https://github.com/volcano-sh/agentcube)
 - [Volcano Kthena](https://github.com/volcano-sh/kthena)
-- [OpenClaw](https://openclawai.github.io/)
-- [OpenClaw Sandboxing](https://openclawai.github.io/docs/deploying/sandboxing/)
+- [OpenClaw](https://openclaw.ai/)
+- [OpenClaw Sandboxing](https://docs.openclaw.ai/gateway/sandboxing)
 - [Kubernetes SIG Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox)
 - [OpenKruise Agents](https://github.com/openkruise/agents),
   [MXC](https://github.com/microsoft/mxc),
@@ -1158,7 +1158,7 @@ Major AI model providers are making agents central to their platforms:
 - [LangChain DeepAgents](https://github.com/langchain-ai/deepagents)
 - [ArgoCD Agent](https://github.com/argoproj-labs/argocd-agent)
 - [KubeEdge Sedna](https://github.com/kubeedge/sedna)
-- [NVIDIA NeMo Agent Toolkit (Code Sandbox)](https://docs.nvidia.com/nemo/agent-toolkit/latest/reference/sandbox.html)
+- [NVIDIA NeMo Agent Toolkit (Code Sandbox)](https://docs.nvidia.com/nemo/agent-toolkit/latest/components/functions/code-execution.html)
 
 ### Community Resources
 

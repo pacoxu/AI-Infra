@@ -230,7 +230,7 @@ spec:
 - **GitHub 仓库**：
   [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox)
 - **文档**：[agent-sandbox.sigs.k8s.io](https://agent-sandbox.sigs.k8s.io)
-- **Slack**：[#sig-apps](https://kubernetes.slack.com/messages/sig-apps)
+- **Slack**：[加入 Kubernetes 工作区](https://www.kubernetes.dev/docs/comms/slack/)后进入 `#sig-apps` 频道。
 - **邮件列表**：
   [sig-apps@kubernetes.io](https://groups.google.com/a/kubernetes.io/g/sig-apps)
 

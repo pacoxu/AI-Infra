@@ -191,10 +191,10 @@ OME distinguishes itself through:
 ## References
 
 - [OME GitHub Repository](https://github.com/ome-projects/ome)
-- [OME Documentation](https://sgl-project.github.io/ome/docs/)
+- [OME Documentation](https://ome-project.org/docs/getting-started)
 - [SGLang Project](https://github.com/sgl-project/sglang)
-- [Installation Guide](https://sgl-project.github.io/ome/docs/installation/)
-- [API Reference](https://sgl-project.github.io/ome/docs/reference/ome.v1beta1/)
+- [Installation Guide](https://ome-project.org/docs/getting-started/install)
+- [API Reference](https://ome-project.org/docs/reference/api/ome.v1beta1)
 
 ---
 

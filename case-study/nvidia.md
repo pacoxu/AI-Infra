@@ -292,7 +292,7 @@ Dynamo -> Grove -> KAI Scheduler -> GPU DRA Driver
 - [llm-d/llm-d](https://github.com/llm-d/llm-d)
 - [matrixhub-ai/matrixhub](https://github.com/matrixhub-ai/matrixhub)
 - [Dynamo: Load Models from MatrixHub](https://docs.nvidia.com/dynamo/dev/kubernetes/model-deployment/model-loading/matrix-hub)
-- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/main/lib/bindings/kvbm/README.md)
+- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md)
 - [KVCR design overview](https://github.com/ai-dynamo/kvcr/blob/main/docs/design_overview.md)
 
 ## 延伸阅读

@@ -362,7 +362,7 @@ critical path):
 | --- | --- | --- | --- | --- |
 | Engine sleep/wake | [vLLM Sleep Mode](https://blog.vllm.ai/2025/10/26/sleep-mode.html) | Park tensors in CPU RAM | 0.1–5 s wake | Multi-model on one process/GPU |
 | App-level FMA + dual-pods | [llm-d FMA](https://github.com/llm-d-incubation/llm-d-fast-model-actuation) | Sleep/wake + launcher + K8s dual-pods | Hot wake ~seconds (e.g. ~3 s for 64 GiB) | Shared GPU pool, model swap / scale-up with accurate scheduling |
-| Process checkpoint/restore | [Dynamo Snapshot](https://github.com/ai-dynamo/dynamo/blob/main/docs/kubernetes/snapshot.md) | CRIU + `cuda-checkpoint` | Warm restore ~10 s vs cold ~1 min | Dynamo scale-out / scale-from-zero skipping engine init |
+| Process checkpoint/restore | [Dynamo Snapshot](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md) | CRIU + `cuda-checkpoint` | Warm restore ~10 s vs cold ~1 min | Dynamo scale-out / scale-from-zero skipping engine init |
 | Process checkpoint/restore via OCI registry | [warmctl](https://github.com/TensorRails/warmctl) | CRIU + `cuda-checkpoint` + cuInterpose; snapshot is an OCI artifact | GLM-5.3-Flash on 8×H100: 37 s restore vs 650 s cold | Multi-GPU vLLM replicas on any node with the same GPUs and driver branch, with or without Kubernetes |
 
 Weight-streaming paths (Model Streamer / ModelExpress) accelerate *download and
@@ -374,7 +374,7 @@ HBM fill* but still pay engine init and CUDA Graph capture — see
 [llm-d-fast-model-actuation](https://github.com/llm-d-incubation/llm-d-fast-model-actuation)
 (llm-d incubation) fits vLLM sleep/wake and a persistent launcher into
 Kubernetes via a **dual-pods** design. Official overview:
-[Fast Model Actuation \| llm-d](https://llm-d.ai/docs/well-lit-paths/foundations/fast-model-actuation).
+[Fast Model Actuation \| llm-d](https://llm-d.ai/docs/operations/startup/fast-model-actuation).
 
 **Two techniques:**
 
@@ -460,7 +460,7 @@ Use Low-Rank Adaptation (LoRA) for fast model switching:
 
 ## Dynamo Snapshot (Checkpoint / Restore)
 
-[Dynamo Snapshot](https://github.com/ai-dynamo/dynamo/blob/main/docs/kubernetes/snapshot.md)
+[Dynamo Snapshot](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md)
 is NVIDIA Dynamo’s infrastructure for **fast-starting GPU workers** by
 checkpointing an already-initialized process and restoring later pods from that
 artifact — skipping model download, GPU load, engine init, and warm-up on the
@@ -756,8 +756,8 @@ Key metrics to track:
 - [kvcached Project](https://github.com/ovg-project/kvcached)
 - [llm-d Fast Model Actuation](https://github.com/llm-d-incubation/llm-d-fast-model-actuation)
 - [llm-d FMA release process](https://github.com/llm-d-incubation/llm-d-fast-model-actuation/blob/main/docs/release-process.md)
-- [Fast Model Actuation (llm-d docs)](https://llm-d.ai/docs/well-lit-paths/foundations/fast-model-actuation)
-- [Dynamo Snapshot (Kubernetes)](https://github.com/ai-dynamo/dynamo/blob/main/docs/kubernetes/snapshot.md)
+- [Fast Model Actuation (llm-d docs)](https://llm-d.ai/docs/operations/startup/fast-model-actuation)
+- [Dynamo Snapshot (Kubernetes)](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md)
 - [NVIDIA Dynamo Snapshot blog](https://developer.nvidia.com/blog/nvidia-dynamo-snapshot-fast-startup-for-inference-workloads-on-kubernetes/)
 - [NVIDIA cuda-checkpoint](https://github.com/NVIDIA/cuda-checkpoint)
 - [vLLM GitHub Repository](https://github.com/vllm-project/vllm)
