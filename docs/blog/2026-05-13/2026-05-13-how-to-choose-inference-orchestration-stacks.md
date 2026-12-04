@@ -13,7 +13,7 @@ source_urls:
   - https://github.com/llm-d/llm-d
   - https://github.com/llm-d/llm-d/releases
   - https://github.com/llm-d/llm-d/releases/tag/v0.8.1
-  - https://llm-d.ai/docs/architecture/architecture
+  - https://llm-d.ai/docs/architecture
   - https://github.com/vllm-project/production-stack
   - https://github.com/vllm-project/production-stack/releases
   - https://docs.vllm.ai/en/latest/deployment/integrations/production-stack.html
@@ -22,20 +22,20 @@ source_urls:
   - https://github.com/vllm-project/aibrix/releases/tag/v0.7.0
   - https://aibrix.readthedocs.io/latest/getting_started/installation/installation.html
   - https://aibrix.readthedocs.io/latest/designs/aibrix-stormservice.html
-  - https://aibrix.readthedocs.io/latest/designs/aibrix-router.html
-  - https://aibrix.readthedocs.io/latest/features/autoscaling/metric-based-autoscaling.html
+  - https://github.com/vllm-project/aibrix/blob/v0.7.0/docs/source/designs/aibrix-router.rst
+  - https://github.com/vllm-project/aibrix/blob/v0.7.0/docs/source/features/autoscaling/metric-based-autoscaling.rst
   - https://kthena.volcano.sh/docs/intro
   - https://github.com/volcano-sh/kthena/releases/tag/v1.0.0
   - https://kthena.volcano.sh/docs/v0.2.0/architecture
   - https://github.com/volcano-sh/kthena/blob/main/docs/proposal/modelserving-role-support-leaderworkerset.md
   - https://github.com/volcano-sh/kthena/pull/767
   - https://volcano.sh/en/blog/introducing-kthena-redefining-llm-inference-for-the-cloud-native-era/
-  - https://docs.nvidia.com/dynamo/latest/kubernetes-deployment/deployment-guide
-  - https://docs.nvidia.com/dynamo/latest/kubernetes-deployment/multinode/grove
+  - https://docs.nvidia.com/dynamo/latest/kubernetes/installation/install-dynamo
+  - https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/grove.md
   - https://docs.nvidia.com/dynamo/components/planner/planner-guide
   - https://github.com/ai-dynamo/dynamo
   - https://docs.sglang.io/
-  - https://docs.sglang.io/advanced_features/router.html
+  - https://github.com/sgl-project/sglang/blob/v0.5.8/sgl-model-gateway/README.md
   - https://github.com/sgl-project/sglang/releases
   - https://github.com/sgl-project/rbg
   - https://github.com/kubernetes-sigs/lws/blob/main/keps/766-DisaggregatedSet/README.md
@@ -43,7 +43,11 @@ source_urls:
 
 # How to choose an inference orchestration stack: AIBrix, Kthena, Dynamo, llm-d, KServe, vLLM Production Stack, and SGLang/RBG
 
-This post is based on public information checked as of **2026-05-13**. It is intended for technical reference only. Real-world outcomes depend heavily on workload shape, GPU and network topology, existing control planes, operating model, and ecosystem fit. A project's current design should not be treated as its final direction. Community openness, activity, and long-term convergence matter at least as much as any single release.
+This post is based on public information checked as of **2026-05-13**. It is intended for technical
+reference only. Real-world outcomes depend heavily on workload shape, GPU and network topology,
+existing control planes, operating model, and ecosystem fit. A project's current design should not
+be treated as its final direction. Community openness, activity, and long-term convergence matter
+at least as much as any single release.
 
 ## Summary
 
@@ -57,11 +61,14 @@ A layer-based view helps organize the comparison:
 From the current public materials:
 
 - `KServe` has a distinct Generative AI path through `LLMInferenceService`, explicitly built on top of `llm-d`
-- `llm-d` is converging toward a fuller distributed serving stack with routing, KV locality, PD, and cluster-level scheduling intelligence
+- `llm-d` is converging toward a fuller distributed serving stack with routing, KV locality, PD,
+  and cluster-level scheduling intelligence
 - `vLLM Production Stack` remains closer to an upstream deployment stack than to a unified control plane
 - `SGLang` now spans both runtime and gateway concerns; `RBG` covers the multi-role workload API side
-- `LWS/DisaggregatedSet` is beginning to turn coordinated multi-LWS updates and revision-aware service orchestration into an upstream primitive
-- `AIBrix`, `Kthena`, and `Dynamo` all expose broader platform surfaces, each tied to a different ecosystem and optimization path
+- `LWS/DisaggregatedSet` is beginning to turn coordinated multi-LWS updates and revision-aware
+  service orchestration into an upstream primitive
+- `AIBrix`, `Kthena`, and `Dynamo` all expose broader platform surfaces, each tied to a different
+  ecosystem and optimization path
 
 ## 1. Current landscape
 
@@ -99,7 +106,8 @@ This separation matters for comparison:
 
 ## 3. KServe
 
-As of `2026-05-13`, KServe positions itself as a **Standardized Distributed Generative and Predictive AI Inference Platform**. Its Generative AI path is expressed through a dedicated `LLMInferenceService`.
+As of `2026-05-13`, KServe positions itself as a **Standardized Distributed Generative and Predictive
+AI Inference Platform**. Its Generative AI path is expressed through a dedicated `LLMInferenceService`.
 
 The public `0.17` documentation is explicit:
 
@@ -113,11 +121,13 @@ In practice, the relationship is:
 - `KServe` as the platform entry point and governance layer
 - `llm-d` as the distributed serving layer underneath
 
-This combination aligns with environments already centered on standard Kubernetes APIs, unified model delivery, and shared gateway policies.
+This combination aligns with environments already centered on standard Kubernetes APIs,
+unified model delivery, and shared gateway policies.
 
 ## 4. llm-d
 
-`llm-d` is currently best understood as a **Kubernetes-native distributed inference serving stack**, not as a general platform and not merely as a `vLLM` deployment template.
+`llm-d` is currently best understood as a **Kubernetes-native distributed inference serving stack**,
+not as a general platform and not merely as a `vLLM` deployment template.
 
 As of `v0.8.1` on **2026-06-26**, the public release notes and architecture docs show a fairly complete direction:
 
@@ -138,7 +148,8 @@ Its emphasis is cluster-level intelligence rather than only runtime-level throug
 
 ## 5. vLLM Production Stack
 
-`vLLM Production Stack` is currently closer to an **upstream reference deployment stack**. The official README describes it as **vLLM’s reference system for K8S-native cluster-wide deployment**.
+`vLLM Production Stack` is currently closer to an **upstream reference deployment stack**.
+The official README describes it as **vLLM’s reference system for K8S-native cluster-wide deployment**.
 
 As of `2026-05-07`, the latest release is `vllm-stack-0.1.11`. Its current public shape centers on:
 
@@ -154,7 +165,8 @@ The current profile is straightforward:
 - thinner as a stack
 - already includes a usable baseline for routing, observability, and cache offloading
 
-At the same time, it does not aim to act as a unified control plane or offer the governance surface associated with `KServe / AIBrix / Kthena / Dynamo`.
+At the same time, it does not aim to act as a unified control plane or offer the governance surface
+associated with `KServe / AIBrix / Kthena / Dynamo`.
 
 ## 6. SGLang, RBG, and LWS/DisaggregatedSet
 
@@ -166,7 +178,8 @@ SGLang currently spans both runtime and gateway concerns. Public documentation a
 
 - a high-performance serving framework
 - PD disaggregation, HiCache, multiple parallelism modes, and broad hardware support
-- `SGLang Model Gateway`, covering HTTP/gRPC/OpenAI-compatible routing, Kubernetes service discovery, PD topologies, observability, and reliability controls
+- `SGLang Model Gateway`, covering HTTP/gRPC/OpenAI-compatible routing, Kubernetes service discovery,
+  PD topologies, observability, and reliability controls
 - `Unified Inference Gateway Mode`
 
 The current picture is therefore:
@@ -176,7 +189,8 @@ The current picture is therefore:
 
 ### 6.2 RBG
 
-`RBG` is not primarily about gateway behavior. Its core value lies in `RoleBasedGroup` as a multi-role Kubernetes workload API.
+`RBG` is not primarily about gateway behavior. Its core value lies in `RoleBasedGroup` as a
+multi-role Kubernetes workload API.
 
 Its README highlights:
 
@@ -192,7 +206,8 @@ That makes `RBG` mainly valuable as a more natural Kubernetes primitive for dist
 
 ### 6.3 LWS / DisaggregatedSet
 
-`DisaggregatedSet` is a new CRD proposed in the `LeaderWorkerSet` project. Its purpose is to collapse what would otherwise be several manually coordinated `LeaderWorkerSet` objects into one resource.
+`DisaggregatedSet` is a new CRD proposed in the `LeaderWorkerSet` project. Its purpose is to
+collapse what would otherwise be several manually coordinated `LeaderWorkerSet` objects into one resource.
 
 The current KEP-766 draft focuses on a small but important set of problems:
 
@@ -204,14 +219,17 @@ The current KEP-766 draft focuses on a small but important set of problems:
 Several design points stand out:
 
 - **`spec.roles`**: each role embeds a full `LeaderWorkerSetTemplateSpec`
-- **N-dimensional coordinated rolling update**: roles advance through rollout as one coordinated revision, not as unrelated updates
-- **per-revision headless Services**: names like `{name}-{revision}-{role}-prv` provide the basis for revision-aware traffic routing by upper-layer systems such as `llm-d`
+- **N-dimensional coordinated rolling update**: roles advance through rollout as one coordinated revision,
+  not as unrelated updates
+- **per-revision headless Services**: names like `{name}-{revision}-{role}-prv` provide the basis
+  for revision-aware traffic routing by upper-layer systems such as `llm-d`
 - **current scope limits**: no HPA/VPA, no multi-cluster support, and no non-LWS backend support in the current draft
 
 Placed next to `RBG`, the difference is fairly clear:
 
 - `RBG` is more general and can use non-LWS backends
-- `DisaggregatedSet` is more explicitly rooted in the LWS ecosystem and focused on coordinated multi-LWS rollout and service orchestration
+- `DisaggregatedSet` is more explicitly rooted in the LWS ecosystem and focused on coordinated
+  multi-LWS rollout and service orchestration
 
 ## 7. AIBrix
 
@@ -265,7 +283,8 @@ Kthena v1.0.0 removed `AutoscalingPolicyBinding`; existing autoscaling targets
 must move into `AutoscalingPolicy.spec.homogeneousTarget`,
 `heterogeneousTarget`, or `disaggregatedTarget` before upgrading.
 
-At the same time, public proposals and follow-up PRs show ongoing exploration of **LWS API compatibility**. That places LWS more as a compatible northbound interface than as the only internal primitive.
+At the same time, public proposals and follow-up PRs show ongoing exploration of **LWS API compatibility**.
+That places LWS more as a compatible northbound interface than as the only internal primitive.
 
 ## 9. Dynamo
 
@@ -309,31 +328,38 @@ The Kubernetes deployment guide and Grove documentation point in a clear directi
 
 ## 11. Scenario view
 
-The cases below are intentionally simplified. The aim is to show ecosystem and infrastructure alignment, not to rank the projects abstractly.
+The cases below are intentionally simplified. The aim is to show ecosystem and infrastructure alignment,
+not to rank the projects abstractly.
 
 ### Volcano environments
 
-`Kthena` sits closest to the `Volcano` scheduling and platform model. Gang scheduling, topology-aware placement, and inference role orchestration can be understood in one ecosystem.
+`Kthena` sits closest to the `Volcano` scheduling and platform model. Gang scheduling,
+topology-aware placement, and inference role orchestration can be understood in one ecosystem.
 
 ### KServe environments
 
-`KServe + llm-d` is currently the most natural public combination: the former provides the platform entry point and governance layer, while the latter provides the distributed serving layer.
+`KServe + llm-d` is currently the most natural public combination: the former provides the platform
+entry point and governance layer, while the latter provides the distributed serving layer.
 
 ### vLLM environments
 
-`vLLM Production Stack` fits the lighter upstream deployment path. `llm-d` fits the cases where cluster-wide routing, KV locality, and PD orchestration become central concerns.
+`vLLM Production Stack` fits the lighter upstream deployment path. `llm-d` fits the cases where
+cluster-wide routing, KV locality, and PD orchestration become central concerns.
 
 ### NVIDIA-oriented environments
 
-`Dynamo` together with `Grove` places more emphasis on an integrated path across profiler, planner, backend behavior, KV handling, and multi-node orchestration.
+`Dynamo` together with `Grove` places more emphasis on an integrated path across profiler, planner,
+backend behavior, KV handling, and multi-node orchestration.
 
 ### Vanilla Kubernetes environments
 
-`AIBrix` currently presents the clearest platform-modularization path. `Envoy Gateway`, `StormService`, `Router`, `PodAutoscaler`, and `KV Cache` form a relatively complete control-plane story.
+`AIBrix` currently presents the clearest platform-modularization path. `Envoy Gateway`, `StormService`,
+`Router`, `PodAutoscaler`, and `KV Cache` form a relatively complete control-plane story.
 
 ### SGLang environments
 
-`SGLang` and `RBG` are more naturally upstream/downstream complements: the former covers runtime and gateway, while the latter covers the multi-role workload API.
+`SGLang` and `RBG` are more naturally upstream/downstream complements: the former covers runtime and gateway,
+while the latter covers the multi-role workload API.
 
 ### Upstream primitive path
 
@@ -344,7 +370,8 @@ The cases below are intentionally simplified. The aim is to show ecosystem and i
 
 ## 12. The boundary of PD disaggregation
 
-PD disaggregation is part of a broader systems design question. Even so, support for PD does not imply that PD is a good fit in every environment.
+PD disaggregation is part of a broader systems design question. Even so, support for PD does not
+imply that PD is a good fit in every environment.
 
 It tends to make the most sense when:
 

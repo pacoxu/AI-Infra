@@ -10,7 +10,8 @@ source_urls:
 
 # 【2020】拜耳作物科学以 15,000 节点的 GKE 集群为未来播种
 
-<img width="683" height="332" alt="Bayer Crop Science GKE 15,000 nodes" src="https://github.com/user-attachments/assets/c368f845-08e9-4dbd-8d58-373a6b3f2f51" />
+<img width="683" height="332" alt="Bayer Crop Science GKE 15,000 nodes"
+  src="https://github.com/user-attachments/assets/c368f845-08e9-4dbd-8d58-373a6b3f2f51" />
 
 ## 背景
 
@@ -76,7 +77,8 @@ source_urls:
 - 避免某些区域 IP 紧张、某些区域 IP 浪费；
 - 让超大规模区域型集群更容易落地，而不必为了地址规划牺牲架构设计。
 
-<img width="905" height="547" alt="Regional clusters custom subnet mode" src="https://github.com/user-attachments/assets/c2f6d86a-1283-4be7-969c-6f53ed9cb13c" />
+<img width="905" height="547" alt="Regional clusters custom subnet mode"
+  src="https://github.com/user-attachments/assets/c2f6d86a-1283-4be7-969c-6f53ed9cb13c" />
 
 ### 3. 让单一集群承载更大的统一资源池
 
@@ -88,7 +90,8 @@ source_urls:
 这使得客户可以在单一 GKE 集群内承载更大的工作负载池，而不需要优先从
 "怎么拆集群"开始思考。
 
-<img width="865" height="377" alt="GKE supports 15,000 worker nodes and 50,000 pods" src="https://github.com/user-attachments/assets/af9b448d-76b6-4ed5-ae28-c51f69b8a55d" />
+<img width="865" height="377" alt="GKE supports 15,000 worker nodes and 50,000 pods"
+  src="https://github.com/user-attachments/assets/af9b448d-76b6-4ed5-ae28-c51f69b8a55d" />
 
 ## 这对拜耳意味着什么？
 
@@ -121,7 +124,8 @@ source_urls:
 当集群规模进入万节点量级后，客户真正购买的不只是控制平面托管，
 而是云厂商在网络、配额、地址管理和产品集成上的整体工程能力。
 
-<img width="1003" height="284" alt="Why this matters for large-scale clusters" src="https://github.com/user-attachments/assets/71e42d87-bde7-4649-ab82-fb7d0da67cc4" />
+<img width="1003" height="284" alt="Why this matters for large-scale clusters"
+  src="https://github.com/user-attachments/assets/71e42d87-bde7-4649-ab82-fb7d0da67cc4" />
 
 ## 总结
 

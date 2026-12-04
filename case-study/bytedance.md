@@ -10,7 +10,8 @@ canonical_path: case-study/bytedance.md
 
 ## 一句话结论
 
-字节开源围绕大规模 Kubernetes 控制面改造：`KubeBrain` 换元存储、`Godel` 做混部调度、`Katalyst` 增强节点、`kubeadmiral/podseidon` 管多集群，并外溢到 AIBrix / KubeRay 等 AI 编排。
+字节开源围绕大规模 Kubernetes 控制面改造：`KubeBrain` 换元存储、`Godel` 做混部调度、`Katalyst` 增强节点、`kubeadmiral/podseidon` 管多集群，
+并外溢到 AIBrix / KubeRay 等 AI 编排。
 
 ## 参考输入
 

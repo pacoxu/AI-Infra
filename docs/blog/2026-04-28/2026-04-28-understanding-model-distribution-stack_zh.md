@@ -135,8 +135,10 @@ flowchart TB
 
 这张图可以从三个视角来读：
 
-- **提供方 / 服务端视角**：蓝色背景代表 `Docker image / OCI artifact` 路线，Harbor 在这里更像企业内部的 `local Docker Hub / distribution`，ModelPack 负责把模型变成 OCI artifact；橙色背景代表 `model distribution` 路线，Hugging Face、ModelScope 和 MatrixHub 都属于这一侧。
-- **下载获取视角**：这里明确区分三种下载模式。`HF-compatible SDK / CLI / API` 对应前两种：`1. 直连 Hugging Face`，`2. 访问本地 MatrixHub`；第三种是 `OCI 改造后通过 Docker Hub / Harbor 拉取`。Dragonfly 位于文件分发层，负责 node 级 P2P。
+- **提供方 / 服务端视角**：蓝色背景代表 `Docker image / OCI artifact` 路线，Harbor 在这里更像企业内部的 `local Docker Hub / distribution`，
+  ModelPack 负责把模型变成 OCI artifact；橙色背景代表 `model distribution` 路线，Hugging Face、ModelScope 和 MatrixHub 都属于这一侧。
+- **下载获取视角**：这里明确区分三种下载模式。`HF-compatible SDK / CLI / API` 对应前两种：`1. 直连 Hugging Face`，`2. 访问本地 MatrixHub`；
+  第三种是 `OCI 改造后通过 Docker Hub / Harbor 拉取`。Dragonfly 位于文件分发层，负责 node 级 P2P。
 - **最终使用者视角**：模型文件先进入 node 本地缓存，再进入 GPU worker；`ModelExpress` 则位于更靠后的运行时层，处理 worker-to-worker、甚至 GPU-to-GPU 的权重共享与冷启动优化。
 
 颜色也有含义：

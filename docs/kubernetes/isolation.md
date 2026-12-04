@@ -315,7 +315,7 @@ on-demand execution with strong isolation guarantees.
 ### Comparison: Kata vs gVisor for AI
 
 | Feature | Kata Containers | gVisor |
-|---------|----------------|--------|
+| --------- | ---------------- | -------- |
 | GPU Support | ✅ Yes | ❌ No |
 | Overhead | Low (near-native) | Medium (syscall overhead) |
 | Boot Time | Fast (< 1s) | Very Fast (< 100ms) |
@@ -931,7 +931,7 @@ crictl restore <checkpoint-name> <pod-id>
   start. See
   [Dynamo Snapshot (Checkpoint / Restore)](../inference/model-lifecycle.md#dynamo-snapshot-checkpoint--restore)
   and
-  [upstream snapshot docs](https://github.com/ai-dynamo/dynamo/blob/main/docs/kubernetes/snapshot.md).
+  [upstream snapshot docs](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md).
   For application-level sleep/wake on shared GPU pools (not process CRIU), see
   [llm-d Fast Model Actuation](../inference/model-lifecycle.md#llm-d-fast-model-actuation).
 
@@ -980,12 +980,12 @@ made it more practical:
 
 ### Projects and Resources
 
-- <a href="https://criu.org/">CRIU Official Site</a>
+- <a href="https://github.com/checkpoint-restore/criu">CRIU project repository</a>
 - <a href="https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2008-forensic-container-checkpointing">
   Kubernetes KEP-2008: Forensic Container Checkpointing</a>
 - <a href="https://github.com/NVIDIA/cuda-checkpoint">NVIDIA cuda-checkpoint</a>:
   GPU checkpoint/restore utility for CUDA applications (driver 550+)
-- <a href="https://github.com/ai-dynamo/dynamo/blob/main/docs/kubernetes/snapshot.md">
+- <a href="https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md">
   Dynamo Snapshot</a>: CRIU + cuda-checkpoint for fast inference worker restore
 - <a href="https://developer.nvidia.com/blog/nvidia-dynamo-snapshot-fast-startup-for-inference-workloads-on-kubernetes/">
   NVIDIA Blog: Dynamo Snapshot fast startup</a>
@@ -1016,7 +1016,7 @@ Combine multiple isolation mechanisms:
 Match isolation strength to threat model:
 
 | Workload Type | Isolation Level | Recommended Approach |
-|---------------|----------------|---------------------|
+| --------------- | ---------------- | --------------------- |
 | Trusted Internal Training | Standard | cgroups + SecurityContext |
 | Multi-Tenant Inference | Enhanced | + User namespaces |
 | External User Code | Strong | Kata Containers + Agent Sandbox |
@@ -1072,10 +1072,10 @@ Track isolation effectiveness:
   Kubernetes WG Batch</a>
 - <a href="https://github.com/kubernetes/community/blob/master/wg-device-management/README.md">
   Kubernetes WG Device Management</a>
-- <a href="https://www.cncf.io/blog/2023/12/15/container-isolation-gone-wrong/">
-  CNCF: Container Isolation Gone Wrong</a>
-- <a href="https://kubernetes.io/blog/2023/08/14/forensic-container-analysis/">
-  Kubernetes Blog: Forensic Container Checkpointing</a>
+- <a href="https://www.cncf.io/blog/2022/11/09/multi-tenancy-in-kubernetes-implementation-and-optimization/">
+  CNCF: Multi-tenancy in Kubernetes: implementation and optimization</a>
+- <a href="https://kubernetes.io/blog/2023/03/10/forensic-container-analysis/">
+  Kubernetes Blog: Forensic container analysis</a>
 
 ---
 

@@ -316,12 +316,12 @@ Full comparison with llm-d Fast Model Actuation, YAML sketches, and
 constraints:
 [Dynamo Snapshot (Checkpoint / Restore)](./model-lifecycle.md#dynamo-snapshot-checkpoint--restore).
 Upstream:
-[docs/kubernetes/snapshot.md](https://github.com/ai-dynamo/dynamo/blob/main/docs/kubernetes/snapshot.md).
+[docs/kubernetes/snapshot.md](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md).
 
 ## KVBM: The Center Of Dynamo's State Plane
 
 The official
-[KVBM README](https://github.com/ai-dynamo/dynamo/blob/main/lib/bindings/kvbm/README.md)
+[KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md)
 makes it clear that KVBM is not just a cache container. It is the state-plane
 orchestration layer that tracks block lifecycle, memory tier placement, and
 cross-node movement.
@@ -515,10 +515,10 @@ broader inference and post-training platform.
 ## References
 
 - [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo)
-- [Dynamo Snapshot (Kubernetes)](https://github.com/ai-dynamo/dynamo/blob/main/docs/kubernetes/snapshot.md)
+- [Dynamo Snapshot (Kubernetes)](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md)
 - [NVIDIA Dynamo Snapshot blog](https://developer.nvidia.com/blog/nvidia-dynamo-snapshot-fast-startup-for-inference-workloads-on-kubernetes/)
 - [Model Lifecycle — Dynamo Snapshot](./model-lifecycle.md#dynamo-snapshot-checkpoint--restore)
-- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/main/lib/bindings/kvbm/README.md)
+- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md)
 - [ai-dynamo/kvcr](https://github.com/ai-dynamo/kvcr)
 - [KVCR Design Overview](https://github.com/ai-dynamo/kvcr/blob/main/docs/design_overview.md)
 - [matrixhub-ai/matrixhub](https://github.com/matrixhub-ai/matrixhub)
