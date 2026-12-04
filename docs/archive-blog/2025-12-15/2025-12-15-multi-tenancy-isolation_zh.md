@@ -567,7 +567,7 @@ spec:
 
 **参考**:
 
-- <a href="https://www.cncf.io/reports/cncf-technology-radar/">CNCF 技术雷达图</a>
+- <a href="https://radar.cncf.io/">CNCF 技术雷达图</a>
 
 ## 多租户 AI 基础设施的最佳实践
 
@@ -639,7 +639,7 @@ AI 基础设施中的多租户隔离需要一种平衡安全性、性能和运�
 - <a href="https://github.com/confidential-containers/confidential-containers">Confidential Containers</a>
 - <a href="https://cloud.google.com/blog/products/containers-kubernetes/agentic-ai-on-kubernetes-and-gke">
   GKE Agent Sandbox</a>
-- <a href="https://www.cncf.io/reports/cncf-technology-radar/">CNCF 技术雷达图</a>
+- <a href="https://radar.cncf.io/">CNCF 技术雷达图</a>
 - <a href="https://mp.weixin.qq.com/s/W189KuI4QG3WEhsDLov31A">模型 - 多租户安全隔离</a>
 
 ---

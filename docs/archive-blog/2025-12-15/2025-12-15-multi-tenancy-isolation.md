@@ -579,7 +579,7 @@ Different multicluster solutions provide varying levels of isolation, as illustr
 
 **Reference**:
 
-- <a href="https://www.cncf.io/reports/cncf-technology-radar/">CNCF Technology Radar</a>
+- <a href="https://radar.cncf.io/">CNCF Technology Radar</a>
 
 ## Best Practices for Multi-Tenant AI Infrastructure
 
@@ -652,7 +652,7 @@ strategies with specific use cases, organizations can build secure, efficient, a
 - <a href="https://github.com/confidential-containers/confidential-containers">Confidential Containers</a>
 - <a href="https://cloud.google.com/blog/products/containers-kubernetes/agentic-ai-on-kubernetes-and-gke">
   GKE Agent Sandbox</a>
-- <a href="https://www.cncf.io/reports/cncf-technology-radar/">CNCF Technology Radar</a>
+- <a href="https://radar.cncf.io/">CNCF Technology Radar</a>
 - <a href="https://mp.weixin.qq.com/s/W189KuI4QG3WEhsDLov31A">模型 - 多租户安全隔离 (Chinese Article)</a>
 
 ---
