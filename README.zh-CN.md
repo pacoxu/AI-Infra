@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-17
+last_updated: 2026-11-30
 tags: ai-infrastructure, kubernetes, learning-path, landscape
 ---
 
@@ -140,8 +140,9 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 - [AI 智能体平台与框架](./agent-infra/README.md)
 - [生产级 Agent Infra：9 层 + 4 横切能力](./agent-infra/ai-agent-infra-9-layers-zh.md)
 - [Agent 沙箱控制面（2026-10）](./agent-infra/sandbox-control-planes-zh.md)
-- [Agent 沙箱项目全景：11 个项目按层对比（2026-11）](./agent-infra/sandbox-landscape-2026-11-zh.md)
+- [Agent 沙箱项目全景：12 个项目按层对比（2026-11）](./agent-infra/sandbox-landscape-2026-11-zh.md)
 - [Agent Sandbox 运行时基准：runc / gVisor / Kata / VM](./agent-infra/runtime-benchmark.md)
+- [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
 
 #### 案例研究
 
@@ -317,8 +318,8 @@ AI 网关为 LLM API 提供路由、负载均衡和管理，
   - Kubernetes 原生智能体平台:
     - [`KAgent`](https://github.com/kagent-dev/kagent): CNCF Sandbox - K8s 原生
       智能体编排
-    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): Volcano
-      生态系统中的智能体编排
+    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): 面向 Agent
+      会话与代码解释器的路由和 Kubernetes 沙箱生命周期管理
     - [`Volcano Kthena`](https://github.com/volcano-sh/kthena): Volcano 中的高级智能体调度
     - [`KubeEdge Sedna`](https://github.com/kubeedge/sedna): 边云协同 AI 与联邦学习
     - [`Kubernetes SIG Agent Sandbox`](https://github.com/kubernetes-sigs/agent-sandbox):

@@ -2,8 +2,8 @@
 status: Active
 maintainer: pacoxu
 date: 2026-11-17
-last_updated: 2026-11-17
-tags: agent-sandbox, agent-substrate, kagent, google-ax, opensandbox, openkruise, cubesandbox, e2b, microsandbox, sandbox-runtime, nvx, ai-infrastructure
+last_updated: 2026-11-30
+tags: agent-sandbox, agent-substrate, agentcube, kagent, google-ax, opensandbox, openkruise, cubesandbox, e2b, microsandbox, sandbox-runtime, nvx, ai-infrastructure
 canonical_path: agent-infra/sandbox-landscape-2026-11-zh.md
 source_urls:
   - https://github.com/kubernetes-sigs/agent-sandbox
@@ -19,6 +19,7 @@ source_urls:
   - https://github.com/superradcompany/microsandbox
   - https://github.com/anthropics/sandbox-runtime
   - https://github.com/microsoft/nvx
+  - https://github.com/volcano-sh/agentcube
 ---
 
 # Agent 沙箱项目全景（2026-11）
@@ -50,6 +51,7 @@ source_urls:
 | 项目 | 层 | 与 K8s 的关系 | 隔离边界 | 挂起 / 快照 | 版本（2026-11-17） | Star |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) | 沙箱原语 | `Sandbox` = 一个有状态 Pod；CRD + 控制器 | 由 RuntimeClass 决定：gVisor、Kata（QEMU / Firecracker）、urunc、AWS Nitro 等 | 自身不做内存快照；GKE 上可配 Pod Snapshot（有示例） | v1.0.11（11-12） | 4.6K |
+| [Volcano AgentCube](https://github.com/volcano-sh/agentcube) | Agent 会话与沙箱平台 | `AgentRuntime` / `CodeInterpreter`；会话路由；CodeInterpreter 可认领 Agent Sandbox warm pool | 由 workload template / RuntimeClass 决定；提供 microVM 沙箱路径 | 会话复用；闲置 TTL 与最大时长回收；CodeInterpreter 可用预热池 | v0.1.0（首个正式版，04-17） | — |
 | [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) | 沙箱服务 | K8s provider 为自家 `BatchSandbox`（默认）或 SIG agent-sandbox；也可只用 Docker | RuntimeClass：gVisor / Kata / Firecracker | Firecracker 沙箱可带内存和磁盘暂停恢复；BatchSandbox 用 rootfs 快照镜像 | release-1.3.0-rc.1（11-16） | 17.5K |
 | [OpenKruise Agents](https://github.com/openkruise/agents) | 沙箱原语 + 数据面 | `agents.kruise.io` CRD，另有 E2B 兼容 API | RuntimeClass | 探针驱动的自动暂停恢复；`CheckpointRestore` 保留 rootfs 可写层 | v0.6.0（10-07） | — |
 | [Agent Substrate](https://github.com/agent-substrate/substrate) | Actor 运行时 | `WorkerPool`、`SandboxConfig` 是 CRD；actor 状态在自有控制面 + PostgreSQL | 每个运行中的 actor 一个 gVisor（默认）或 Kata + Cloud Hypervisor microVM，按 WorkerPool 选 | 进程级内存快照，恢复 < 500 ms | v1.0.0（11-05） | 7.4K |
@@ -74,6 +76,23 @@ source_urls:
 - 自身不做内存快照；GKE 上可以配 Pod Snapshot，仓库里有示例。
 - KubeVirt 目前只有提案（[#1157](https://github.com/kubernetes-sigs/agent-sandbox/issues/1157)、
   [#1650](https://github.com/kubernetes-sigs/agent-sandbox/issues/1650)），没有合入的集成。
+
+### Volcano AgentCube
+
+[volcano-sh/agentcube](https://github.com/volcano-sh/agentcube) 是 Volcano 社区的 Agent /
+Code Interpreter 执行平台项目。首个正式版
+[v0.1.0](https://github.com/volcano-sh/agentcube/releases/tag/v0.1.0) 于 2026-04-17
+发布；API 仍在演进中，需按早期项目评估。
+
+- `AgentRuntime` 面向有状态 Agent 会话，`CodeInterpreter` 面向受限代码执行。
+- Router 依据会话 ID 路由到对应沙箱；Workload Manager 管理创建、warm pool 和闲置 / 最大时长回收。
+- CodeInterpreter 可通过上游 Agent Sandbox 的 `SandboxTemplate` 和 `SandboxClaim` 认领预热 Pod。
+- PicoD 提供沙箱内执行与文件 API；Router 使用短期 JWT 对请求进行认证。Redis / Valkey 保存会话映射。
+- 它位于 Agent 会话路由和沙箱生命周期层，不是 Volcano Scheduler 插件，也不是独立隔离运行时。具体隔离边界取决于沙箱模板与集群 runtime 配置。
+
+AgentCube 与 SIG Agent Sandbox 的关系是高层工作负载 API 复用底层 Sandbox 认领机制；
+二者不是同一层的替代品。v0.1.0 文档描述的 JWT / PicoD 保护的是 Router 到沙箱 daemon
+的调用，不等于对沙箱内所有工具、凭证和出站流量的完整策略治理。
 
 ### OpenSandbox
 
@@ -219,4 +238,5 @@ KEP-5972 Dynamic Containers 想在 Kubernetes API 里补上相近的能力：通
 - <a href="https://github.com/superradcompany/microsandbox">`superradcompany/microsandbox`</a>
 - <a href="https://github.com/anthropics/sandbox-runtime">`anthropics/sandbox-runtime`</a>：Anthropic
 - <a href="https://github.com/microsoft/nvx">`microsoft/nvx`</a>：Microsoft Research 研究原型
+- <a href="https://github.com/volcano-sh/agentcube">`volcano-sh/agentcube`</a>：Agent 会话路由、Kubernetes 工作负载 API 和沙箱生命周期
 - [AI Agent Platforms and Frameworks](./README.md)：英文总览，含 2026-11 更新小节

@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-06
+last_updated: 2026-11-30
 tags: kubernetes, ai-infrastructure, scheduling, resource-management, topology-aware-scheduling
 canonical_path: docs/kubernetes/README.md
 ---
@@ -93,6 +93,9 @@ workload isolation.
   isolation techniques including cgroups, security contexts, user namespaces,
   VM-based isolation (Kata Containers, gVisor), and checkpoint/restore for
   AI workloads
+- **[Kubernetes v1.38 Agent Execution Environment (Chinese)](../blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)**:
+  Dynamic Containers, node-local volumes, Pod-level resources, authorization
+  guardrails, control-plane scaling, and Volcano AgentCube
 
 #### Scalability and Large-Scale Clusters
 
