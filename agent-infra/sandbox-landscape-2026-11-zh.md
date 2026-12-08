@@ -225,6 +225,8 @@ KEP-5972 Dynamic Containers 想在 Kubernetes API 里补上相近的能力：通
 
 ## 参考
 
+- [KCD Hangzhou 2026 Agent Infra 专场笔记](./kcd-hangzhou-2026-agent-infra-zh.md)：
+  暂停恢复、数据挂载、出口治理、K3K、内存共享等议题的补充
 - <a href="https://github.com/kubernetes-sigs/agent-sandbox">`kubernetes-sigs/agent-sandbox`</a>：Kubernetes SIG Apps 子项目
 - <a href="https://github.com/opensandbox-group/OpenSandbox">`opensandbox-group/OpenSandbox`</a>：原 `alibaba/OpenSandbox`
 - <a href="https://github.com/openkruise/agents">`openkruise/agents`</a>：OpenKruise（CNCF 孵化项目）子项目

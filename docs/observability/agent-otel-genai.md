@@ -13,6 +13,11 @@ and sandbox operations for end-to-end debugging and cost attribution. Use
 OpenTelemetry (OTel) traces for execution topology and structured events for
 causal records; neither model replaces the other.
 
+See also the
+[KCD Hangzhou 2026 observability notes](./kcd-hangzhou-2026-observability-zh.md)
+for upstream OTel GenAI SemConv (`invoke_workflow`, Skill, A2A) and
+evidence-chain practices.
+
 ## Trace topology and context propagation
 
 Represent synchronous work with parent-child spans:

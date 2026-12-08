@@ -567,6 +567,7 @@ examples:
 - [Seamlessly Deploying a Swarm of LoRA Adapters with NVIDIA NIM](https://developer.nvidia.com/blog/seamlessly-deploying-a-swarm-of-lora-adapters-with-nvidia-nim/)
 - [Scaling Semantic Routing with Extensible LoRA - vLLM](https://blog.vllm.ai/2025/10/27/semantic-router-modular.html)
 - [LoRA: Low-Rank Adaptation of Large Language Models (Paper)](https://arxiv.org/abs/2106.09685)
+- [KCD Hangzhou 2026: vLLM LoRA adapters with a classification head (Chinese)](./kcd-hangzhou-2026-serving-zh.md)
 
 ### Projects and Platforms
 

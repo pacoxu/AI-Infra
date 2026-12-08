@@ -127,6 +127,8 @@ kubectl apply -k config/default
 - **White Paper**: [arxiv.org/abs/2504.03648](https://arxiv.org/abs/2504.03648)
 - **Slack**: [#aibrix](https://vllm-dev.slack.com/archives/C08EQ883CSV)
 - **GitHub**: [vllm-project/aibrix](https://github.com/vllm-project/aibrix)
+- **KCD Hangzhou 2026**: `ModelClaim` + kvcached long-tail dense deployment,
+  see the [serving track notes](./kcd-hangzhou-2026-serving-zh.md)
 
 ## Notable Presentations
 
