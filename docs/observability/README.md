@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-11-04
+last_updated: 2026-12-08
 tags: observability, monitoring, metrics, gpu, llm, inference
 canonical_path: docs/observability/README.md
 ---
@@ -24,7 +24,9 @@ AI workload observability spans multiple layers:
 
 For agent-to-tool-to-sandbox trace correlation, event fields, queries, and
 dashboard recommendations, see [Agent, Tool, and Sandbox
-Observability](agent-otel-genai.md).
+Observability](agent-otel-genai.md). For the KCD Hangzhou 2026 talks on
+agent trajectories, OTel GenAI SemConv, PD-path TTFT diagnosis, and J/token,
+see the [track notes](kcd-hangzhou-2026-observability-zh.md).
 
 ## Infrastructure-Side Observability
 

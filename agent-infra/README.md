@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-30
+last_updated: 2026-12-08
 tags: ai-agents, agentic-workflow, kubernetes, mcp, agent-platforms
 canonical_path: agent-infra/README.md
 ---
@@ -25,6 +25,7 @@ Language Models (LLMs) as their core reasoning engine.
 - [Agent Sandbox Infrastructure](#agent-sandbox-infrastructure)
 - [Sandbox control planes (2026-10)](./sandbox-control-planes-zh.md)
 - [Sandbox landscape (2026-11)](./sandbox-landscape-2026-11-zh.md)
+- [KCD Hangzhou 2026 Agent Infra notes](./kcd-hangzhou-2026-agent-infra-zh.md)
 - [Agent Infrastructure Components](#agent-infrastructure-components)
 - [CNCF and Ecosystem Initiatives](#cncf-and-ecosystem-initiatives)
 - [Learning Topics](#learning-topics)
@@ -903,6 +904,8 @@ boundary choices**.
   Agent Substrate
 - <a href="./sandbox-landscape-2026-11-zh.md">Agent 沙箱项目全景（2026-11）</a>:
   layer-by-layer comparison in Chinese
+- <a href="./kcd-hangzhou-2026-agent-infra-zh.md">KCD Hangzhou 2026 Agent Infra 笔记</a>:
+  suspend/resume, data, egress, isolation, and memory-sharing talks
 - <a href="https://github.com/Katakate/k7">k7 (Kata sandbox)</a>
 - <a href="https://unikraft.org/">Unikraft</a>
 - <a href="../docs/kubernetes/isolation.md#6-agent-sandbox">Detailed implementation

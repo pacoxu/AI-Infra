@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-30
+last_updated: 2026-12-08
 tags: blog, kubernetes, ai-infrastructure
 ---
 
@@ -11,6 +11,21 @@ Older posts have been archived to [docs/archive-blog](../archive-blog/README.md)
 
 This directory contains blog posts and articles about AI infrastructure,
 Kubernetes scheduling, and related topics.
+
+## 2026-12-08: KCD Hangzhou 2026 AI Infra 速览：27 个议题里的六个信号
+
+- [KCD Hangzhou 2026 AI Infra 速览：27 个议题里的六个信号 (Chinese)](./2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
+
+Digest of the 27 public decks from KCD Hangzhou 2026 (2026-11-28) with
+per-talk one-liners and links to three track notes:
+
+- **Serving**: [image/weight/GPU-state cold start](../inference/kcd-hangzhou-2026-serving-zh.md),
+  AIBrix `ModelClaim`, vLLM GLM-5.3, llm-d on MUSA, GPU checkpoint/restore.
+- **Observability**: [agent trajectories, OTel GenAI, "real vs fake TTFT"](../observability/kcd-hangzhou-2026-observability-zh.md),
+  Knsight, Aitra.
+- **Agent Infra**: [sandbox suspend/resume, data, egress, isolation, memory sharing](../../agent-infra/kcd-hangzhou-2026-agent-infra-zh.md).
+- **Keynotes**: CNCF update, 招商银行 Agentic RL → Agent Infra, 千问 online/offline
+  GPU co-location, and the agent-sandbox 1.0 → Dynamic Containers talk.
 
 ## 2026-11-26: Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境
 

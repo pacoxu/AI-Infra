@@ -116,6 +116,7 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 - [大规模 MoE 模型](./docs/inference/large-scale-experts.md)
 - [模型生命周期管理](./docs/inference/model-lifecycle.md)
 - [模型分发全景](./docs/inference/model-distribution-stack.md)
+- [KCD Hangzhou 2026：AI Infra & LLM Serving 专场笔记](./docs/inference/kcd-hangzhou-2026-serving-zh.md)
 - [性能测试](./docs/inference/performance-testing.md)
 - [推理 Conformance 与 Preflight 门禁](./docs/inference/inference-conformance.md)
 
@@ -134,6 +135,7 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 
 - [可观测性概述](./docs/observability/README.md)
 - [Agent、Tool 与 Sandbox 可观测性（OTel GenAI）](./docs/observability/agent-otel-genai.md)
+- [KCD Hangzhou 2026：AI Observability & Reliability 专场笔记](./docs/observability/kcd-hangzhou-2026-observability-zh.md)
 
 #### AI 智能体
 
@@ -143,6 +145,8 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 - [Agent 沙箱项目全景：12 个项目按层对比（2026-11）](./agent-infra/sandbox-landscape-2026-11-zh.md)
 - [Agent Sandbox 运行时基准：runc / gVisor / Kata / VM](./agent-infra/runtime-benchmark.md)
 - [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+- [KCD Hangzhou 2026：Agent Infra 专场笔记](./agent-infra/kcd-hangzhou-2026-agent-infra-zh.md)
+- [KCD Hangzhou 2026 速览：27 个议题里的六个信号](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
 
 #### 案例研究
 

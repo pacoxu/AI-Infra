@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-10-20
+last_updated: 2026-12-08
 tags: inference, llm, vllm, serving, optimization
 canonical_path: docs/inference/README.md
 ---
@@ -30,6 +30,7 @@ More details about specific platforms and techniques:
 - [Performance Testing & Benchmark Tools](./performance-testing.md)
 - [SuperNode architectures（Vera Rubin NVL72、Shanghai Cube）](../hardware/supernode.md)
 - [Inference Conformance and Preflight Gate](./inference-conformance.md)
+- [KCD Hangzhou 2026: AI Infra & LLM Serving Track Notes (Chinese)](./kcd-hangzhou-2026-serving-zh.md)
 
 ## Inference Platform Landscape
 
