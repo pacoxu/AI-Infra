@@ -351,6 +351,9 @@ Modern hardware features accelerate model offloading:
 
 ## Fast Model Actuation
 
+> KCD Hangzhou 2026 added an Alibaba Cloud FMA talk (resident worker hot-swap);
+> see the [serving track notes](./kcd-hangzhou-2026-serving-zh.md).
+
 Fast model actuation (FMA) minimizes the time to swap which model a GPU is
 serving, or to bring a new replica online, without changing steady-state
 inference throughput. Value is **actuation speed**, not tokens/sec.
@@ -459,6 +462,9 @@ Use Low-Rank Adaptation (LoRA) for fast model switching:
 ---
 
 ## Dynamo Snapshot (Checkpoint / Restore)
+
+> For the Kubernetes-native path (KEP-2008 → KEP-5823 → KEP-6274) presented at
+> KCD Hangzhou 2026, see the [serving track notes](./kcd-hangzhou-2026-serving-zh.md).
 
 [Dynamo Snapshot](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md)
 is NVIDIA Dynamo’s infrastructure for **fast-starting GPU workers** by

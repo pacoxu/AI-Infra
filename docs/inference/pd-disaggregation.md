@@ -973,6 +973,7 @@ across heterogeneous GPU clusters.
 
 ## References
 
+- [KCD Hangzhou 2026: zero-downtime P/D upgrade and llm-d on MUSA (Chinese)](./kcd-hangzhou-2026-serving-zh.md)
 - <https://github.com/kubernetes-sigs/lws>
 - <https://github.com/llm-d/llm-d>
 - <https://github.com/llm-d/llm-d-routing-sidecar>

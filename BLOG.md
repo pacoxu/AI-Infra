@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-13
+last_updated: 2026-11-30
 tags: blog, ai-infrastructure
 ---
 
@@ -16,6 +16,8 @@ This page is the public entry point for blog posts in `AI-Infra`.
 
 ## Recent Posts
 
+- [KCD Hangzhou 2026 AI Infra 速览：27 个议题里的六个信号](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
+- [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
 - [Agent 沙盒十个月：从 agent-sandbox 1.0 到 Dynamic Containers](./docs/blog/2026-09-30/2026-09-30-agent-sandbox-k8s-ecosystem-update_zh.md)
 - [LWS v0.11.0：KEP-666 原生 Gang Scheduling 落地](./docs/blog/2026-09-28/2026-09-28-lws-v0.11.0-kep-666-gang-scheduling_zh.md)
 - [KEP-5972 Dynamic Containers：把十年不变的 Pod 容器列表改成动态执行信封](./docs/blog/2026-09-17/2026-09-17-kep-5972-dynamic-containers_zh.md)

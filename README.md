@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-17
+last_updated: 2026-11-30
 tags: ai-infrastructure, kubernetes, learning-path, landscape
 ---
 
@@ -119,6 +119,7 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 - [Large-Scale MoE Models](./docs/inference/large-scale-experts.md)
 - [Model Lifecycle Management](./docs/inference/model-lifecycle.md)
 - [Model Distribution Stack](./docs/inference/model-distribution-stack.md)
+- [KCD Hangzhou 2026: AI Infra & LLM Serving Track Notes (Chinese)](./docs/inference/kcd-hangzhou-2026-serving-zh.md)
 - [Performance Testing](./docs/inference/performance-testing.md)
 - [Inference Conformance and Preflight Gate](./docs/inference/inference-conformance.md)
 
@@ -137,14 +138,18 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 
 - [Observability Overview](./docs/observability/README.md)
 - [Agent, Tool, and Sandbox Observability (OTel GenAI)](./docs/observability/agent-otel-genai.md)
+- [KCD Hangzhou 2026: AI Observability & Reliability Track Notes (Chinese)](./docs/observability/kcd-hangzhou-2026-observability-zh.md)
 
 #### AI Agents
 
 - [AI Agent Platforms and Frameworks](./agent-infra/README.md)
 - [Production Agent Infra: 9 Layers + 4 Cross-Cutting Capabilities](./agent-infra/ai-agent-infra-9-layers-zh.md)
 - [Agent Sandbox Control Planes (Chinese, 2026-10)](./agent-infra/sandbox-control-planes-zh.md)
-- [Agent Sandbox Landscape: 11 Projects by Layer (Chinese, 2026-11)](./agent-infra/sandbox-landscape-2026-11-zh.md)
+- [Agent Sandbox Landscape: 12 Projects by Layer (Chinese, 2026-11)](./agent-infra/sandbox-landscape-2026-11-zh.md)
 - [Agent Sandbox Runtime Benchmark: runc vs gVisor vs Kata vs VM](./agent-infra/runtime-benchmark.md)
+- [Kubernetes v1.38 Agent Execution Environment (Chinese)](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+- [KCD Hangzhou 2026: Agent Infra Track Notes (Chinese)](./agent-infra/kcd-hangzhou-2026-agent-infra-zh.md)
+- [KCD Hangzhou 2026 Takeaways: 27 Talks, Six Signals (Chinese)](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
 
 #### Case Studies
 
@@ -326,8 +331,8 @@ can perceive, reason, and act.
   - Kubernetes-Native Agent Platforms:
     - [`KAgent`](https://github.com/kagent-dev/kagent): CNCF Sandbox - K8s-native
       agent orchestration
-    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): Agent
-      orchestration in Volcano ecosystem
+    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): session
+      routing and Kubernetes sandbox lifecycle for agents and code interpreters
     - [`Volcano Kthena`](https://github.com/volcano-sh/kthena): Advanced agent
       scheduling in Volcano
     - [`KubeEdge Sedna`](https://github.com/kubeedge/sedna): Edge-cloud
