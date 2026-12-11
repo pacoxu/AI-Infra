@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-30
+last_updated: 2026-12-11
 tags: kubernetes, ai-infrastructure, scheduling, resource-management, topology-aware-scheduling
 canonical_path: docs/kubernetes/README.md
 ---
@@ -11,6 +11,16 @@ canonical_path: docs/kubernetes/README.md
 Comprehensive guides for running AI workloads on Kubernetes, covering
 container lifecycle, scheduling optimization, resource management, and
 workload isolation.
+
+## AI/ML SIGs and Working Groups
+
+This 10 December 2026 snapshot shows which Special Interest Groups (SIGs)
+and Working Groups (WGs) support AI/ML workloads, and where the work of
+four archived WGs continues.
+
+![Kubernetes AI/ML SIGs, active WGs, and archived WG successors](../../diagrams/kubernetes-ai-ml-sigs-wgs.png)
+
+[Editable SVG](../../diagrams/kubernetes-ai-ml-sigs-wgs.svg)
 
 ## Learning Path
 
