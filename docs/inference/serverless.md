@@ -44,7 +44,7 @@ Based on industry analysis and platform capabilities, here's a comprehensive
 comparison of leading serverless AI inference platforms:
 
 | Platform | Cold Start | Max Execution | Pricing Model | Best Use Case |
-|----------|-----------|---------------|---------------|---------------|
+| ---------- | ----------- | --------------- | --------------- | --------------- |
 | Cyfuture AI | 3-7s | Unlimited | Enterprise hourly | Enterprise deployment |
 | AWS SageMaker | 1-10s | 15 min | Pay-per-request | Enterprise AWS integration |
 | Google Vertex AI | 2-8s | 60 min | Hourly compute | AutoML workflows |
@@ -322,7 +322,7 @@ For workloads outgrowing serverless constraints:
 
 **Learning Resources:**
 
-- <a href="https://aws.amazon.com/sagemaker/serverless-inference/">`AWS
+- <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html">`AWS
   SageMaker Serverless Overview`</a>
 - <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints-how-it-works.html">`How
   It Works Documentation`</a>
@@ -368,7 +368,7 @@ When choosing a serverless AI inference platform, consider:
 ### Decision Matrix
 
 | Requirement | Recommended Platform |
-|-------------|---------------------|
+| ------------- | --------------------- |
 | Enterprise AWS workloads | AWS SageMaker Serverless |
 | Kubernetes-native deployment | Knative + KServe |
 | Lowest cold start (<1s) | Potassium, Modal |
@@ -420,7 +420,7 @@ When choosing a serverless AI inference platform, consider:
 
 - <a href="https://knative.dev/">`Knative`</a>: Kubernetes-based serverless
   platform
-- <a href="https://aws.amazon.com/sagemaker/serverless-inference/">`AWS
+- <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html">`AWS
   SageMaker Serverless`</a>: AWS managed serverless inference
 - <a href="https://cloud.google.com/vertex-ai">`Google Vertex AI`</a>: Google
   Cloud AI platform
@@ -448,8 +448,8 @@ When choosing a serverless AI inference platform, consider:
 
 ### Community Resources
 
-- <a href="https://github.com/kubernetes/community/blob/master/wg-serving/README.md">`Kubernetes
-  WG Serving`</a>
+- <a href="https://github.com/kubernetes/community/blob/main/archive/wg-serving/README.md">`Kubernetes
+  WG Serving`</a> (archived)
 - <a href="https://kserve.github.io/website/">`KServe Community`</a>
 - <a href="https://github.com/knative/community">`Knative Community`</a>
 

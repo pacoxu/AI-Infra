@@ -949,7 +949,7 @@ The most effective approach often combines multiple strategies:
 ### Strategy Matrix
 
 | Workload Type | Primary Strategy | Secondary Strategy | Tertiary |
-|---------------|------------------|-------------------|----------|
+| --------------- | ------------------ | ------------------- | ---------- |
 | High QPS, latency-critical | Pre-warmed pools | Faster format | — |
 | Moderate QPS, cost-sensitive | Faster format | Lazy loading | Warm pool |
 | Low QPS, bursty traffic | Lazy loading | Faster format | — |

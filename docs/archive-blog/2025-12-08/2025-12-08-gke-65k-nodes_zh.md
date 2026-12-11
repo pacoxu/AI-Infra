@@ -11,7 +11,8 @@ source_urls:
 
 # GKE 支持高达 65,000 个节点：AI 工作负载的超大规模基准测试
 
-<img src="https://github.com/user-attachments/assets/f596e3ff-f91a-4719-b065-1dd1d9d907d3" alt="Support for up to 65,000 nodes" width="800">
+<img src="https://github.com/user-attachments/assets/f596e3ff-f91a-4719-b065-1dd1d9d907d3"
+  alt="Support for up to 65,000 nodes" width="800">
 
 ## 概述
 
@@ -45,7 +46,8 @@ GKE 的 65K 节点支持为这些场景提供了强大的基础设施能力。
 
 ### 1. 调度器优化
 
-<img src="https://github.com/user-attachments/assets/8344bbfa-0ed9-4553-89ab-8f05d4f732aa" alt="Scheduler architecture with 65K nodes and 65K pods" width="400">
+<img src="https://github.com/user-attachments/assets/8344bbfa-0ed9-4553-89ab-8f05d4f732aa"
+  alt="Scheduler architecture with 65K nodes and 65K pods" width="400">
 
 上图展示了 kube-scheduler 如何管理 65K 节点和 65K Pods 的训练工作负载
 （使用 StatefulSet）。数据平面与训练工作负载之间的协调是实现大规模集群
@@ -53,7 +55,8 @@ GKE 的 65K 节点支持为这些场景提供了强大的基础设施能力。
 
 ### 2. 混合工作负载支持
 
-<img src="https://github.com/user-attachments/assets/f49f0577-57bc-461a-85f2-1fd0e6d426df" alt="Mixed training and inference workloads" width="400">
+<img src="https://github.com/user-attachments/assets/f49f0577-57bc-461a-85f2-1fd0e6d426df"
+  alt="Mixed training and inference workloads" width="400">
 
 GKE 支持在同一集群中运行训练和推理工作负载：
 
@@ -66,7 +69,8 @@ GKE 支持在同一集群中运行训练和推理工作负载：
 
 ### 3. 工作负载隔离与抢占
 
-<img src="https://github.com/user-attachments/assets/977c021b-2f2c-44a6-92da-667679959e23" alt="Workload isolation with preemption" width="600">
+<img src="https://github.com/user-attachments/assets/977c021b-2f2c-44a6-92da-667679959e23"
+  alt="Workload isolation with preemption" width="600">
 
 GKE 实现了智能的工作负载隔离机制：
 
@@ -81,7 +85,8 @@ GKE 实现了智能的工作负载隔离机制：
 
 ### 4. 故障恢复能力
 
-<img src="https://github.com/user-attachments/assets/f9becd75-f263-4684-a71b-04a1c91b8273" alt="Fault recovery for training workloads" width="400">
+<img src="https://github.com/user-attachments/assets/f9becd75-f263-4684-a71b-04a1c91b8273"
+  alt="Fault recovery for training workloads" width="400">
 
 GKE 提供强大的故障恢复能力：
 
@@ -91,13 +96,15 @@ GKE 提供强大的故障恢复能力：
 
 ## 性能基准测试
 
-<img src="https://github.com/user-attachments/assets/68363535-de37-40e0-bfde-357cc662b395" alt="Performance benchmarks" width="600">
+<img src="https://github.com/user-attachments/assets/68363535-de37-40e0-bfde-357cc662b395"
+  alt="Performance benchmarks" width="600">
 
 GKE 团队对 65K 节点集群进行了全面的性能基准测试，重点关注以下指标：
 
 ### Pod 启动时间
 
-<img src="https://github.com/user-attachments/assets/2e74c05e-f72a-4272-aaee-459ded17ed56" alt="Pod startup time metrics" width="600">
+<img src="https://github.com/user-attachments/assets/2e74c05e-f72a-4272-aaee-459ded17ed56"
+  alt="Pod startup time metrics" width="600">
 
 在大规模集群中，Pod 启动时间是关键性能指标。GKE 通过以下优化实现了
 快速启动：
@@ -108,7 +115,8 @@ GKE 团队对 65K 节点集群进行了全面的性能基准测试，重点关�
 
 ### API 服务器性能
 
-<img src="https://github.com/user-attachments/assets/8e8a3bce-abbb-4f2f-adca-943c764c31b5" alt="API server performance" width="600">
+<img src="https://github.com/user-attachments/assets/8e8a3bce-abbb-4f2f-adca-943c764c31b5"
+  alt="API server performance" width="600">
 
 API 服务器是 Kubernetes 的核心组件，GKE 对其进行了以下优化：
 
@@ -118,7 +126,8 @@ API 服务器是 Kubernetes 的核心组件，GKE 对其进行了以下优化：
 
 ## 控制平面优化
 
-<img src="https://github.com/user-attachments/assets/90a6ccf3-3a14-4f86-9811-ac2e36555dd9" alt="Control plane optimization" width="600">
+<img src="https://github.com/user-attachments/assets/90a6ccf3-3a14-4f86-9811-ac2e36555dd9"
+  alt="Control plane optimization" width="600">
 
 GKE 的控制平面经过特别优化以支持超大规模集群：
 
@@ -131,7 +140,8 @@ GKE 的控制平面经过特别优化以支持超大规模集群：
 
 ### 监控和可观测性
 
-<img src="https://github.com/user-attachments/assets/886bc061-8301-40b6-a71c-de7006fc9ede" alt="Monitoring and observability" width="600">
+<img src="https://github.com/user-attachments/assets/886bc061-8301-40b6-a71c-de7006fc9ede"
+  alt="Monitoring and observability" width="600">
 
 在超大规模集群中，监控和可观测性至关重要：
 

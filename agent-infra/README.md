@@ -407,7 +407,7 @@ need OpenKruise (`kruise-daemon`) and the `KruiseIntegration` feature gate.
 
 Chinese briefing:
 [OpenKruise Agents v0.6.0](./sandbox-control-planes-zh.md).
-Docs: <https://openkruise.io/kruiseagents/>.
+Docs: <https://openkruise.io/kruiseagents>.
 
 ### ArgoCD Agent
 
@@ -752,7 +752,7 @@ and nothing worth preserving."*
 
 ### OpenClaw-Centric Cloud-Native Deployment
 
-[OpenClaw](https://openclawai.github.io/) is an open-source agent framework
+[OpenClaw](https://openclaw.ai/) is an open-source agent framework
 that already includes sandbox abstractions and backend plugins. In practice,
 it maps well to Kubernetes-style control-plane/data-plane separation:
 
@@ -978,8 +978,8 @@ Initiative to coordinate efforts across the cloud-native ecosystem.
 
 ### WG AI Integration
 
-<a href="https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md">
-Kubernetes WG AI Integration Charter</a>
+<a href="https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md">
+Kubernetes WG AI Integration Charter (archived)</a>
 
 Working group focused on integrating AI capabilities into Kubernetes,
 including agent workloads.
@@ -1161,8 +1161,8 @@ Major AI model providers are making agents central to their platforms:
 - [KAgent Documentation](https://github.com/kagent-dev/kagent)
 - [Volcano AgentCube](https://github.com/volcano-sh/agentcube)
 - [Volcano Kthena](https://github.com/volcano-sh/kthena)
-- [OpenClaw](https://openclawai.github.io/)
-- [OpenClaw Sandboxing](https://openclawai.github.io/docs/deploying/sandboxing/)
+- [OpenClaw](https://openclaw.ai/)
+- [OpenClaw Sandboxing](https://docs.openclaw.ai/gateway/sandboxing)
 - [Kubernetes SIG Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox)
 - [OpenKruise Agents](https://github.com/openkruise/agents),
   [MXC](https://github.com/microsoft/mxc),
@@ -1175,12 +1175,12 @@ Major AI model providers are making agents central to their platforms:
 - [LangChain DeepAgents](https://github.com/langchain-ai/deepagents)
 - [ArgoCD Agent](https://github.com/argoproj-labs/argocd-agent)
 - [KubeEdge Sedna](https://github.com/kubeedge/sedna)
-- [NVIDIA NeMo Agent Toolkit (Code Sandbox)](https://docs.nvidia.com/nemo/agent-toolkit/latest/reference/sandbox.html)
+- [NVIDIA NeMo Agent Toolkit (Code Sandbox)](https://docs.nvidia.com/nemo/agent-toolkit/latest/components/functions/code-execution.html)
 
 ### Community Resources
 
 - [CNCF Agentic System Initiative](https://github.com/cncf/toc/issues/1746)
-- [WG AI Integration Charter](https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md)
+- [WG AI Integration Charter (archived)](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md)
 - [CNCF Tech Radar 2025](https://radar.cncf.io/)
 - [Agent Evolution Theory - WeChat Article](https://mp.weixin.qq.com/s/NUx4n5j0ftxzZ0Sz29RjOQ)
 - [CNCF: Why sandboxing your agent is not enough](https://www.cncf.io/blog/2026/07/07/why-sandboxing-your-agent-is-not-enough/)

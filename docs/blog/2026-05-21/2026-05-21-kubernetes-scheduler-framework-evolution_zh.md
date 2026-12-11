@@ -43,7 +43,8 @@ source_urls:
 
 ## 1. 在 framework 之前：为什么老 scheduler 越写越重
 
-在 framework 之前，`kube-scheduler` 的主叙事是 `Predicates` 和 `Priorities`。官方文档现在仍保留着一个历史页面，明确写到：**在 Kubernetes `v1.23` 之前**，调度策略还可以通过 scheduling policy 来指定 predicates 和 priorities 流程。
+在 framework 之前，`kube-scheduler` 的主叙事是 `Predicates` 和 `Priorities`。官方文档现在仍保留着一个历史页面，明确写到：
+**在 Kubernetes `v1.23` 之前**，调度策略还可以通过 scheduling policy 来指定 predicates 和 priorities 流程。
 
 这套模型并不是完全不能扩展，但问题越来越明显：
 
@@ -74,7 +75,8 @@ KEP 里定义的核心结构到今天都还是 scheduler 的基础心智模型�
 ### 2.2 你这张图应该怎么解读
 
 <p align="center">
-  <img src="./kubernetes_scheduler_framework_with_preenqueue.svg" width="1200" alt="Kubernetes scheduling framework with PreEnqueue and QueueSort">
+  <img src="./kubernetes_scheduler_framework_with_preenqueue.svg" width="1200"
+    alt="Kubernetes scheduling framework with PreEnqueue and QueueSort">
 </p>
 
 *基于 `KEP-624 Scheduling Framework` 原图风格扩展，补入 `PreEnqueue`、`Sort (QueueSort)` 与 gated Pod 路径。*
@@ -90,7 +92,8 @@ KEP 里定义的核心结构到今天都还是 scheduler 的基础心智模型�
 
 **第一，`Reserve` / `Permit` 把“先占位、再确认”变成了框架能力。**
 
-这也是为什么 KEP 在 use cases 里直接提到 coscheduling / gang scheduling 可以借助 `Permit` 来实现。换句话说，今天很多人把 gang scheduling 视为 AI 和 batch 时代的新需求，但它在 framework 设计期就已经被当作目标场景考虑进去了。
+这也是为什么 KEP 在 use cases 里直接提到 coscheduling / gang scheduling 可以借助 `Permit` 来实现。
+换句话说，今天很多人把 gang scheduling 视为 AI 和 batch 时代的新需求，但它在 framework 设计期就已经被当作目标场景考虑进去了。
 
 **第二，`PreBind` 让调度与外部资源准备之间有了明确衔接点。**
 
@@ -184,7 +187,8 @@ framework 稳定之后，后面的演进不再是“是否有插件架子”，�
 
 如果你按版本写演进，`v1.23` 是一个适合点名的分界线。
 
-官方 `Scheduling Policies` 文档明确写到：**在 Kubernetes `v1.23` 之前**，还可以通过 scheduling policy 配 `predicates` 和 `priorities`。这等于从侧面说明，到了 `v1.23`，scheduler 的公开配置主线已经不再是老 policy，而是 framework 对应的 config / plugin 模型。
+官方 `Scheduling Policies` 文档明确写到：**在 Kubernetes `v1.23` 之前**，还可以通过 scheduling policy 配 `predicates` 和 `priorities`。
+这等于从侧面说明，到了 `v1.23`，scheduler 的公开配置主线已经不再是老 policy，而是 framework 对应的 config / plugin 模型。
 
 这件事的重要性不在于“删了一个旧接口”，而在于：
 
@@ -194,7 +198,8 @@ framework 稳定之后，后面的演进不再是“是否有插件架子”，�
 
 ### 3.2 `v1.25`：`KubeSchedulerConfiguration v1` 稳定，`profiles` 进入标准配置心智
 
-Scheduler Configuration 文档现在把 `profiles` 作为标准能力来讲：一个 `kube-scheduler` 实例可以同时运行多个 profile，不同 profile 可以有不同 plugin 组合，但共享同一个 pending queue。
+Scheduler Configuration 文档现在把 `profiles` 作为标准能力来讲：一个 `kube-scheduler` 实例可以同时运行多个 profile，
+不同 profile 可以有不同 plugin 组合，但共享同一个 pending queue。
 
 同时，文档也明确标了 **`Scheduler Configuration` 在 `v1.25 [stable]`**。这意味着 framework 不只是内部架构稳定，连它的主要配置入口也稳定下来了。
 
@@ -226,7 +231,8 @@ Scheduler Configuration 文档现在把 `profiles` 作为标准能力来讲：�
 
 而在 framework 这一层，对应的关键 extension point 正是 `PreEnqueue`。
 
-官方 Scheduling Framework 文档现在把 `PreEnqueue` 放在最前面：只有所有 `PreEnqueue` 插件都返回 `Success`，Pod 才会进入内部 active queue；否则会停留在 scheduler 的内部 unschedulable / gated 路径上，而且不会立刻得到 `Unschedulable` condition。
+官方 Scheduling Framework 文档现在把 `PreEnqueue` 放在最前面：只有所有 `PreEnqueue` 插件都返回 `Success`，Pod 才会进入内部 active queue；
+否则会停留在 scheduler 的内部 unschedulable / gated 路径上，而且不会立刻得到 `Unschedulable` condition。
 
 所以如果你要把 `Gated Pod` 和 framework 串起来，最准确的一句话应该是：
 
@@ -269,7 +275,8 @@ Kubernetes 官方在 **2024-12-12** 发布的 `v1.32` 博文，专门把 `Queuei
 
 ### 3.5 out-of-tree plugin 生态开始成形
 
-`kubernetes-sigs/scheduler-plugins` 仓库可以看作 framework 价值最直接的外化之一。它的 README 现在仍明确写着：这是一个 **基于 scheduler framework 的 out-of-tree scheduler plugins 仓库**。
+`kubernetes-sigs/scheduler-plugins` 仓库可以看作 framework 价值最直接的外化之一。它的 README 现在仍明确写着：
+这是一个 **基于 scheduler framework 的 out-of-tree scheduler plugins 仓库**。
 
 里面长期承载过或仍承载着一类非常典型的 AI、batch、large-scale 调度诉求：
 
@@ -304,7 +311,8 @@ Kubernetes 官方在 **2025-12-29** 发布的
 
 如果你要按版本补充更细一点，这里还有一个很值得点出来的对象：**`schedulingGroup` / Pod 与 group 的显式关联关系**。
 
-当前官方文档把 `Scheduling Group` 标成 **`Kubernetes v1.35 [alpha]`**。它的含义是：Pod 可以通过 `spec.schedulingGroup` 指向一个 `PodGroup`，从而不再只是“一个待调度 Pod”，而是“某个 group 的成员 Pod”。
+当前官方文档把 `Scheduling Group` 标成 **`Kubernetes v1.35 [alpha]`**。它的含义是：Pod 可以通过 `spec.schedulingGroup`
+指向一个 `PodGroup`，从而不再只是“一个待调度 Pod”，而是“某个 group 的成员 Pod”。
 
 这很重要，因为它意味着 scheduler 的输入语义开始变化：
 
@@ -334,7 +342,8 @@ Kubernetes 官方在 **2026-05-13** 发布的
 - `placementGenerate`
 - `placementScore`
 
-这两个 extension points 只对 PodGroup scheduling 生效，用来生成和评估一整个 group 的 placement。也就是说，从 `v1.36` 开始，framework 不只是把一个 Pod 放到一个 node 上，而是开始把“一组 Pod 作为一个 placement 问题”来建模。
+这两个 extension points 只对 PodGroup scheduling 生效，用来生成和评估一整个 group 的 placement。也就是说，从 `v1.36` 开始，
+framework 不只是把一个 Pod 放到一个 node 上，而是开始把“一组 Pod 作为一个 placement 问题”来建模。
 
 这点和你提到的 `PodGroup Scheduling` 是同一件事的核心：
 
@@ -362,7 +371,8 @@ Kubernetes 官方在 **2026-05-13** 发布的
 3. `v1.26-v1.30`：`Pod Scheduling Readiness`，也就是你说的 `Gated Pod`。
 4. `v1.28-v1.34`：`QueueingHint`，这是 `PreEnqueue/EnqueueExtension` 之后“何时重试”这条线的关键补丁。
 5. `v1.35`：`Workload API`、`GangScheduling`、`OpportunisticBatching`、`schedulingGroup`。
-6. `v1.36`：`PodGroup API`、`PodGroup scheduling cycle`、`placementGenerate/placementScore`、`topology-aware scheduling`、`workload-aware preemption`、`PodGroup resourceClaims`。
+6. `v1.36`：`PodGroup API`、`PodGroup scheduling cycle`、`placementGenerate/placementScore`、
+   `topology-aware scheduling`、`workload-aware preemption`、`PodGroup resourceClaims`。
 
 如果只想保留最强主线，不想把文章写散，我会把“还有哪些变化”压成两类：
 
@@ -393,7 +403,11 @@ Kubernetes 官方在 **2026-05-13** 发布的
 
 如果你想更快起笔，可以直接用下面这段：
 
-> 今天再看 Kubernetes scheduler 的演进，如果只按版本罗列 feature，很容易变成一份 release notes 摘要。更值得抓住的主线，其实是 `kube-scheduler` 的架构变化：它先是一个以内建 predicates 和 priorities 为核心的单体调度器，随后在 `v1.16` 到 `v1.19` 之间逐步长成 Scheduling Framework，把调度流程拆成一组可编排的 extension points；到了 `v1.35` 和 `v1.36`，这套 framework 又继续向 workload-aware scheduling 演进，开始原生理解 gang、PodGroup、拓扑约束与 workload 级抢占。也就是说，scheduler 这些年的核心变化，不只是“支持了更多策略”，而是“它终于从一个写死逻辑的调度器，变成了一套可以持续长出新调度语义的框架”。
+> 今天再看 Kubernetes scheduler 的演进，如果只按版本罗列 feature，很容易变成一份 release notes 摘要。
+> 更值得抓住的主线，其实是 `kube-scheduler` 的架构变化：它先是一个以内建 predicates 和 priorities 为核心的单体调度器，
+> 随后在 `v1.16` 到 `v1.19` 之间逐步长成 Scheduling Framework，把调度流程拆成一组可编排的 extension points；
+> 到了 `v1.35` 和 `v1.36`，这套 framework 又继续向 workload-aware scheduling 演进，开始原生理解 gang、PodGroup、拓扑约束与 workload 级抢占。
+> 也就是说，scheduler 这些年的核心变化，不只是“支持了更多策略”，而是“它终于从一个写死逻辑的调度器，变成了一套可以持续长出新调度语义的框架”。
 
 ## 参考
 

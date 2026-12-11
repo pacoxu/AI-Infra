@@ -7,7 +7,8 @@ tags: ai, open-source, contribution, policy, security
 
 # 各大开源社区如何对待 AI 生成代码
 
-AI 辅助开发正在加速贡献效率，但不同社区对 AI 生成代码的接受程度和流程要求并不相同。本文梳理 Kubernetes、Zulip、CPython、Apache DataFusion 等社区正在实施或讨论中的政策，帮助贡献者理解"可以用什么"、"需要怎么用"以及"仍待澄清的灰色地带"。与此同时，AI 也在改变开源安全响应的节奏，所以社区对披露、隐私和责任边界的要求，正在比过去更敏感。
+AI 辅助开发正在加速贡献效率，但不同社区对 AI 生成代码的接受程度和流程要求并不相同。本文梳理 Kubernetes、Zulip、CPython、Apache DataFusion 等社区正在实施或讨论中的政策，
+帮助贡献者理解"可以用什么"、"需要怎么用"以及"仍待澄清的灰色地带"。与此同时，AI 也在改变开源安全响应的节奏，所以社区对披露、隐私和责任边界的要求，正在比过去更敏感。
 
 ## 目录
 
@@ -33,7 +34,7 @@ AI 辅助开发正在加速贡献效率，但不同社区对 AI 生成代码的�
 ## 政策速览
 
 | 社区 | 是否允许 AI 产出直接提交 | 是否需要披露 | 额外要求/关键词 |
-|------|--------------------------|--------------|-----------------|
+| ------ | -------------------------- | -------------- | ----------------- |
 | Kubernetes | **允许**，但按"大型或自动化编辑"流程处理 | 建议在 PR 描述中说明生成方式 | 拆分改动、提供脚本/生成方法、接受额外レビュー |
 | Zulip | **允许**，前提是提交者彻底理解代码 | 鼓励说明使用了哪些 AI 工具 | 必须自测、禁止机械粘贴、AI 不能代替 code review |
 | CPython | **允许**，需满足 PSF 版权和隐私要求 | 无硬性要求，但推荐透明说明 | 不得泄露未公开信息、需提供可验证依据、防止幻觉内容 |
@@ -43,16 +44,20 @@ AI 辅助开发正在加速贡献效率，但不同社区对 AI 生成代码的�
 
 ## Kubernetes：将 AI 产物视为大型自动化改动
 
-- 在 [Kubernetes Contributor Guide - Large or automatic edits](https://www.kubernetes.dev/docs/guide/pull-requests/#large-or-automatic-edits) 中，社区明确提醒：任何脚本批量生成的改动（无论是代码生成器还是 AI）都要被视作"大型编辑"。  
+- 在 [Kubernetes Contributor Guide - Large or automatic edits][large-edits] 中，社区明确提醒：
+  任何脚本批量生成的改动（无论是代码生成器还是 AI）都要被视作"大型编辑"。
 - 核心做法包括：  
   - **拆分 PR**：避免一次性提交巨大 diff，降低 Review 负担。  
   - **附带脚本/指令**：让 Reviewer 能复现实验，确认不是"一次性手活"。  
   - **接受额外审核**：同样的改动可能需要更多 Approver、SIG 协调。  
 - 虽然文档没逐字写"AI"，但 AI 生成代码本质上就是"自动化编辑"。遵循这一流程可以在 Kubernetes 生态中降低摩擦。
 
+[large-edits]: https://www.kubernetes.dev/docs/guide/pull-requests/#large-or-automatic-edits
+
 ## Zulip：强调披露、可验证性与人类审阅责任
 
-- [Zulip 的 AI Use Policy](https://github.com/zulip/zulip/blob/main/CONTRIBUTING.md#ai-use-policy-and-guidelines) 目前是最细致的范例之一。关键点：  
+- [Zulip 的 AI Use Policy](https://github.com/zulip/zulip/blob/main/CONTRIBUTING.md#ai-use-policy-and-guidelines)
+  目前是最细致的范例之一。关键点：
   1. **作者责任不可转移**：你必须完全理解 AI 生成的代码/文档，Reviewers 不会为"模型幻觉"兜底。  
   2. **可验证性优先**：提交前要运行测试、给出 reproduce 步骤，避免 Reviewer 花时间分辨真伪。  
   3. **披露使用场景**：建议在 PR 描述中说明用了哪些工具、输入了什么上下文，以便评估潜在的版权/隐私风险。  
@@ -61,7 +66,8 @@ AI 辅助开发正在加速贡献效率，但不同社区对 AI 生成代码的�
 
 ## CPython：把关版权、隐私与技术准确性
 
-- 在 [Python Developer Guide - Generative AI](https://devguide.python.org/getting-started/generative-ai/) 中，核心态度是"欢迎，但要负责任"：  
+- 在 [Python Developer Guide - Generative AI](https://devguide.python.org/getting-started/generative-ai/) 中，
+  核心态度是"欢迎，但要负责任"：
   - **版权保证**：提交者需要确认 AI 输出不会引入闭源或不兼容许可的代码。  
   - **隐私管理**：不得把尚未公开的安全漏洞、凭证或私人邮件粘进 AI 提示。  
   - **技术事实核验**：生成的设计、 bug 分析、文档都要注明数据来源，并经过实际测试或链接到 issue 证据。  
@@ -70,7 +76,8 @@ AI 辅助开发正在加速贡献效率，但不同社区对 AI 生成代码的�
 
 ## Apache DataFusion：鼓励透明协作与测试证据
 
-- [DataFusion Contributor Guide](https://datafusion.apache.org/contributor-guide/index.html#ai-assisted-contributions) 明确提到 AI：  
+- [DataFusion Contributor Guide](https://datafusion.apache.org/contributor-guide/index.html#ai-assisted-contributions)
+  明确提到 AI：
   1. **可以用 AI 生成初稿**，但最终版本必须经过作者理解、修改和测试。  
   2. **披露 AI 协助**：在 PR 描述中说明使用了 AI，以便 Reviewer 评估可能的风险。  
   3. **测试与 reproducibility**：需要附带单元测试、 benchmark 或命令行脚本证明结果可信。  
