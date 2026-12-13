@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-11-04
+last_updated: 2026-12-12
 tags: performance, testing, benchmark, inference, llm
 canonical_path: docs/inference/performance-testing.md
 ---
@@ -25,6 +25,18 @@ Performance testing for AI inference involves measuring:
   bandwidth
 - **Scalability**: Performance under varying load and cluster sizes
 - **Cost Efficiency**: Performance per dollar, resource optimization
+
+### Engine comparison baseline
+
+For the [vLLM/SGLang comparison](https://github.com/pacoxu/AI-Infra/issues/313),
+the December release pair is [vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0)
+and [SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0).
+Record the image digest, GPU and driver alongside the model revision and prompt/output length
+distribution. vLLM changed its default image from Python 3.12 to 3.14 and its default CUDA build
+from 13.0 to 13.2.1; do not attribute an environment change to the engine alone.
+SGLang 1.0 removes flags deprecated in 0.5 and rejects some configurations it used to adjust.
+Check both launch commands before comparing successful requests.
+These are inputs for a new run, not measured throughput or latency results.
 
 ## Kubernetes-Native Performance Testing Tools
 

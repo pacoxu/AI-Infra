@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-07-11
+last_updated: 2026-12-12
 tags: training, kubernetes, fault-tolerance, distributed-training, jobset, kueue, kuberay
 canonical_path: docs/training/README.md
 ---
@@ -133,6 +133,9 @@ Key components of their framework:
 - [`KubeRay`](https://github.com/kuberay-project/kuberay):
   Kubernetes operator for Ray clusters; enables Ray-based distributed
   training and serving (Ray Train, Ray Tune) on Kubernetes.
+  [v1.8.0](https://github.com/kuberay-project/kuberay/releases/tag/v1.8.0)
+  is a stable release; delivering Kubernetes node labels to Ray workers is still alpha and off by default.
+  Clusters staying on v1.7 can use its [v1.7.3 patch](https://github.com/kuberay-project/kuberay/releases/tag/v1.7.3).
 
 ### Core Training Frameworks
 

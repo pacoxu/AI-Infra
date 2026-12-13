@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-04-15
+last_updated: 2026-12-12
 tags: inference, pd-disaggregation, prefill-decode, llm-optimization
 canonical_path: docs/inference/pd-disaggregation.md
 ---
@@ -590,6 +590,11 @@ platform that implements Prefill-Decode disaggregation using a dual
 LeaderWorkSet (LWS) architecture. As a reference implementation for P/D
 disaggregation on Kubernetes, llm-d demonstrates best practices for
 orchestrating disaggregated inference workloads.
+
+[llm-d v1.1.0](https://github.com/llm-d/llm-d/releases/tag/v1.1.0) adds support for the upstream
+`vllm.Inference` and SGLang gRPC protocols in the endpoint picker, P/D sidecar and coordinator.
+The sidecar holds a streaming response until it knows the prefill outcome. This is a request-handling
+change, not evidence that in-flight requests survive replica loss or that a given accelerator plugin is compatible.
 
 **Key Architecture:**
 

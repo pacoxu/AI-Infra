@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-07-10
+last_updated: 2026-12-12
 tags: kubernetes, tas, topology-aware-scheduling, kueue, dra, workload-api
 canonical_path: docs/kubernetes/tas-validation.md
 source_urls:
@@ -20,8 +20,8 @@ source_urls:
 
 本文沉淀 issue
 [#362](https://api.github.com/repos/pacoxu/AI-Infra/issues/362)
-的验证设计、实验清单、策略对照表和阶段性结论。事实状态核对到
-**2026-07-10**。
+的验证设计、实验清单、策略对照表和阶段性结论。实验设计基于 **2026-07-10** 的调研；
+原生 WAS feature gate 的阶段已按 v1.38 发布候选版复核，没有追加实测数据。
 
 这不是一份声称已经完成真实 GPU/RDMA 集群压测的 benchmark。当前仓库没有绑定可用的
 GPU/NIC 拓扑测试集群，因此本文把交付物拆成两层：
@@ -39,8 +39,10 @@ GPU/NIC 拓扑测试集群，因此本文把交付物拆成两层：
    `TopologyAwareScheduling` 是 Kueue 默认开启的 beta 能力，最适合回答
    “拓扑收益是否会被 queue wait 和 pending 行为抵消”。
 2. **中期跟进路径：Kubernetes 原生 WAS / PodGroup / TAS**。KEP-5732 在
-   v1.36 进入 alpha，当前 KEP 状态把 beta 目标放在 v1.37；它更适合作为
-   主线收敛方向，而不是立即替代 Kueue。
+   v1.36 进入 Alpha，v1.37 仍为 Alpha；
+   [v1.38.0-rc.1](https://github.com/kubernetes/kubernetes/blob/v1.38.0-rc.1/pkg/features/kube_features.go)
+   中 `TopologyAwareWorkloadScheduling` 和 `CompositePodGroup` 均为 Beta、默认关闭。
+   后者依赖前者和 `GenericWorkload`，不能用 Kueue TAS 的默认值推断原生能力已开启。
 3. **对照路径：KAI / Volcano / Koordinator**。这些调度器在 gang、拓扑、
    分层队列或 GPU 场景上更激进，但会引入第二调度器和生态绑定成本，适合作为
    能力上限验证，不适合作为当前仓库的默认优先路径。
@@ -93,7 +95,7 @@ GPU/NIC 拓扑测试集群，因此本文把交付物拆成两层：
 | 路径 | 当前信号 | 适合验证的问题 | 风险 |
 | --- | --- | --- | --- |
 | Kueue TAS | `TopologyAwareScheduling` beta，默认开启；支持 Topology、ResourceFlavor、PodSet annotations、多层拓扑和 failed node replacement。 | queue / admission / topology 的组合收益。 | Kueue 需要维护全量 Pods / Nodes 拓扑缓存，会增加内存和调度耗时。 |
-| Kubernetes WAS TAS | KEP-5732：v1.36 alpha，v1.37 beta 目标；引入 PodGroup topology constraints 和 placement 插件扩展点。 | 原生 kube-scheduler 是否能承载 Workload-level placement。 | 当前不是 queue / fairness / quota 系统，仍需 Kueue 或上层队列。 |
+| Kubernetes WAS TAS | KEP-5732：v1.37 Alpha，v1.38.0-rc.1 Beta、默认关闭；提供 PodGroup 拓扑约束和 placement 插件扩展点。 | 原生 kube-scheduler 是否能承载 Workload-level placement。 | 不是 queue / fairness / quota 系统，仍需 Kueue 或上层队列。 |
 | KAI Scheduler | 有 KAI Topology CRD、required / preferred placement、多层拓扑和 segment placement。 | GPU 训练、层级 gang、分段拓扑的能力上限。 | 需要引入 KAI 调度栈和对应 PodGroup / queue 语义。 |
 | Volcano | HyperNode 表达网络拓扑；支持 hard / soft network topology、partitionPolicy 和 HyperNode binpack。 | 网络拓扑与 subgroup partition 的训练场景。 | 第二调度器和 Volcano Job 绑定成本较高。 |
 | Koordinator | 提出 ClusterNetworkTopology、GangGroup、parallel model、job-level preemption 的网络拓扑方案。 | quota、preemption、topology 组合的高级场景。 | 更偏 proposal / 特定生态路径，需额外确认实现成熟度。 |

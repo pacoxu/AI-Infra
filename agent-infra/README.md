@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-12-08
+last_updated: 2026-12-12
 tags: ai-agents, agentic-workflow, kubernetes, mcp, agent-platforms
 canonical_path: agent-infra/README.md
 ---
@@ -183,8 +183,9 @@ Custom Resources.
 - Built-in agent lifecycle management
 - Integration with Kubernetes RBAC and security policies
 
-**Status**: CNCF Sandbox (accepted 2025-05-22). Latest release: v1.0.1
-(2026-11-12).
+**Status**: CNCF Sandbox (accepted 2025-05-22).
+[v1.0.2](https://github.com/kagent-dev/kagent/releases/tag/v1.0.2) (2026-12-11)
+restores gRPC serving for Python BYO agents and keeps request headers out of stored session state.
 
 **1.x execution model**: agents are still declared as Kubernetes custom
 resources (`Agent`, `Harness`), but the controller hands execution to
@@ -260,7 +261,10 @@ running AI agents with strong isolation guarantees.
 - Integration with Kubernetes security policies
 - Support for code interpreters and tool execution
 
-**Status**: Kubernetes SIG project (official)
+**Upgrade note:** [v1.0.14](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.14)
+(2026-12-10) routes controller-managed Services by Sandbox UID, not by name hash.
+Clients must accept both requirements in `status.selector` rather than parsing a single
+`key=value` pair. This changes routing, not the isolation boundary of the selected runtime.
 
 See also: [Agent Sandbox Documentation](../docs/kubernetes/isolation.md#6-agent-sandbox)
 

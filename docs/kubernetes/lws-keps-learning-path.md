@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-08-13
+last_updated: 2026-12-12
 tags: kubernetes, lws, scheduling, gang-scheduling, ai-infrastructure
 canonical_path: docs/kubernetes/lws-keps-learning-path.md
 source_urls:
@@ -17,6 +17,12 @@ source_urls:
 分离式推理和 gang scheduling 集成的平台与调度工程师。事实状态核验于
 **2026-08-13**，发布基线为
 [LWS v0.9.0](https://github.com/kubernetes-sigs/lws/releases/tag/v0.9.0)。
+
+**后续版本**：[LWS v1.1.0](https://github.com/kubernetes-sigs/lws/releases/tag/v1.1.0)
+支持用 `spec.placementPolicy` 配置 LWS 独占拓扑放置，原有注解已弃用但仍可用。
+DisaggregatedSet 可以按 group 或 slice 做金丝雀发布，`maxConcurrentSlices` 控制并发更新的 slice 数量。
+这些是控制器的放置和发布能力，不等于 kube-scheduler 的 PodGroup 准入；
+二者的映射由 [#396](https://github.com/pacoxu/AI-Infra/issues/396) 跟踪。下表保留 v0.9.0 的实现快照。
 
 建议按下面的顺序阅读：
 
