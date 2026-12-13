@@ -56,7 +56,7 @@ the [Q2 backlog](./docs/planning/executable-backlog-2026Q2.md) records what ship
 | Track | What changed | What still needs evidence |
 | --- | --- | --- |
 | [Kubernetes and scheduling](https://github.com/pacoxu/AI-Infra/issues/413) | Kubernetes [v1.37.4](https://github.com/kubernetes/kubernetes/releases/tag/v1.37.4) is stable; [v1.38.0-rc.1](https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0-rc.1) is a release candidate. Kueue released [v0.21.1](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.21.1). | The [single-cluster KWOK results](./docs/kubernetes/dra-kueue-kwok-results.md) do not validate [MultiKueue failover](https://github.com/pacoxu/AI-Infra/issues/363) or [GPU/NIC PCIe locality](https://github.com/pacoxu/AI-Infra/issues/438). |
-| [Inference](https://github.com/pacoxu/AI-Infra/issues/414) | [vLLM and SGLang](./docs/inference/performance-testing.md#engine-comparison-baseline) have new stable releases to test. | [Engine benchmarks](https://github.com/pacoxu/AI-Infra/issues/313) and [shared KV cache during replica churn](https://github.com/pacoxu/AI-Infra/issues/437) still need comparable runs. |
+| [Inference](https://github.com/pacoxu/AI-Infra/issues/414) | [vLLM v0.35.0 and SGLang v1.0.0](./docs/inference/README.md#vllm-and-sglang-release-baseline) change runtimes, launch flags, admin routes and P/D defaults; `sgl-router` replaces SGLang Model Gateway. | [Engine benchmarks](https://github.com/pacoxu/AI-Infra/issues/313) and [shared KV cache during replica churn](https://github.com/pacoxu/AI-Infra/issues/437) still need comparable runs on pinned versions. |
 | [Agent infrastructure](https://github.com/pacoxu/AI-Infra/issues/415) | The [sandbox guide](./agent-infra/README.md#kubernetes-sig-agent-sandbox) covers the new Service selector; the Pod/VM [admission policy PR](https://github.com/pacoxu/AI-Infra/pull/440) is still open. | [MCP tool integrity and retry safety](https://github.com/pacoxu/AI-Infra/issues/436) and [durable Kubernetes recovery](https://github.com/pacoxu/AI-Infra/issues/439) are proposals, not validated capabilities. |
 | [Training and observability](https://github.com/pacoxu/AI-Infra/issues/416) | [Trainer v2.4](./docs/training/kubeflow.md#kubeflow-trainer-v2) and [KubeRay v1.8](./docs/training/README.md) are released. | The [Trainer templates](https://github.com/pacoxu/AI-Infra/issues/293), instrumented SDK example and runnable dashboard are still outstanding. |
 
@@ -274,7 +274,7 @@ K8s + Ray (KubeRay)
 
 Weights / Models (3FS) → Engine (vLLM / TensorRT-LLM / SGLang) → Serving
 (KServe / Ray Serve / Triton Inference Server / BentoML) → Gateway / Routing
-(SGLang Router / AIBrix) → Control Plane (llm-d / NVIDIA Dynamo) → KV Cache
+(sgl-router / AIBrix) → Control Plane (llm-d / NVIDIA Dynamo) → KV Cache
 (LMCache) → Kernel Acceleration (Triton / tilelang / FlashInfer / FlashAttention
 / CUTLASS / DeepGEMM)
 

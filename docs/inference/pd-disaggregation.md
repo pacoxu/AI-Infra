@@ -29,6 +29,7 @@ status in common AI Infra projects, and the future roadmap for its adoption.
   - [Volcano Kthena](#volcano-kthena)
   - [llm-d](#llm-d)
 - [Project Support Status](#project-support-status)
+  - [vLLM and SGLang engines](#vllm-and-sglang-engines)
   - [NVIDIA Dynamo](#nvidia-dynamo)
   - [vLLM production stack](#vllm-production-stack)
   - [AIBrix](#aibrix)
@@ -632,6 +633,27 @@ simplicity.
 ---
 
 ## Project Support Status
+
+### vLLM and SGLang engines
+
+The December engine releases change P/D behavior below the Kubernetes workload layer. The
+following notes come from the [vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0)
+and [SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) release notes;
+neither has been tested in this repository.
+
+- **vLLM v0.35.0:** prefill instances can use `prefill_context_kv_only`. NIXL can pull KV from
+  pipeline-parallel prefill stages, and the Mooncake path detects lost prefill workers.
+  `FaultToleranceConfig.request_failure_policy="recompute"` can recompute unfinished requests after
+  engine recovery. Validate that policy with your router and connector before using it as evidence for
+  [replica churn](https://github.com/pacoxu/AI-Infra/issues/437).
+- **SGLang v1.0.0:** [`sgl-router` 0.1.0](https://github.com/sgl-project/sglang/tree/v1.0.0/sgl-router)
+  distributes requests across P/D workers and replaces SGLang Model Gateway. Some gateway features
+  are not available yet. PD multiplexing and `--enable-pdmux` are removed. Mooncake TENT is opt-in,
+  and DSpark/DFLASH prefill and decode workers must publish matching `spec_kv_layout` values.
+  Startup now fails if Mooncake rejects KV buffer registration.
+
+Platform templates that set SGLang flags directly must remove options deprecated in 0.5 before
+upgrading. For example, replace `--dp-size <N> --enable-dp-attention` with `--attn-dp-size <N>`.
 
 ### NVIDIA Dynamo
 

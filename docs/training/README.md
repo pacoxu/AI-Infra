@@ -180,6 +180,13 @@ Key components of their framework:
 - [`TRL`](https://github.com/huggingface/trl): Hugging Face library for
   PPO, DPO, and other RL-based training recipes.
 
+**Rollout engine upgrades (December 2026):** [vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0)
+uses direct weight reload by default (`VLLM_RELOAD_MODE=auto`). It also adds `connex` RDMA and
+`sparse_disk` weight-transfer backends. Its images move to Python 3.14 and CUDA 13.2.1.
+[SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) requires
+`--admin-api-key` for HTTP weight-update and pause routes. Trainers that call these routes need
+the admin key. Check each trainer's supported engine versions before upgrading a rollout image.
+
 ### Fault Tolerance and Checkpointing
 
 - [`PyTorch Distributed Checkpoint`](https://github.com/pytorch/pytorch/tree/main/torch/distributed/checkpoint):

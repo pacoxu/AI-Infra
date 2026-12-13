@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-10-15
+last_updated: 2026-12-12
 tags: inference, model-lifecycle, cold-start, offloading, optimization, checkpoint-restore
 canonical_path: docs/inference/model-lifecycle.md
 ---
@@ -283,6 +283,19 @@ token-level scheduling, see [Model Switching](./model-switching.md).
 For more details, see the
 [vLLM Sleep Mode Blog Post](https://blog.vllm.ai/2025/10/26/sleep-mode.html)
 and [Xiaohongshu Article (Chinese)](https://www.xiaohongshu.com/explore/6900caf20000000005001c46).
+
+**December 2026 engine changes:**
+
+- [vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) enables direct weight
+  reload by default for RL through `VLLM_RELOAD_MODE=auto`. It adds model-loader sleep, wake and
+  reload hooks. Across RL sleep and wake, the KV cache allocator uses `release_physical` and
+  `recommit` to lift and restore its memory cap.
+- [SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) no longer stops the
+  scheduler when memory release or resume requests are repeated or retried. Weight updates and
+  `/pause_generation` require `--admin-api-key`; `--api-key` alone returns 403.
+
+These notes come from release notes. The sleep-mode timings above are from the vLLM blog, not from
+tests of these releases.
 
 ### Wake-Up Optimization
 

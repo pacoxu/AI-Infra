@@ -38,6 +38,26 @@ SGLang 1.0 removes flags deprecated in 0.5 and rejects some configurations it us
 Check both launch commands before comparing successful requests.
 These are inputs for a new run, not measured throughput or latency results.
 
+Before a run, record these release-specific settings:
+
+- **Backend selection:** save vLLM's startup table of attention, linear and MoE backends.
+  v0.35.0 changes defaults on some hardware, including one-sided NVLink all-to-all on Blackwell
+  and Rubin. SGLang 1.0 changes AMD gfx942 FP8 GEMM and some model-specific defaults, including
+  a decode CUDA graph limit of 128 on 35–60 GiB GPUs when `tp_size` is below 4. The same flags do
+  not guarantee the same kernels.
+- **Readiness:** start measurement only after generation works. vLLM v0.35.0 adds
+  `/health_generate`, and SGLang 1.0 already serves the same route. Use it for both engines rather
+  than comparing process start times.
+- **Failures:** SGLang 1.0 returns 4xx for more invalid requests, including expensive `stop_regex`
+  patterns. Count them as failed requests instead of dropping them from latency samples.
+- **Response parsing:** SGLang 1.0 always returns `usage.completion_tokens_details`, with
+  `reasoning_tokens: 0` when the model did not reason. The release notes say this case was
+  previously `null`; update parsers that relied on it.
+- **Determinism:** in SGLang 1.0, a per-request `sampling_seed` applies without
+  `--enable-deterministic-inference`. Use the same seed policy for both engines.
+- **Frontend capacity:** vLLM sets `--renderer-num-workers` to 4 for online serving. Record CPU
+  limits and frontend workers with GPU settings.
+
 ## Kubernetes-Native Performance Testing Tools
 
 ### kubernetes-sigs/inference-perf

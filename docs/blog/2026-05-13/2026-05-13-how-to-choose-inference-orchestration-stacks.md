@@ -2,7 +2,7 @@
 status: Active
 maintainer: pacoxu
 date: 2026-05-13
-last_updated: 2026-07-24
+last_updated: 2026-12-12
 tags: inference, orchestration, kubernetes, llm, pd-disaggregation, llm-d, kserve, dynamo, aibrix, kthena, sglang, rbg, vllm
 canonical_path: docs/blog/2026-05-13/2026-05-13-how-to-choose-inference-orchestration-stacks.md
 source_urls:
@@ -186,6 +186,11 @@ The current picture is therefore:
 
 - strong runtime capability
 - a growing serving-stack and gateway story
+
+> **Update (2026-12-12):** [SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0)
+> removes SGLang Model Gateway. [`sgl-router` 0.1.0](https://github.com/sgl-project/sglang/tree/v1.0.0/sgl-router)
+> replaces it, but some gateway features are not available yet. The release notes do not say whether
+> Unified Inference Gateway Mode remains supported. Check the router documentation before relying on that mode.
 
 ### 6.2 RBG
 

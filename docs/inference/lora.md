@@ -1,8 +1,8 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-11-19
-tags: inference, lora, peft, multi-lora, routing, optimization, aibrix
+last_updated: 2026-12-12
+tags: inference, lora, peft, multi-lora, routing, optimization, aibrix, vllm, sglang
 canonical_path: docs/inference/lora.md
 ---
 
@@ -492,6 +492,15 @@ Response
 - Reserve 10-20% GPU memory for adapter swaps
 - Monitor adapter access patterns for pool optimization
 - Use LRU eviction with access frequency weighting
+
+**Engine upgrade checks (December 2026):**
+
+- [vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) makes embedding and
+  `lm_head` LoRA opt-in through `--lora-enable-vocab-modules`. Enable it for adapters that train
+  those modules. `--max-expert-lora-rank` sets a separate rank for MoE expert slots.
+- [SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) treats LoRA load and
+  unload as admin routes. A controller that changes adapters at runtime needs the
+  `--admin-api-key` value; `--api-key` alone returns 403.
 
 **Naming Conventions:**
 

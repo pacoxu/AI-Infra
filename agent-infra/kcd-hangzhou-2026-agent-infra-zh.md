@@ -2,7 +2,7 @@
 status: Active
 maintainer: pacoxu
 date: 2026-12-08
-last_updated: 2026-12-08
+last_updated: 2026-12-12
 tags: kcd-hangzhou, agent-infra, agent-sandbox, checkpoint-restore, kata, kvm-cow, juicefs, k3k, egress, supernode, multi-cluster, ai-infrastructure
 canonical_path: agent-infra/kcd-hangzhou-2026-agent-infra-zh.md
 source_urls:
@@ -484,6 +484,12 @@ v1.38 的整体视角见
 - **v1.38 日历（计划）。** 11-16 Code Freeze（已过）、12-03 Docs Freeze、12-16 v1.38.0 发布。
   Alpha 的 feature gate 默认关闭；sub-100 ms 只是 KEP 的性能目标，幻灯片没有实测。
   12-03 之后的实际结果幻灯片没有更新，发布后以 CHANGELOG 为准。
+- **v1.38 当前状态（2026-12-12 核对）。** 最新 v1.38 tag 是 12-10 发布的预发布版
+  [`v1.38.0-rc.1`](https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0-rc.1)，v1.38.0 尚未发布；
+  最新稳定版是 [v1.37.4](https://github.com/kubernetes/kubernetes/releases/tag/v1.37.4)。
+  rc.1 的 `pkg/features/kube_features.go` 中，`PodLevelResources` 与 `InPlacePodLevelResourcesVerticalScaling`
+  为 GA 且锁定开启；`DynamicContainers`、`DynamicNodeLocalEphemeralVolumes`、`CgroupOptions` 为 Alpha、默认关闭，
+  与下面的阶段描述一致。正式版仍可能变化。
 - **前置原语的阶段。** KEP-1287 In-place Resize 1.35 GA；KEP-2837 Pod-level resources 与 KEP-5419 在 1.38 GA；
   KEP-5474 Writable Cgroups 1.38 Alpha；KEP-6395 动态临时卷 Alpha，独立 gate。
 - **#126 议题的需求数字**（来自 Maintainer Summit Unconference，不是实测）：空闲 90–95%+、每主机 500–1000+ 微沙盒
