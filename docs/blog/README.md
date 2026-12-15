@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-12-08
+last_updated: 2026-12-14
 tags: blog, kubernetes, ai-infrastructure
 ---
 
@@ -133,6 +133,12 @@ A sanitized, team-oriented synthesis of Workshop and KubeCon discussions:
   stages
 - Connects immutable-node upgrades, strict maintenance windows, List/Watch
   bursts, etcd pressure, DRANET, and CEL guardrails to concrete follow-up work
+
+## 2026-08-27: 在 Kubernetes 上构建 AI Factory
+
+- [从 GPU 集群走向多租户 AI 云 (Chinese)](./2026-08-27/2026-08-27-building-an-ai-factory-on-kubernetes_zh.md)
+
+Maps tenant control planes, GPU scheduling, network isolation and chargeback to the repository's learning paths.
 
 ## 2026-06-15: KEP-766 DisaggregatedSet 深入解读：为何对 AI 工作负载重要
 

@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-12-11
+last_updated: 2026-12-14
 tags: kubernetes, ai-infrastructure, scheduling, resource-management, topology-aware-scheduling
 canonical_path: docs/kubernetes/README.md
 ---
@@ -100,12 +100,19 @@ four archived WGs continues.
 #### Workload Isolation
 
 - **[Isolation Guide](./isolation.md)**: Comprehensive coverage of workload
-  isolation techniques including cgroups, security contexts, user namespaces,
+  isolation techniques including tenant clusters (vCluster), cgroups, security contexts, user namespaces,
   VM-based isolation (Kata Containers, gVisor), and checkpoint/restore for
   AI workloads
 - **[Kubernetes v1.38 Agent Execution Environment (Chinese)](../blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)**:
   Dynamic Containers, node-local volumes, Pod-level resources, authorization
   guardrails, control-plane scaling, and Volcano AgentCube
+
+#### GPU Networking and Data Path
+
+Use [Multus CNI](https://github.com/k8snetworkplumbingwg/multus-cni) when training or disaggregated
+inference Pods need both a service network and an SR-IOV or RDMA interface. The primary CNI provides
+cluster connectivity; Multus attaches the additional interface. It does not configure RDMA or isolate
+tenant traffic on that interface.
 
 #### Scalability and Large-Scale Clusters
 
@@ -114,6 +121,33 @@ four archived WGs continues.
   nodes), including Consistent Reads from Cache (KEP-2340), Snapshottable
   API Server Cache (KEP-4988), DRANET, Spanner, and Lustre distributed
   file system
+
+#### Adjacent AI Factory Platform Dependencies
+
+These components matter to a complete AI factory but are not central learning
+tracks for GPU scheduling or model execution, so they are kept as a concise
+integration checklist:
+
+- **Bare-metal capacity lifecycle**:
+  [Metal3](https://github.com/metal3-io/baremetal-operator) /
+  [Ironic](https://docs.openstack.org/ironic/latest/),
+  [Tinkerbell](https://github.com/tinkerbell/tinkerbell), and
+  [NetBox](https://github.com/netbox-community/netbox) cover provisioning,
+  hardware workflows, inventory, and IPAM.
+  [vMetal](https://www.vcluster.com/docs) is a vCluster product-stack
+  integration in this space, not a separate core Kubernetes primitive.
+- **Storage**: [Rook](https://github.com/rook/rook) can operate Ceph-backed
+  storage for datasets and checkpoints; keep parallel filesystem and object
+  storage selection workload-driven.
+- **Secrets and supply chain**: [OpenBao](https://github.com/openbao/openbao),
+  [External Secrets Operator](https://github.com/external-secrets/external-secrets),
+  and [Trivy](https://github.com/aquasecurity/trivy) are general platform
+  security dependencies rather than AI-specific runtimes.
+- **Logs and self-service**:
+  [VictoriaLogs](https://github.com/VictoriaMetrics/VictoriaLogs) is one
+  replaceable log backend, while [OpenTofu](https://github.com/opentofu/opentofu)
+  can participate in API-driven infrastructure provisioning. Neither belongs
+  in the inference-engine landscape.
 
 ## Quick Reference
 
@@ -142,6 +176,8 @@ four archived WGs continues.
    optimization
 3. Implement [Isolation techniques](./isolation.md) for security and
    multi-tenancy
+4. Use Multus with SR-IOV / RDMA only when workloads require a separate GPU
+   data path; keep the service network and tenant policy path explicit
 
 ### For AI/ML Engineers
 
