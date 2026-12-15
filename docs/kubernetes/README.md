@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-08-25
+last_updated: 2026-12-11
 tags: kubernetes, ai-infrastructure, scheduling, resource-management, topology-aware-scheduling
 canonical_path: docs/kubernetes/README.md
 ---
@@ -11,6 +11,16 @@ canonical_path: docs/kubernetes/README.md
 Comprehensive guides for running AI workloads on Kubernetes, covering
 container lifecycle, scheduling optimization, resource management, and
 workload isolation.
+
+## AI/ML SIGs and Working Groups
+
+This 10 December 2026 snapshot shows which Special Interest Groups (SIGs)
+and Working Groups (WGs) support AI/ML workloads, and where the work of
+four archived WGs continues.
+
+![Kubernetes AI/ML SIGs, active WGs, and archived WG successors](../../diagrams/kubernetes-ai-ml-sigs-wgs.png)
+
+[Editable SVG](../../diagrams/kubernetes-ai-ml-sigs-wgs.svg)
 
 ## Learning Path
 
@@ -27,6 +37,9 @@ workload isolation.
 - **[Pod Startup Speed Optimization](./pod-startup-speed.md)**: Strategies
   for accelerating pod startup including image optimization, scheduling
   improvements, and GPU workload considerations
+- **[GPU Pod Cold Start](./gpu-pod-cold-start.md)**: Strategies to minimize
+  cold-start latency for GPU Pods, with an editable startup critical-path
+  diagram
 
 ### Advanced Topics
 
@@ -50,6 +63,15 @@ workload isolation.
 - **[DRA Driver Feature Matrix](./dra-driver-feature-matrix.md)**: Public DRA
   implementation ecosystem mapped to explicit Beta / GA feature signals,
   active WIP, and current public gaps
+- **[DRA Performance Testing](./dra-performance-testing.md)**: Testing
+  strategies, metrics, and infrastructure used to validate DRA performance and
+  scalability
+- **[DRA + Kueue KWOK-only PoC](./dra-kueue-kwok-poc.md)**: Reproducible
+  Kubernetes 1.36 control-plane baseline for DRA allocation, Kueue admission,
+  borrowing, reclaim, failure recovery, and scale
+- **[DRA + Kueue KWOK-only Results](./dra-kueue-kwok-results.md)**: Three-round
+  acceptance contract, result status, failure attribution, and MultiKueue
+  consumer boundary
 - **[NVIDIA GPU Operator](./nvidia-gpu-operator.md)**: Automated GPU driver
   installation, device plugin deployment, DRA driver integration, and GPU
   monitoring with DCGM
@@ -68,6 +90,9 @@ workload isolation.
 - **[Kubernetes v1.37 DRA and WAS Release Notes](./sig-release/v1.37/release.md)**:
   AI-infrastructure-focused review of DRA migration and device management,
   Workload-Aware Scheduling Beta, feature gates, and upgrade risks
+- **[Kubernetes v1.36 Release Article (Chinese)](./sig-release/v1.36/release.md)**:
+  Release-day walkthrough of v1.36 themes, DRA updates, and Workload-Aware
+  Scheduling progress
 - **[Kubernetes v1.36 AI Infra Highlights](./v1.36-ai-infra-highlights.md)**:
   Curated v1.36 release signals focused on AI infrastructure relevance,
   upgrade risks, and recommended actions
@@ -78,6 +103,9 @@ workload isolation.
   isolation techniques including cgroups, security contexts, user namespaces,
   VM-based isolation (Kata Containers, gVisor), and checkpoint/restore for
   AI workloads
+- **[Kubernetes v1.38 Agent Execution Environment (Chinese)](../blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)**:
+  Dynamic Containers, node-local volumes, Pod-level resources, authorization
+  guardrails, control-plane scaling, and Volcano AgentCube
 
 #### Scalability and Large-Scale Clusters
 

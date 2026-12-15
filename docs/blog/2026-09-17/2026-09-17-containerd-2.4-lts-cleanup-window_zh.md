@@ -2,7 +2,7 @@
 status: Active
 maintainer: pacoxu
 date: 2026-09-17
-last_updated: 2026-09-17
+last_updated: 2026-12-14
 tags: containerd, cri, nri, erofs, snapshotter, kubernetes, runtime, release-notes
 canonical_path: docs/blog/2026-09-17/2026-09-17-containerd-2.4-lts-cleanup-window_zh.md
 source_urls:
@@ -18,11 +18,16 @@ source_urls:
 
 欢迎使用 containerd v2.4.0！
 
-containerd 2.4 是常规（非 LTS）版本，支持窗口更短，面向希望更早使用新功能的用户。作为 2.3 LTS 之后的版本，它处于发布周期中可以移除先前已废弃功能的节点，因此可能包含破坏性变更；升级前请阅读下方说明，并先清除当前版本中的 deprecation warning。
+containerd 2.4 是常规（非 LTS）版本，支持窗口更短。2.3 LTS 之后的首个次版本可以移除先前已废弃的功能。
+升级前先清理当前版本报告的弃用警告，再核对下列破坏性变更。
 
-优先考虑稳定性和更长支持周期的用户，应继续使用 2.3 LTS。
+**补丁更新（2026-12-14）**：已使用 2.4 的节点可评估 12 月 3 日发布的
+[v2.4.3](https://github.com/containerd/containerd/releases/tag/v2.4.3)。
+它修复了解包耗时较长时被误判为没有进展、导致拉取镜像被取消的问题。
+需要更长支持窗口的集群可继续使用 2.3 LTS；下文仍记录 v2.4.0 引入的变化。
 
-containerd 2.3 是当前 LTS，发布于 2026-04-30，支持到 2028-04-30。从 2.3 起次版本大约每 4 个月发布一次，常规版本支持约 8 个月，每年指定一个 LTS。2.4 就是这个常规版本；需要更长支持窗口时继续留在 2.3。
+根据 [2.4 分支的支持表](https://github.com/containerd/containerd/blob/v2.4.3/RELEASES.md)，
+2.3 LTS 的支持期到 2028-04-30，常规分支 2.4 到 2027-05-16。
 
 ## Highlights
 

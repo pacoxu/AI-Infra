@@ -22,7 +22,8 @@ source_urls:
 
 # Kubernetes Swap Status in 2026: kubelet behavior, memory pressure, and what is next
 
-This post summarizes the current status of swap in Kubernetes and kubelet, mainly around KEP-2400 and related follow-up enhancements.
+This post summarizes the current status of swap in Kubernetes and kubelet, mainly around KEP-2400
+and related follow-up enhancements.
 
 All status statements below are checked as of **2026-04-01**.
 
@@ -158,7 +159,8 @@ A commonly cited starting point (must be workload-tested):
 
 And the Kubernetes-side reminder from docs:
 
-- tune eviction thresholds with awareness of kernel reclaim thresholds (`min_free_kbytes`) so swapping has room to work before hard failure.
+- tune eviction thresholds with awareness of kernel reclaim thresholds (`min_free_kbytes`) so
+  swapping has room to work before hard failure.
 
 ## 6) What is still missing in upstream behavior
 

@@ -1,8 +1,8 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-11-19
-tags: inference, lora, peft, multi-lora, routing, optimization, aibrix
+last_updated: 2026-12-12
+tags: inference, lora, peft, multi-lora, routing, optimization, aibrix, vllm, sglang
 canonical_path: docs/inference/lora.md
 ---
 
@@ -493,6 +493,15 @@ Response
 - Monitor adapter access patterns for pool optimization
 - Use LRU eviction with access frequency weighting
 
+**Engine upgrade checks (December 2026):**
+
+- [vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) makes embedding and
+  `lm_head` LoRA opt-in through `--lora-enable-vocab-modules`. Enable it for adapters that train
+  those modules. `--max-expert-lora-rank` sets a separate rank for MoE expert slots.
+- [SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) treats LoRA load and
+  unload as admin routes. A controller that changes adapters at runtime needs the
+  `--admin-api-key` value; `--api-key` alone returns 403.
+
 **Naming Conventions:**
 
 ```text
@@ -567,6 +576,7 @@ examples:
 - [Seamlessly Deploying a Swarm of LoRA Adapters with NVIDIA NIM](https://developer.nvidia.com/blog/seamlessly-deploying-a-swarm-of-lora-adapters-with-nvidia-nim/)
 - [Scaling Semantic Routing with Extensible LoRA - vLLM](https://blog.vllm.ai/2025/10/27/semantic-router-modular.html)
 - [LoRA: Low-Rank Adaptation of Large Language Models (Paper)](https://arxiv.org/abs/2106.09685)
+- [KCD Hangzhou 2026: vLLM LoRA adapters with a classification head (Chinese)](./kcd-hangzhou-2026-serving-zh.md)
 
 ### Projects and Platforms
 

@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-08-25
+last_updated: 2026-10-28
 tags: kubernetes, isolation, security, multi-tenancy
 canonical_path: docs/kubernetes/isolation.md
 ---
@@ -173,7 +173,7 @@ slirp4netns for networking.
 
 #### Rootless Podman
 
-<a href="https://github.com/containers/podman">Podman</a> provides native
+<a href="https://github.com/podman-container-tools/podman">Podman</a> provides native
 rootless support without requiring a daemon, using fuse-overlayfs for storage.
 
 ### Kubernetes Integration
@@ -315,7 +315,7 @@ on-demand execution with strong isolation guarantees.
 ### Comparison: Kata vs gVisor for AI
 
 | Feature | Kata Containers | gVisor |
-|---------|----------------|--------|
+| --------- | ---------------- | -------- |
 | GPU Support | ✅ Yes | ❌ No |
 | Overhead | Low (near-native) | Medium (syscall overhead) |
 | Boot Time | Fast (< 1s) | Very Fast (< 100ms) |
@@ -502,11 +502,14 @@ designs, the most important decision is where each project sits in the stack:
 | Layer | Projects | Fit for Kubernetes Isolation |
 | ----- | -------- | ---------------------------- |
 | Kubernetes lifecycle API | [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox), [agent-sandbox/agent-sandbox](https://github.com/agent-sandbox/agent-sandbox), [volcano-sh/agentcube](https://github.com/volcano-sh/agentcube) | Use for `Sandbox` CRDs, warm pools, stable identity, and scheduler integration. This layer still needs a runtime boundary underneath. |
+| Kubernetes sandbox workload with data plane | [openkruise/agents](https://github.com/openkruise/agents) | v0.6.0 adds in-pod L4 deny, gateway L7 and MCP tool policy, and Secret-backed credential injection on top of `SandboxSet` warm pools. API group is `agents.kruise.io`. Pair it with gVisor or Kata; gateway policy is not a substitute for the runtime boundary. See the [v0.6.0 briefing](../../agent-infra/sandbox-control-planes-zh.md). |
+| Managed sandbox security plane | ACK Agent Sandbox 容器版 | Adds `ack-agent-identity` (RRSA/STS, API keys, OAuth delegation), `ack-agent-sec-scanner`, cloud guardrails, and a privileged Tetragon sidecar on the same traffic CRDs. See the [security briefing](../../agent-infra/sandbox-control-planes-zh.md). |
 | Integrated Kubernetes sandbox distribution | [K8E](https://github.com/xiaods/k8e) | Use when a single-binary, self-hosted cluster that bundles a sandbox gateway, warm pools, Cilium policy, and gVisor/Kata/Firecracker integration is preferable to assembling the layers separately. It spans multiple layers and still relies on the selected runtime as the actual isolation boundary. |
 | Agent runtime substrate | [agent-substrate/substrate](https://github.com/agent-substrate/substrate) | Use when the problem is not only isolation, but running large fleets of mostly idle agents through invocation-based wake-up, suspension/resume, and shared worker pools. |
-| Agent sandbox platform | [OpenSandbox](https://github.com/alibaba/OpenSandbox), [CubeSandbox](https://github.com/TencentCloud/CubeSandbox), [E2B](https://github.com/e2b-dev/e2b), [Daytona](https://github.com/daytonaio/daytona), [Sandbox0](https://github.com/sandbox0-ai/sandbox0) | Use for SDK/API, templates, command/file/browser execution, and self-hosted service operations. Validate licensing and deployment model before embedding. |
+| Agent sandbox platform | [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox), [CubeSandbox](https://github.com/TencentCloud/CubeSandbox), [E2B](https://github.com/e2b-dev/e2b), [Daytona](https://github.com/daytonaio/daytona), [Sandbox0](https://github.com/sandbox0-ai/sandbox0) | Use for SDK/API, templates, command/file/browser execution, and self-hosted service operations. Validate licensing and deployment model before embedding. |
 | Runtime boundary | [gVisor](https://github.com/google/gvisor), [Kata Containers](https://github.com/kata-containers/kata-containers), [containerd/nerdbox](https://github.com/containerd/nerdbox), [Firecracker](https://github.com/firecracker-microvm/firecracker), [Kuasar](https://github.com/kuasar-io/kuasar) | Use as the actual isolation boundary: gVisor for density, Kata for VM-level isolation, Firecracker for custom microVM control planes, Kuasar for multi-sandbox containerd integration. |
-| Local coding-agent sandbox | [Cleanroom](https://github.com/buildkite/cleanroom), [Brood Box](https://github.com/stacklok/brood-box), [microsandbox](https://github.com/superradcompany/microsandbox), [BoxLite](https://github.com/boxlite-ai/boxlite), [Matchlock](https://github.com/jingkaihe/matchlock), [Shuru](https://github.com/superhq-ai/shuru), [sandbox-runtime](https://github.com/anthropic-experimental/sandbox-runtime) | Evaluate separately for developer workstations, where repo-scoped egress, host-side credentials, and post-run diff review matter more than K8s CRDs. |
+| Local policy sandbox | [microsoft/mxc](https://github.com/microsoft/mxc), [strands-agents/box](https://github.com/strands-agents/box) | MXC (GA 2026-10-07) maps one JSON policy onto OS backends. Strands Box (macOS preview) adds default-deny Dogwood rules at the shell, Python, MCP, and egress gateway. Neither replaces a RuntimeClass boundary for cluster multi-tenancy. See the [comparison](../../agent-infra/sandbox-control-planes-zh.md). |
+| Local coding-agent sandbox | [Cleanroom](https://github.com/buildkite/cleanroom), [Brood Box](https://github.com/stacklok/brood-box), [microsandbox](https://github.com/superradcompany/microsandbox), [BoxLite](https://github.com/boxlite-ai/boxlite), [Matchlock](https://github.com/jingkaihe/matchlock), [Shuru](https://github.com/superhq-ai/shuru), [sandbox-runtime](https://github.com/anthropics/sandbox-runtime) | Evaluate separately for developer workstations, where repo-scoped egress, host-side credentials, and post-run diff review matter more than K8s CRDs. |
 
 Recommended Kubernetes shape:
 
@@ -519,7 +522,9 @@ Recommended Kubernetes shape:
    Kata for high-risk or GPU-capable tenants, and dedicated VM/microVM pools
    for compliance-heavy workloads.
 4. Keep sandboxes zero-secret and short-lived; route LLM, storage, and
-   external API credentials through a control-plane proxy.
+   external API credentials through a control-plane proxy. OpenKruise Agents
+   v0.6.0 implements that proxy path with `tokenTransformation` on the egress
+   gateway, resolving a Kubernetes Secret per request.
 
 The July 2026 CNCF article
 <a href="https://www.cncf.io/blog/2026/07/07/why-sandboxing-your-agent-is-not-enough/">
@@ -695,14 +700,44 @@ capabilities.
 - **Cost Optimization**: Faster startup means more efficient resource
   utilization
 
+### OpenKruise Agents
+
+<a href="https://github.com/openkruise/agents">OpenKruise Agents</a> v0.6.0
+(announced 2026-10-07) is a Kubernetes workload controller for Agent Sandboxes
+that also ships its data plane. `traffic-proxy` enforces L4 egress inside the
+Pod; `sandbox-gateway` plus the Egress Policy Enforcer inspect HTTP, apply MCP
+`tools/call` allowlists, and inject credentials from a Secret as the request
+leaves the cluster. `PoolAutoscaler` sizes the warm pool.
+`SandboxUpdateOps` can checkpoint the rootfs (`CheckpointRestore` does not
+change the business image) and can upgrade paused sandboxes without leaving
+them running. Idle pause, scheduled wake, and wake-on-traffic are configured
+on `SandboxSet`.
+
+Gateway policy covers gateway-routed traffic. Containers running as root or
+with `NET_ADMIN` / `SYS_ADMIN` can bypass the in-pod ACL, so keep a
+NetworkPolicy, host firewall, or cloud security group beside it. Full notes:
+[OpenKruise Agents v0.6.0](../../agent-infra/sandbox-control-planes-zh.md).
+
 ### Projects and Resources
 
 - <a href="https://github.com/kubernetes-sigs/agent-sandbox">Kubernetes SIG
   Agent Sandbox</a>
+- <a href="https://github.com/openkruise/agents">OpenKruise Agents</a>:
+  Sandbox lifecycle, L4/L7 policy, credential injection, warm-pool autoscaling,
+  and pause/resume.
+  <a href="../../agent-infra/sandbox-control-planes-zh.md">v0.6.0
+  briefing</a>
+- <a href="https://github.com/microsoft/mxc">Microsoft Execution Containers</a>
+  and <a href="https://github.com/strands-agents/box">Strands Box</a>:
+  local policy sandboxes announced 2026-10-07.
+  <a href="../../agent-infra/sandbox-control-planes-zh.md">Comparison</a>
+- ACK Agent Sandbox 容器版:
+  <a href="../../agent-infra/sandbox-control-planes-zh.md">identity,
+  baseline, and runtime briefing</a>
 - <a href="https://github.com/agent-substrate/substrate">Agent Substrate</a>:
   Core runtime system for secure, efficient, on-demand agent execution on
   Kubernetes
-- <a href="https://github.com/alibaba/OpenSandbox">OpenSandbox</a>: General
+- <a href="https://github.com/opensandbox-group/OpenSandbox">OpenSandbox</a>: General
   self-hosted sandbox API/SDK with Docker, Kubernetes, and secure runtime
   backends
 - <a href="https://github.com/TencentCloud/CubeSandbox">CubeSandbox</a>:
@@ -720,6 +755,10 @@ capabilities.
   <a href="https://github.com/stacklok/brood-box">Brood Box</a>: Local
   coding-agent microVM sandboxes focused on repo policy, egress, credentials,
   and change review
+- <a href="https://github.com/anthropics/sandbox-runtime">Anthropic Sandbox
+  Runtime</a> (`srt`): OS-level filesystem and network restrictions for
+  arbitrary processes, using Seatbelt, bubblewrap, or Windows Filtering
+  Platform, without a container or VM
 - <a href="https://unikraft.org/">Unikraft</a>: Unikernel framework with
   multi-process support (v0.19+)
 - <a href="https://www.cncf.io/blog/2026/07/07/why-sandboxing-your-agent-is-not-enough/">
@@ -886,6 +925,15 @@ crictl restore <checkpoint-name> <pod-id>
 - **Fast Warmup**: Pre-warmed model caches and GPU state
 - **Migration**: Move inference workloads across regions
 - **Scaling**: Rapid scale-out with checkpointed replicas
+- **Dynamo Snapshot**: Production-oriented path that wires CRIU +
+  `cuda-checkpoint` into Dynamo’s operator (`DynamoCheckpoint` /
+  `DynamoGraphDeployment.checkpoint`) for ~10 s warm restore vs ~1 min cold
+  start. See
+  [Dynamo Snapshot (Checkpoint / Restore)](../inference/model-lifecycle.md#dynamo-snapshot-checkpoint--restore)
+  and
+  [upstream snapshot docs](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md).
+  For application-level sleep/wake on shared GPU pools (not process CRIU), see
+  [llm-d Fast Model Actuation](../inference/model-lifecycle.md#llm-d-fast-model-actuation).
 
 ### Implementation Considerations
 
@@ -932,11 +980,15 @@ made it more practical:
 
 ### Projects and Resources
 
-- <a href="https://criu.org/">CRIU Official Site</a>
+- <a href="https://github.com/checkpoint-restore/criu">CRIU project repository</a>
 - <a href="https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2008-forensic-container-checkpointing">
   Kubernetes KEP-2008: Forensic Container Checkpointing</a>
 - <a href="https://github.com/NVIDIA/cuda-checkpoint">NVIDIA cuda-checkpoint</a>:
   GPU checkpoint/restore utility for CUDA applications (driver 550+)
+- <a href="https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md">
+  Dynamo Snapshot</a>: CRIU + cuda-checkpoint for fast inference worker restore
+- <a href="https://developer.nvidia.com/blog/nvidia-dynamo-snapshot-fast-startup-for-inference-workloads-on-kubernetes/">
+  NVIDIA Blog: Dynamo Snapshot fast startup</a>
 - <a href="https://github.com/checkpoint-restore/criu/tree/criu-dev/plugins">
   CRIU Plugins</a>: Plugin architecture for CUDA and AMDGPU support
 - <a href="https://developer.nvidia.com/blog/checkpointing-cuda-applications-with-criu/">
@@ -964,7 +1016,7 @@ Combine multiple isolation mechanisms:
 Match isolation strength to threat model:
 
 | Workload Type | Isolation Level | Recommended Approach |
-|---------------|----------------|---------------------|
+| --------------- | ---------------- | --------------------- |
 | Trusted Internal Training | Standard | cgroups + SecurityContext |
 | Multi-Tenant Inference | Enhanced | + User namespaces |
 | External User Code | Strong | Kata Containers + Agent Sandbox |
@@ -1020,10 +1072,10 @@ Track isolation effectiveness:
   Kubernetes WG Batch</a>
 - <a href="https://github.com/kubernetes/community/blob/master/wg-device-management/README.md">
   Kubernetes WG Device Management</a>
-- <a href="https://www.cncf.io/blog/2023/12/15/container-isolation-gone-wrong/">
-  CNCF: Container Isolation Gone Wrong</a>
-- <a href="https://kubernetes.io/blog/2023/08/14/forensic-container-analysis/">
-  Kubernetes Blog: Forensic Container Checkpointing</a>
+- <a href="https://www.cncf.io/blog/2022/11/09/multi-tenancy-in-kubernetes-implementation-and-optimization/">
+  CNCF: Multi-tenancy in Kubernetes: implementation and optimization</a>
+- <a href="https://kubernetes.io/blog/2023/03/10/forensic-container-analysis/">
+  Kubernetes Blog: Forensic container analysis</a>
 
 ---
 
