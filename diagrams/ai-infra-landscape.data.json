@@ -2,7 +2,7 @@
   "meta": {
     "title": "AI Infra Landscape",
     "version": "2026-11",
-    "last_updated": "2026-11-19",
+    "last_updated": "2026-12-14",
     "note": "Regenerate diagrams/ai-infra-landscape.svg with node scripts/generate-landscape-svg.js"
   },
   "axes": {
@@ -188,7 +188,7 @@
       "group": "workflow",
       "stage": "early",
       "logo": "SH",
-      "url": "https://github.com/NVIDIA/OpenShell"
+      "url": "https://github.com/ai-openshell/openshell"
     },
     {
       "name": "OpenSandbox",

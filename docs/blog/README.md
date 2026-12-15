@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-10-21
+last_updated: 2026-12-08
 tags: blog, kubernetes, ai-infrastructure
 ---
 
@@ -12,6 +12,38 @@ Older posts have been archived to [docs/archive-blog](../archive-blog/README.md)
 This directory contains blog posts and articles about AI infrastructure,
 Kubernetes scheduling, and related topics.
 
+## 2026-12-08: KCD Hangzhou 2026 AI Infra 速览：27 个议题里的六个信号
+
+- [KCD Hangzhou 2026 AI Infra 速览：27 个议题里的六个信号 (Chinese)](./2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
+
+Digest of the 27 public decks from KCD Hangzhou 2026 (2026-11-28) with
+per-talk one-liners and links to three track notes:
+
+- **Serving**: [image/weight/GPU-state cold start](../inference/kcd-hangzhou-2026-serving-zh.md),
+  AIBrix `ModelClaim`, vLLM GLM-5.3, llm-d on MUSA, GPU checkpoint/restore.
+- **Observability**: [agent trajectories, OTel GenAI, "real vs fake TTFT"](../observability/kcd-hangzhou-2026-observability-zh.md),
+  Knsight, Aitra.
+- **Agent Infra**: [sandbox suspend/resume, data, egress, isolation, memory sharing](../../agent-infra/kcd-hangzhou-2026-agent-infra-zh.md).
+- **Keynotes**: CNCF update, 招商银行 Agentic RL → Agent Infra, 千问 online/offline
+  GPU co-location, and the agent-sandbox 1.0 → Dynamic Containers talk.
+
+## 2026-11-26: Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境
+
+- [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境 (Chinese)](./2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+
+Synthesizes the user-provided Kubernetes v1.38 article and KCD Hangzhou 2026
+presentation with upstream references:
+
+- **Execution envelope**: compares Pod-per-sandbox, Actor/Worker, microVM, and
+  Wasm models.
+- **Kubernetes APIs**: covers Dynamic Containers (KEP-5972), Dynamic
+  Node-Local Volumes (KEP-6395), and Pod-level resource resize (KEP-5419).
+- **Guardrails and operations**: explains explicit authorization, fail-closed
+  admission, credential boundaries, dormant-agent upgrades, and control-plane
+  churn measurement.
+- **Volcano AgentCube**: positions its session routing, workload APIs, and
+  warm-pool claims alongside Agent Sandbox and isolation runtimes.
+
 ## 2026-09-30: Agent 沙盒十个月：从 agent-sandbox 1.0 到 Dynamic Containers
 
 - [Agent 沙盒十个月：从 agent-sandbox 1.0 到 Dynamic Containers (Chinese)](./2026-09-30/2026-09-30-agent-sandbox-k8s-ecosystem-update_zh.md)
@@ -19,9 +51,11 @@ Kubernetes scheduling, and related topics.
 Follow-up to the 2025-11-28 agent-sandbox article, rewritten around four beats:
 
 1. **agent-sandbox 1.0** as the lifecycle-API milestone (`v1beta1`, no conversion webhooks)
-2. **GKE stack**: Agent Substrate + google/ax + gVisor/microVM, with overseas counterparts (NVIDIA OpenShell, Azure Container Apps Sandboxes)
+2. **GKE stack**: Agent Substrate + google/ax + gVisor/microVM, with overseas counterparts
+   (NVIDIA OpenShell, Azure Container Apps Sandboxes)
 3. **China scene**: Kata + Agent Sandbox at KubeCon/OpenInfra, plus 火山 VCI / 腾讯 CubeSandbox / 阿里 OpenSandbox
-4. **KEP-5972 Dynamic Containers**: merged, **1.38 alpha** — breaks static main-container assumptions and invites co-evolution with sandbox projects
+4. **KEP-5972 Dynamic Containers**: merged, **1.38 alpha** — breaks static main-container assumptions
+   and invites co-evolution with sandbox projects
 
 2026-10-21 addendum in the post: OpenKruise Agents v0.6.0 is the missing data-plane row. Notes live in [Agent 沙箱控制面](../../agent-infra/sandbox-control-planes-zh.md).
 
@@ -34,8 +68,12 @@ A short Chinese release note focused on LWS `v0.11.0` and KEP-666 Phase 1, with 
 - **Why**: all-or-nothing admission for leader-worker replicas on Kubernetes 1.37 WAS
 - **What shipped**: alpha `spec.scheduling`, default-off `WorkloadAwareScheduling`, flat Workload + PodGroups
 - **Default shape**: `spec.scheduling: {}` → one PodGroup per replica with `minCount = size`
-- **PRs**: KEP [#979](https://github.com/kubernetes-sigs/lws/pull/979), Phase 1 [#982](https://github.com/kubernetes-sigs/lws/pull/982), Hash [#1072](https://github.com/kubernetes-sigs/lws/pull/1072)
-- **v1.0.0**: released on 2026-10-16 ([release](https://github.com/kubernetes-sigs/lws/releases/tag/v1.0.0)); the post's 2026-10-09 addendum predates it. Per that addendum this is not a new CRD group, KEP-666 stays Alpha, and pre-slices DisaggregatedSets must finish one rollout on v0.10/v0.11 before the upgrade.
+- **PRs**: KEP [#979](https://github.com/kubernetes-sigs/lws/pull/979),
+  Phase 1 [#982](https://github.com/kubernetes-sigs/lws/pull/982),
+  Hash [#1072](https://github.com/kubernetes-sigs/lws/pull/1072)
+- **v1.0.0**: released on 2026-10-16 ([release](https://github.com/kubernetes-sigs/lws/releases/tag/v1.0.0));
+  the post's 2026-10-09 addendum predates it. Per that addendum this is not a new CRD group, KEP-666 stays Alpha,
+  and pre-slices DisaggregatedSets must finish one rollout on v0.10/v0.11 before the upgrade.
 
 ## 2026-09-17: KEP-5972 Dynamic Containers（合并前快照）
 

@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-10-29
+last_updated: 2026-12-12
 tags: training, kubeflow, pytorch, tensorflow, ml-operators
 canonical_path: docs/training/kubeflow.md
 ---
@@ -90,6 +90,13 @@ frameworks. Its repository was renamed from `kubeflow/training-operator` to
 <a href="https://www.kubeflow.org/docs/components/training/trainer-v2/">`Kubeflow
 Trainer V2`</a> is the next generation training interface that simplifies
 distributed training on Kubernetes with a Python-first API.
+
+[Trainer v2.4.0](https://github.com/kubeflow/trainer/releases/tag/v2.4.0)
+adds DRA support for `TrainJob`; the new `OptimizationJob` API is still alpha.
+When upgrading from v2.0–v2.2, install
+[v2.3 first](https://github.com/kubeflow/trainer/releases/tag/v2.3.0).
+Let MPI-based TrainJobs finish before upgrading to v2.4: a suspended job created before the upgrade
+cannot resume with the new MPI environment variables because its JobSet is immutable.
 
 ### Key Features of Trainer V2
 

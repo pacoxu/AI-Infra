@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-10-21
+last_updated: 2026-12-12
 tags: roadmap, planning, future-work, ai-native
 ---
 
@@ -48,24 +48,47 @@ This repository is evolving to address the key challenges of the AI Native era:
 | **Security & Supply Chain** | Full-chain governance of LLM dependencies, model weights, datasets, vector DBs | Protected assets expand from images to "all AI engineering assets" |
 | **Open Source & Ecosystem** | Upstream collaboration in AI Infra / Model Runtime / Agent Runtime | Not just "using open source" but "building the future in open source" |
 
+## Current issue review
+
+The [monthly tracker](https://github.com/pacoxu/AI-Infra/issues/159) sets priorities;
+the [Q2 backlog](./docs/planning/executable-backlog-2026Q2.md) records what shipped against the original plan.
+
+| Track | What changed | What still needs evidence |
+| --- | --- | --- |
+| [Kubernetes and scheduling](https://github.com/pacoxu/AI-Infra/issues/413) | Kubernetes [v1.37.4](https://github.com/kubernetes/kubernetes/releases/tag/v1.37.4) is stable; [v1.38.0-rc.1](https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0-rc.1) is a release candidate. Kueue released [v0.21.1](https://github.com/kubernetes-sigs/kueue/releases/tag/v0.21.1). | The [single-cluster KWOK results](./docs/kubernetes/dra-kueue-kwok-results.md) do not validate [MultiKueue failover](https://github.com/pacoxu/AI-Infra/issues/363) or [GPU/NIC PCIe locality](https://github.com/pacoxu/AI-Infra/issues/438). |
+| [Inference](https://github.com/pacoxu/AI-Infra/issues/414) | [vLLM v0.35.0 and SGLang v1.0.0](./docs/inference/README.md#vllm-and-sglang-release-baseline) change runtimes, launch flags, admin routes and P/D defaults; `sgl-router` replaces SGLang Model Gateway. | [Engine benchmarks](https://github.com/pacoxu/AI-Infra/issues/313) and [shared KV cache during replica churn](https://github.com/pacoxu/AI-Infra/issues/437) still need comparable runs on pinned versions. |
+| [Agent infrastructure](https://github.com/pacoxu/AI-Infra/issues/415) | The [sandbox guide](./agent-infra/README.md#kubernetes-sig-agent-sandbox) covers the new Service selector; the Pod/VM [admission policy PR](https://github.com/pacoxu/AI-Infra/pull/440) is still open. | [MCP tool integrity and retry safety](https://github.com/pacoxu/AI-Infra/issues/436) and [durable Kubernetes recovery](https://github.com/pacoxu/AI-Infra/issues/439) are proposals, not validated capabilities. |
+| [Training and observability](https://github.com/pacoxu/AI-Infra/issues/416) | [Trainer v2.4](./docs/training/kubeflow.md#kubeflow-trainer-v2) and [KubeRay v1.8](./docs/training/README.md) are released. | The [Trainer templates](https://github.com/pacoxu/AI-Infra/issues/293), instrumented SDK example and runnable dashboard are still outstanding. |
+
+For the [Kubernetes AI conformance gap analysis](https://github.com/pacoxu/AI-Infra/issues/286), the
+[v1.37 submission set](https://github.com/cncf/k8s-ai-conformance/tree/77332637cd5f1ac7b3513e20746ab93e61bbaecb/v1.37)
+now includes VKS alongside GKE, Kubermatic, RKE2 and Talos. These are upstream submissions,
+not a conformance result for this repository.
+
+Two [audit](https://github.com/pacoxu/AI-Infra/issues/418) findings changed after the November review:
+
+- **Landscape:** the November [maturity update](https://github.com/pacoxu/AI-Infra/pull/441) and
+  [PNG refresh](https://github.com/pacoxu/AI-Infra/pull/444) landed. The
+  [remaining catalog changes](https://github.com/pacoxu/AI-Infra/pull/442) are not merged;
+  [asset cleanup](https://github.com/pacoxu/AI-Infra/issues/447) holds the PNG pending a retention decision.
+- **Markdown:** the PNG refresh also fixed the existing lint findings without disabling rules.
+  The [CI policy decision](https://github.com/pacoxu/AI-Infra/issues/422) is separate: lint is still advisory.
+  This page now uses the reorganized AI Fundamentals sources below; the wider
+  [link and watchlist audit](https://github.com/pacoxu/AI-Infra/issues/423) awaits
+  [PR #417](https://github.com/pacoxu/AI-Infra/pull/417).
+
+## ✅ Delivered
+
+- GPU virtualization and sharing: [HAMi, MIG, vGPU and MPS](./docs/kubernetes/hami-gpu-sharing.md).
+- Topology-aware scheduling: [TAS experiment design](./docs/kubernetes/tas-validation.md), not GPU benchmark results.
+- Kernel optimization and quantization: [inference guide](./docs/inference/README.md).
+- Agent runtime isolation: [sandbox control planes](./agent-infra/sandbox-control-planes-zh.md).
+- Rack-scale hardware: [SuperNode architectures](./docs/hardware/supernode.md).
+- DeepSeek inference: [DeepInfer and deepseek-recipe](./docs/inference/deepseek-serving.md).
+- Vector databases: [memory, context and storage](./docs/inference/memory-context-db.md).
+- LLM capability evaluation: [evaluation frameworks and benchmarks](./docs/observability/README.md).
+
 ## 🚀 Coming Soon
-
-The following topics are planned for future addition to the repository,
-organized by AI Native focus areas:
-
-### 🔧 Execution Backlog (Sanitized, 2026 Q2)
-
-For actionable items that can be converted directly into issues, use:
-[Executable Backlog 2026 Q2](./docs/planning/executable-backlog-2026Q2.md).
-
-Execution rhythm for this quarter:
-
-- **Wave 1 (Weeks 1-4)**: Agent observability + runtime security baseline + eval gate
-- **Wave 2 (Weeks 5-8)**: Scheduling controls + inference conformance gate
-- **Wave 3 (Weeks 9-12)**: Multi-cluster burst + model storage baseline
-
-RoadMap keeps strategic direction; the backlog document tracks item-level
-execution and acceptance criteria.
 
 ### AI Native Platform
 
@@ -77,39 +100,19 @@ execution and acceptance criteria.
 ### Resource Scheduling
 
 - **DRA updates**: New Dynamic Resource Allocation implementations like
-  [dranet](https://github.com/google/dranet)
+  [DRANET](https://github.com/kubernetes-sigs/dranet)
 - **Heterogeneous Computing**: Multi-accelerator scheduling across GPU, TPU,
   NPU, and custom ASICs
-- **Topology-Aware Scheduling**: GPU/network topology optimization for
-  distributed training and inference
 - **Power & Cost Optimization**: Energy-aware scheduling and cost models for
   AI workloads
-- **Kueue + HAMi Integration**: Cloud-native GPU resource scheduling combining
-  [Kueue](https://github.com/kubernetes-sigs/kueue) batch scheduling with
-  [HAMi](https://github.com/Project-HAMi/HAMi) GPU sharing/isolation —
-  reference: [ForceInjection Kueue+HAMi](https://github.com/ForceInjection/AI-fundermentals/blob/main/04_cloud_native_ai_platform/k8s/Kueue%20+%20HAMi.md)
 - **NVIDIA Container Toolkit internals**: Deep dive into the underlying
   mechanisms of NVIDIA Container Toolkit for containerized GPU support —
-  reference: [ForceInjection NVIDIA Container Toolkit](https://github.com/ForceInjection/AI-fundermentals/blob/main/04_cloud_native_ai_platform/k8s/Nvidia%20Container%20Toolkit%20%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90.md)
+  reference: [ForceInjection NVIDIA Container Toolkit](https://github.com/ForceInjection/AI-fundamentals/blob/main/04_cloud_native_ai_platform/k8s/01_nvidia_container_toolkit_analysis.md)
 - **NVIDIA K8s Device Plugin analysis**: Architecture and implementation
   details of the NVIDIA Kubernetes device plugin —
-  reference: [ForceInjection Device Plugin](https://github.com/ForceInjection/AI-fundermentals/blob/main/04_cloud_native_ai_platform/k8s/nvidia-k8s-device-plugin-analysis.md)
+  reference: [ForceInjection Device Plugin](https://github.com/ForceInjection/AI-fundamentals/blob/main/04_cloud_native_ai_platform/k8s/02_nvidia_k8s_device_plugin_analysis.md)
 
-### GPU OS (Virtualization & Profiling)
-
-GPU-level virtualization, resource partitioning, and profiling tools for
-optimizing GPU utilization and debugging performance bottlenecks.
-
-#### GPU Virtualization
-
-- **MIG (Multi-Instance GPU)**: Partitioning a single GPU into multiple
-  isolated instances for multi-tenant workloads
-- **vGPU / SR-IOV**: Sharing GPUs across multiple VMs/containers via
-  virtualization technologies
-- **CUDA MPS (Multi-Process Service)**: Enabling concurrent multi-process
-  execution on a single GPU to improve utilization
-
-#### GPU Profiling / Instrumentation / Monitoring
+### GPU Profiling / Instrumentation / Monitoring
 
 - **Nsight Systems**: End-to-end timeline profiling (CPU↔GPU, kernel launch,
   communication/IO overlap)
@@ -119,53 +122,6 @@ optimizing GPU utilization and debugging performance bottlenecks.
   counters
 - **NVTX (NVIDIA Tools Extension)**: Code annotation/range markers to improve
   Nsight readability and phase alignment
-
-### Kernels & Operator Optimization
-
-GPU kernel development, optimization tools, and high-performance operator
-libraries for AI workloads, fully leveraging hardware capabilities across GPU
-generations.
-
-#### Kernel DSL & Codegen
-
-- **[Triton (triton-lang)](https://github.com/triton-lang/triton)**: Custom GPU
-  kernel DSL and compiler for writing high-performance kernels in Python
-- **[tilelang](https://github.com/tile-ai/tilelang)**: DSL targeting
-  high-performance kernel development
-
-#### Transformer Kernels
-
-- **[FlashInfer](https://github.com/flashinfer-ai/flashinfer)**: High-performance
-  inference-side kernels (attention, MoE, etc.)
-- **[FlashAttention](https://github.com/Dao-AILab/flash-attention)**: Classic
-  memory-efficient attention kernel
-- **[xFormers](https://github.com/facebookresearch/xformers)**: Optimized
-  transformer building blocks and related kernels
-
-#### Math Primitives
-
-- **[CUTLASS](https://github.com/NVIDIA/cutlass)**: GEMM and operator
-  infrastructure from NVIDIA
-- **[DeepGEMM](https://github.com/deepseek-ai/DeepGEMM)**: High-performance
-  GEMM implementations and exploration from DeepSeek
-- **[FlashMLA](https://github.com/deepseek-ai/FlashMLA)**,
-  **[DeepEP](https://github.com/deepseek-ai/DeepEP)**,
-  **[DeepSelect](https://github.com/deepseek-ai/DeepSelect)**,
-  **[TileKernels](https://github.com/deepseek-ai/TileKernels)**: attention,
-  MoE dispatch, and sparse-attention kernels assembled by
-  [DeepInfer](https://github.com/deepseek-ai/DeepInfer)
-
-#### Quantization & Low-Precision
-
-- **[bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes)**:
-  Low-bit training and inference toolchain
-- **GPTQ / AWQ**: Post-training quantization approaches for inference
-- **[AMD Quark](https://quark.docs.amd.com/)**: AMD ecosystem model optimization
-  and quantization toolchain
-- **[LLM Compressor](https://github.com/vllm-project/llm-compressor)**:
-  Compression and quantization toolchain for LLMs (vLLM project)
-- **[NVIDIA ModelOpt](https://github.com/NVIDIA/TensorRT-Model-Optimizer)**:
-  NVIDIA ecosystem model optimization and quantization toolchain
 
 ### Distributed Communication (NCCL / UCX / Gloo)
 
@@ -181,17 +137,6 @@ for distributed training and inference.
 
 ### Runtime Evolution
 
-- **Agent Runtime Environments**: Sandboxing and isolation patterns for AI
-  agents (Agent Sandbox). OpenKruise Agents v0.6.0 adds an in-cluster data
-  plane — L4/L7 policy, credential injection, warm-pool autoscaling, and
-  pause/resume. Briefing:
-  [OpenKruise Agents v0.6.0](./agent-infra/sandbox-control-planes-zh.md).
-  On 2026-10-07 Microsoft MXC reached GA and AWS Strands Box shipped as a
-  macOS preview; comparison:
-  [MXC 与 Strands Box](./agent-infra/sandbox-control-planes-zh.md).
-  ACK’s container Agent Sandbox adds identity, baseline scan, and runtime
-  detection on that data plane:
-  [安全面](./agent-infra/sandbox-control-planes-zh.md)
 - **WASM for AI**: WebAssembly use cases in AI inference and edge deployments
 - **Execution Graph Containerization**: Moving beyond process containerization
   to full inference DAG management
@@ -200,48 +145,27 @@ for distributed training and inference.
 
 - 🎓 **Weekly learning challenges & case studies**: Interactive learning
   materials to help engineers practice AI infrastructure concepts
-- **Agentic Workflow development**: Deep dive into platforms like Dify, KAgent,
-  or Dagger - [Issue #30](https://github.com/pacoxu/AI-Infra/issues/30)
+- **Agentic workflow recovery**: Evaluate whether a controller can resume
+  approved work without repeating side effects after a restart.
 - **AI SRE Practices**: Site reliability engineering adapted for AI workloads
 - **Autonomous Platform Patterns**: Self-healing, auto-scaling, and
   self-optimizing AI infrastructure
-
-### Hardware & Infrastructure
-
-- **SuperNode architectures**: Rack-scale scale-up systems, and the software
-  that has to see those domains. Chapter:
-  [超节点（SuperNode）](./docs/hardware/supernode.md)
-  - Huawei CloudMatrix 384 (UnifiedBus)
-  - NVIDIA GB200 NVL72 (36 Grace CPUs + 72 Blackwell GPUs in a liquid-cooled
-    rack) and GB300 NVL72 (Blackwell Ultra)
-  - NVIDIA Vera Rubin NVL72: NVLink 6, HBM4, and the 2026-10-09 vLLM /
-    SGLang / Miles bring-up (locality-domain MoE, Kimi K3 kernels, tray-local
-    RL and Vera CPU sandboxes)
-  - 沐曦耀龙 S8000 G2（MetaX, 64x 曦云 C550, 3D Mesh）
-  - Shanghai Cube（ShanghaiCube）: DaoCloud SuperNode case, 128x 曦云 C550
-    liquid-cooled cabinet, DaoCloud OS and dense-GPU scheduling
 
 ### Observability
 
 - **Observability**: Advanced monitoring and metrics for AI workloads
   - eBPF for LLM (Deepflow)
   - AutoScaling Metrics and Strategies: TTFT, TPOT, ITL, etc.
-  - [Issue #78](https://github.com/pacoxu/AI-Infra/issues/78)
+  - [Agent SDK instrumentation and dashboards](https://github.com/pacoxu/AI-Infra/issues/416)
 
 ### Inference Frameworks & Distributed Serving
 
 - **llm-d**: Cloud-native high-performance distributed LLM inference framework
   based on Kubernetes — reference:
-  [ForceInjection llm-d intro](https://github.com/ForceInjection/AI-fundermentals/blob/main/04_cloud_native_ai_platform/k8s/llm-d-intro.md)
+  [ForceInjection llm-d intro](https://github.com/ForceInjection/AI-fundamentals/blob/main/04_cloud_native_ai_platform/k8s/05_llm_d_intro.md)
 - **vLLM + LWS multi-node inference**: Using LeaderWorkerSet (LWS) controller
   for multi-node, multi-GPU inference deployments on Kubernetes — reference:
-  [ForceInjection LWS intro](https://github.com/ForceInjection/AI-fundermentals/blob/main/04_cloud_native_ai_platform/k8s/lws_intro.md)
-- **DeepInfer + deepseek-recipe**: DeepSeek's offline engine for
-  DeepSeek-V4.1-Flash, and the Rust/Python adapter that turns Chat
-  Completions, Responses, and Messages into V4 / V4.1 prompts. The release
-  leaves KV cache, VE/prefill/decode disaggregation, and DP load balancing to
-  the platform. Chapter:
-  [DeepInfer and deepseek-recipe](./docs/inference/deepseek-serving.md)
+  [ForceInjection LWS intro](https://github.com/ForceInjection/AI-fundamentals/blob/main/04_cloud_native_ai_platform/k8s/04_lws_intro.md)
 
 ### RL & Alignment (Post-Training / RLHF)
 
@@ -262,21 +186,21 @@ frameworks for large language models.
 
 - **Mooncake architecture**: Detailed analysis of the KV-cache-centric LLM
   inference system design — reference:
-  [ForceInjection Mooncake architecture](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/kv_cache/mooncake_architecture.md)
+  [ForceInjection Mooncake architecture](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/kv_cache/02_systems/04_mooncake/01_mooncake_architecture.md)
 - **LMCache detailed analysis**: Source-level deep dive into LMCache covering
   its four-layer storage architecture (L1-L4), connector, engine, storage
   backends, controller, server, CacheBlend, and CacheGen — references:
-  - [LMCache overview](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/kv_cache/lmcache/lmcache_overview.md)
-  - [LMCacheConnector](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/kv_cache/lmcache/lmcache_connector.md)
-  - [LMCacheEngine](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/kv_cache/lmcache/lmcache_engine.md)
-  - [CacheBlend](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/kv_cache/lmcache/cache_blend.md)
-  - [CacheGen](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/kv_cache/lmcache/cachegen.md)
+  - [LMCache overview](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/kv_cache/02_systems/01_lmcache/01_lmcache_overview.md)
+  - [LMCacheConnector](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/kv_cache/02_systems/01_lmcache/02_lmcache_connector.md)
+  - [LMCacheEngine](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/kv_cache/02_systems/01_lmcache/03_lmcache_engine.md)
+  - [CacheBlend](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/kv_cache/02_systems/01_lmcache/14_cache_blend.md)
+  - [CacheGen](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/kv_cache/02_systems/01_lmcache/15_cachegen.md)
 - **Alibaba Cloud Tair KVCache**: Enterprise-grade centralized KVCache
   management system design and comparison with LMCache — reference:
-  [ForceInjection Tair KVCache](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/kv_cache/ali_tair_kvcache/tair-kvcache-architecture-design.md)
+  [ForceInjection Tair KVCache](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/kv_cache/02_systems/02_tair_kvcache/01_tair-kvcache-architecture-design.md)
 - **vLLM KV Offloading vs LMCache**: Architecture comparison covering storage
   hierarchy and cross-instance sharing capabilities — reference:
-  [ForceInjection KV Offloading analysis](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/kv_cache/kv_offloading_analysis.md)
+  [vLLM native KV offloading](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/vllm/module_analysis/native_kv_offloading.md)
 
 ### Storage & Checkpoint IO
 
@@ -298,86 +222,23 @@ training checkpoints and model weights.
 - **[TensorStore](https://github.com/google/tensorstore)**: Library for
   reading/writing large multi-dimensional arrays and sharded checkpoints — Google
 
-### Vector Databases
-
-Vector database solutions for embedding storage, similarity search, and
-retrieval-augmented generation (RAG) pipelines.
-
-- **[Milvus](https://github.com/milvus-io/milvus)**: LF AI & Data Foundation
-  graduated project — open-source vector database built for scalable
-  similarity search
-- **[Qdrant](https://github.com/qdrant/qdrant)**: High-performance vector
-  similarity search engine written in Rust
-- **[Weaviate](https://github.com/weaviate/weaviate)**: Cloud-native vector
-  database with built-in ML model integrations
-- **[pgvector](https://github.com/pgvector/pgvector)**: Open-source vector
-  similarity search extension for PostgreSQL
-- **[FAISS](https://github.com/facebookresearch/faiss)**: Local vector index
-  library optimized for dense similarity search — Meta
-
 ### Deployment Best Practices
 
 - **DeepSeek-V3 MoE deployment on H20**: Deployment guide and SLO validation
   for DeepSeek-V3 MoE model with vLLM on H20 hardware — reference:
-  [ForceInjection DeepSeek-V3 deployment](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/inference_solutions/deepseek_v3_moe_vllm_h20_deployment.md)
+  [ForceInjection DeepSeek-V3 deployment](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/deployment/deepseek_v3_h20_vllm_deep_dive.md)
 - **Qwen2-VL-7B on Huawei Ascend**: Deployment optimization for multimodal
   models on domestic Huawei Ascend hardware — reference:
-  [ForceInjection Qwen2-VL Huawei](https://github.com/ForceInjection/AI-fundermentals/blob/main/09_inference_system/inference_solutions/qwen2_vl_7b_huawei.md)
+  [ForceInjection Qwen2-VL Huawei](https://github.com/ForceInjection/AI-fundamentals/blob/main/09_inference_system/deployment/qwen2_vl_7b_huawei.md)
 
 ### Model Optimization
 
-- **Model Quantization**: Techniques for reducing model size and improving
-  inference performance
 - **A general/basic guide about LLM**: Covering LLM fundamentals, MoE
   architectures, Ollama, and related tools
 - **GPU Architecture & CUDA Programming**: Hardware fundamentals, parallel
   computing principles, and performance optimization strategies for GPU-based
   AI workloads — reference:
-  [ForceInjection AI Infra Course](https://github.com/ForceInjection/AI-fundermentals/blob/main/10_ai_related_course/ai_infra_course/%E5%85%A5%E9%97%A8%E7%BA%A7/%E8%AE%B2%E7%A8%BF.md)
-
-### LLM Capability Evaluation
-
-Tools and benchmarks for evaluating LLM quality across dimensions including
-knowledge, reasoning, code, instruction following, factuality, safety,
-multilingual capabilities, and RAG quality.
-
-#### Evaluation Frameworks
-
-- **[lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)**:
-  General-purpose evaluation framework with broad task coverage and unified
-  reporting — EleutherAI
-- **[OpenCompass](https://github.com/open-compass/opencompass)**: One-stop
-  evaluation system with rich task sets, suitable for building internal
-  evaluation platforms
-- **[HELM](https://github.com/stanford-crfm/helm)**: Holistic evaluation
-  framework with comprehensive metric dimensions — Stanford CRFM
-- **[AlpacaEval](https://github.com/tatsu-lab/alpaca_eval)**: Automated
-  pairwise evaluation for instruction following and dialogue quality
-- **[FastChat / MT-Bench](https://github.com/lm-sys/FastChat)**: Dialogue
-  evaluation scripts and benchmarks widely used by the community
-- **[lighteval](https://github.com/huggingface/lighteval)**: Lightweight
-  evaluation framework (HuggingFace), flexible for CI integration
-- **[EvalPlus](https://github.com/evalplus/evalplus)**: Enhanced code evaluation
-  extending HumanEval with stricter test cases and judging
-- **[SWE-bench](https://github.com/swe-bench/SWE-bench)**: Real-world software
-  engineering task repair benchmark and toolchain
-- **[Ragas](https://github.com/explodinggradients/ragas) /
-  [TruLens](https://github.com/truera/trulens) /
-  [DeepEval](https://github.com/confident-ai/deepeval)**: RAG and application
-  pipeline quality evaluation tools
-
-#### Key Benchmarks
-
-| Category | Benchmarks |
-| --- | --- |
-| **Knowledge & Language** | MMLU / MMLU-Pro, ARC (Easy/Challenge), HellaSwag, WinoGrande, TruthfulQA, PIQA / OpenBookQA |
-| **Reasoning & Math** | GSM8K, MATH, BBH (Big-Bench Hard) / Big-Bench, AIME |
-| **Code** | HumanEval / MBPP, EvalPlus, SWE-bench, LiveCodeBench |
-| **Instruction & Chat** | MT-Bench (FastChat), AlpacaEval, IFEval |
-| **Factuality / Hallucination** | TruthfulQA, FEVER, FactScore |
-| **Safety & Robustness** | AdvBench, HarmBench, Do-Not-Answer, RealToxicityPrompts / ToxiGen |
-| **Multilingual** | XNLI, XQuAD / TyDiQA, MIRACL / BEIR (retrieval) |
-| **Retrieval / RAG QA** | HotpotQA / 2WikiMultihopQA / MuSiQue, NaturalQuestions / TriviaQA, BEIR |
+  [NVIDIA CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/)
 
 ### Security & Supply Chain
 
@@ -390,8 +251,8 @@ multilingual capabilities, and RAG quality.
 
 ### Agent Communication
 
-- **MCP and A2A**: Model Context Protocol and Agent-to-Agent communication -
-  [Issue #32](https://github.com/pacoxu/AI-Infra/issues/32)
+- **MCP tool calls**: Distinguish a transport retry from a new logical operation.
+  The existing [protocol overview](./agent-infra/README.md) is not a retry contract.
 
 ### Typical End-to-End Stack Architectures
 
@@ -413,7 +274,7 @@ K8s + Ray (KubeRay)
 
 Weights / Models (3FS) → Engine (vLLM / TensorRT-LLM / SGLang) → Serving
 (KServe / Ray Serve / Triton Inference Server / BentoML) → Gateway / Routing
-(SGLang Router / AIBrix) → Control Plane (llm-d / NVIDIA Dynamo) → KV Cache
+(sgl-router / AIBrix) → Control Plane (llm-d / NVIDIA Dynamo) → KV Cache
 (LMCache) → Kernel Acceleration (Triton / tilelang / FlashInfer / FlashAttention
 / CUTLASS / DeepGEMM)
 
@@ -442,13 +303,4 @@ contribute learning materials, please:
 
 ## 📅 Update Schedule
 
-**This roadmap is reviewed and updated every quarter** to ensure it remains
-current with the rapidly evolving AI infrastructure landscape. The next
-scheduled review is planned for Q2 2026.
-
-If you notice that items on this roadmap have become outdated or if you'd like
-to propose new topics, please open an issue or submit a pull request.
-
----
-
-Last updated: 2026-04-03
+Review the strategic roadmap quarterly. Keep issue-level progress in the monthly tracker.

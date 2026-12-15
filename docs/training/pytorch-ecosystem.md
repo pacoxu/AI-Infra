@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-10-30
+last_updated: 2026-12-12
 tags: pytorch, deepspeed, vllm, accelerator, training, inference
 canonical_path: docs/training/pytorch-ecosystem.md
 ---
@@ -341,6 +341,12 @@ To add a new accelerator backend to the PyTorch ecosystem:
   - Worker class implementation
   - Model runner customization
   - Custom operation integration
+
+- **Upgrade check for vLLM v0.35.0:** the
+  [release](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) moves images to
+  Python 3.14 and the default CUDA build to 13.2.1. ROCm uses 10.1, and `rocm101` wheels support
+  only Python 3.14. Rebuild out-of-tree plugins, custom-op wheels and mounted extensions for the
+  target image. The release also removes `rocm-smi_lib`, so update tooling that depends on it.
 
 - **Attention Optimization:**
   - PagedAttention algorithm

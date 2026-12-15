@@ -132,7 +132,7 @@ From common AI application frameworks, we can see:
 Mainstream frameworks:
 
 | Framework | Core Dev Language | K8s Adapter | Core Positioning |
-|-----------|------------------|-------------|------------------|
+| ----------- | ------------------ | ------------- | ------------------ |
 | TensorFlow | C++ (low-level), Python (API) | TensorFlow Operator | General deep learning (training + inference) |
 | PyTorch | C++ (low-level), Python (API) | PyTorch Operator | Flexible deep learning (research + industry) |
 | Kubeflow | Go (core), Python (SDK) | Native K8s CRD/Operator | AI workflow orchestration (CNCF Incubating) |
@@ -313,7 +313,7 @@ Capabilities:
 #### Kubernetes Version Upgrade Benefits
 
 | Benefit Item | Specific Description |
-|--------------|---------------------|
+| -------------- | --------------------- |
 | Security Improvement | Community fixes numerous vulnerabilities, strengthens RBAC, Webhook, Secret and other security measures, effectively reduces security risks |
 | New Features and Optimizations | New versions support more advanced features such as DRA, network policies, resource extensions, service mesh, etc. |
 | Performance and Stability Improvement | Control plane and scheduler are more optimized, node and load management performance improved |
@@ -461,7 +461,7 @@ Key points:
 ### Overall Performance Improvements
 
 | Metric | Improvement |
-|--------|-------------|
+| -------- | ------------- |
 | API Server Memory | **Reduced by 50%** |
 | CPU Usage | **Reduced by 30%** |
 | ETCD Storage Watermark | **Reduced by 20%** |

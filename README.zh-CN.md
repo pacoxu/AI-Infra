@@ -1,13 +1,14 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-19
+last_updated: 2026-12-14
 tags: ai-infrastructure, kubernetes, learning-path, landscape
 ---
 
-<img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/fe685204-ea88-4ab6-b252-451aacb1c48a" />
-
 # AI-Infra 全景图与学习路径 🚀
+
+<img width="256" height="256" alt="image"
+  src="https://github.com/user-attachments/assets/fe685204-ea88-4ab6-b252-451aacb1c48a" />
 
 中文版 | [English](./README.md)
 
@@ -41,7 +42,7 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
   - [4. Kubernetes 上的训练](#-4-kubernetes-上的训练)
   - [5. AI 工作负载的可观测性](#-5-ai-工作负载的可观测性)
   - [6. 生态系统倡议](#6-生态系统倡议)
-- [路线图](#️-路线图)
+- [路线图](#roadmap)
 - [贡献](#-贡献)
 - [参考资料](#-参考资料)
 - [会议](#会议)
@@ -116,6 +117,7 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 - [大规模 MoE 模型](./docs/inference/large-scale-experts.md)
 - [模型生命周期管理](./docs/inference/model-lifecycle.md)
 - [模型分发全景](./docs/inference/model-distribution-stack.md)
+- [KCD Hangzhou 2026：AI Infra & LLM Serving 专场笔记](./docs/inference/kcd-hangzhou-2026-serving-zh.md)
 - [性能测试](./docs/inference/performance-testing.md)
 - [推理 Conformance 与 Preflight 门禁](./docs/inference/inference-conformance.md)
 
@@ -134,14 +136,18 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 
 - [可观测性概述](./docs/observability/README.md)
 - [Agent、Tool 与 Sandbox 可观测性（OTel GenAI）](./docs/observability/agent-otel-genai.md)
+- [KCD Hangzhou 2026：AI Observability & Reliability 专场笔记](./docs/observability/kcd-hangzhou-2026-observability-zh.md)
 
 #### AI 智能体
 
 - [AI 智能体平台与框架](./agent-infra/README.md)
 - [生产级 Agent Infra：9 层 + 4 横切能力](./agent-infra/ai-agent-infra-9-layers-zh.md)
 - [Agent 沙箱控制面（2026-10）](./agent-infra/sandbox-control-planes-zh.md)
-- [Agent 沙箱项目全景：11 个项目按层对比（2026-11）](./agent-infra/sandbox-landscape-2026-11-zh.md)
+- [Agent 沙箱项目全景：12 个项目按层对比（2026-11）](./agent-infra/sandbox-landscape-2026-11-zh.md)
 - [Agent Sandbox 运行时基准：runc / gVisor / Kata / VM](./agent-infra/runtime-benchmark.md)
+- [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+- [KCD Hangzhou 2026：Agent Infra 专场笔记](./agent-infra/kcd-hangzhou-2026-agent-infra-zh.md)
+- [KCD Hangzhou 2026 速览：27 个议题里的六个信号](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
 
 #### 案例研究
 
@@ -180,7 +186,7 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 **行业影响力**、**架构视野**、**技术领导力**、**自我管理**、**家庭陪伴**
 和 **长期主义**。
 
-|  |  |  | |  | | | | |
+| | | | | | | | | |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Agent Sandbox | 新子项目更新了解 | DRA + NRI | GPU CUDA | 预留和回填 | 模型切换 | 推理编排 | 训练故障恢复 | 考虑多租户隔离方案 |
 | API Server & ETCD & DRA 性能 | **Kubernetes 核心功力(KEPs & Coding)** | 安全升级 | KV-cache / Prefill-Decode 归纳 | **AI 工作负载 & GPU** | 冷启动/预热池 | Cluster AutoScaler | **AI 平台架构** | 拓扑管理 |
@@ -276,7 +282,7 @@ LLM 推理引擎、平台和优化技术，用于大规模高效模型服务。
   - 性能测试和基准测试
 
 - **路线图:**
-  - [Serving WG](https://github.com/kubernetes/community/blob/master/wg-serving/README.md)
+  - [Serving WG（已归档）](https://github.com/kubernetes/community/blob/main/archive/wg-serving/README.md)
 
 **详细内容请参见 [推理指南](./docs/inference/README.md)**，
 包含引擎（vLLM, SGLang, Triton, TGI, DeepInfer）、平台（Dynamo, AIBrix, OME,
@@ -303,7 +309,7 @@ AI 网关为 LLM API 提供路由、负载均衡和管理，
   - AI 网关:
     - [`Gateway API Inference Extension`](https://github.com/kubernetes-sigs/gateway-api-inference-extension):
       API/CRD/conformance；v1.6 起完整 EPP、BBR 和 Latency Predictor 移至 llm-d
-    - [`llm-d`](https://github.com/llm-d/llm-d): v1.0.0 推理控制面
+    - [`llm-d`](https://github.com/llm-d/llm-d): 推理控制面和端点选择器
     - [`Agent Router`](https://github.com/theagentrouter/agent-router): 原 Envoy AI
       Gateway，2026-09 起为 Agentic AI Foundation（AAIF）项目
     - [`agentgateway`](https://github.com/agentgateway/agentgateway): v1.7，
@@ -320,9 +326,9 @@ AI 网关为 LLM API 提供路由、负载均衡和管理，
       弹性扩缩容、内存管理和全链路可观测性
   - Kubernetes 原生智能体平台:
     - [`KAgent`](https://github.com/kagent-dev/kagent): CNCF Sandbox - K8s 原生
-      智能体编排；v1.0.1
-    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): Volcano
-      生态系统中的智能体编排
+      智能体编排，执行由 [Agent Substrate](./agent-infra/README.md#agent-substrate) 承担
+    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): 面向 Agent
+      会话与代码解释器的路由和 Kubernetes 沙箱生命周期管理
     - [`Volcano Kthena`](https://github.com/volcano-sh/kthena): Volcano 中的高级智能体调度
     - [`KubeEdge Sedna`](https://github.com/kubeedge/sedna): 边云协同 AI 与联邦学习
     - [`Kubernetes SIG Agent Sandbox`](https://github.com/kubernetes-sigs/agent-sandbox):
@@ -398,7 +404,7 @@ AI 网关为 LLM API 提供路由、负载均衡和管理，
 
 - **社区倡议:**
   - [CNCF 智能体系统倡议](https://github.com/cncf/toc/issues/1746)
-  - [WG AI Integration](https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md)
+  - [WG AI Integration 章程（已归档）](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md)
   - [CNCF Tech Radar 2025](https://radar.cncf.io/) - 智能体 AI 平台部分
 
 **参见 [AI 智能体平台指南](./agent-infra/README.md)**，全面了解智能体平台、
@@ -479,6 +485,8 @@ LLM 评估平台（TruLens, Deepchecks）的全面介绍。
 
 ---
 
+<a name="roadmap"></a>
+
 ## 🗺️ 路线图
 
 有关计划功能、即将推出的主题以及关于此仓库可能包含或不包含内容的讨论，
@@ -513,9 +521,9 @@ LLM 评估平台（TruLens, Deepchecks）的全面介绍。
 - [CNCF TAG Workloads Foundation](https://github.com/cncf/toc/blob/main/tags/tag-workloads-foundation/README.md)
 - [CNCF TAG Infrastructure](https://github.com/cncf/toc/blob/main/tags/tag-infrastructure/README.md)
 - [CNCF AI Initiative](https://github.com/cncf/toc/issues?q=is%3Aissue%20state%3Aopen%20label%3Akind%2Finitiative)
-- Kubernetes [WG AI Gateway](https://github.com/kubernetes/community/blob/master/wg-ai-gateway/README.md)
-- Kubernetes [WG AI Conformance](https://github.com/kubernetes/community/blob/master/wg-ai-conformance/README.md)
-- Kubernetes [WG AI Integration](https://github.com/kubernetes/community/blob/master/wg-ai-integration/README.md)
+- Kubernetes [WG AI Gateway](https://github.com/kubernetes/community/blob/main/archive/wg-ai-gateway/README.md)（已归档）
+- Kubernetes [WG AI Conformance](https://github.com/kubernetes/community/blob/main/archive/wg-ai-conformance/README.md)（已归档）
+- Kubernetes [WG AI Integration](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/README.md)（已归档）
 - [CNCF 智能体系统倡议](https://github.com/cncf/toc/issues/1746)
 - [CNCF Tech Radar 2025](https://radar.cncf.io/) - 智能体 AI 平台
 
@@ -530,7 +538,7 @@ LLM 评估平台（TruLens, Deepchecks）的全面介绍。
 - Open Source Summit：自 2026 年起 Linux Foundation 不再单独举办 AI_dev，相关内容并入
   Open Source Summit 各站
   （[2026 活动计划](https://www.linuxfoundation.org/press/linux-foundation-reveals-2026-global-events-program-advancing-open-source-ai-and-enabling-community-based-innovation)）
-- [PyTorch Conference](https://pytorch.org/pytorchcon/) by PyTorch Foundation
+- [PyTorch Conference](https://events.linuxfoundation.org/pytorch-conference/) by PyTorch Foundation
 - KubeCon + CloudNativeCon 的 AI 方向：
   [KubeCon NA 2026](https://www.cncf.io/announcements/2026/08/10/cncf-reveals-kubecon-cloudnativecon-north-america-2026-schedule-adds-new-ai-inference-agentic-track/)
   （盐湖城，2026-11-09 至 11-12）新增 AI Inference + Agentic 专题；

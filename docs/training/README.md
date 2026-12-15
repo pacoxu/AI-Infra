@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-07-11
+last_updated: 2026-12-12
 tags: training, kubernetes, fault-tolerance, distributed-training, jobset, kueue, kuberay
 canonical_path: docs/training/README.md
 ---
@@ -133,6 +133,9 @@ Key components of their framework:
 - [`KubeRay`](https://github.com/kuberay-project/kuberay):
   Kubernetes operator for Ray clusters; enables Ray-based distributed
   training and serving (Ray Train, Ray Tune) on Kubernetes.
+  [v1.8.0](https://github.com/kuberay-project/kuberay/releases/tag/v1.8.0)
+  is a stable release; delivering Kubernetes node labels to Ray workers is still alpha and off by default.
+  Clusters staying on v1.7 can use its [v1.7.3 patch](https://github.com/kuberay-project/kuberay/releases/tag/v1.7.3).
 
 ### Core Training Frameworks
 
@@ -176,6 +179,13 @@ Key components of their framework:
   training framework for large language models.
 - [`TRL`](https://github.com/huggingface/trl): Hugging Face library for
   PPO, DPO, and other RL-based training recipes.
+
+**Rollout engine upgrades (December 2026):** [vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0)
+uses direct weight reload by default (`VLLM_RELOAD_MODE=auto`). It also adds `connex` RDMA and
+`sparse_disk` weight-transfer backends. Its images move to Python 3.14 and CUDA 13.2.1.
+[SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) requires
+`--admin-api-key` for HTTP weight-update and pause routes. Trainers that call these routes need
+the admin key. Check each trainer's supported engine versions before upgrading a rollout image.
 
 ### Fault Tolerance and Checkpointing
 

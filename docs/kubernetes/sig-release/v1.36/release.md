@@ -10,7 +10,8 @@ canonical_path: docs/kubernetes/sig-release/v1.36/release.md
 
 2026 年 4 月 23 日（北京时间周四），Kubernetes v1.36 正式发布。上游官方发布博客统计显示，本版本包含 70 项增强：18 项进入 Stable，25 项进入 Beta，25 项进入 Alpha，另有 2 项弃用或移除。
 
-与前几个版本类似，v1.36 仍然延续了“稳定化 + 可扩展性 + 资源编排演进”的主线。对 AI Infra 团队而言，本版本最值得关注的是 DRA 设备管理继续扩展、Workload Aware Scheduling 开始补齐原生批处理/训练调度能力，以及组快照、大规模 list/watch、节点侧大列表流式返回等稳定性能力持续推进。
+与前几个版本类似，v1.36 仍然延续了“稳定化 + 可扩展性 + 资源编排演进”的主线。对 AI Infra 团队而言，本版本最值得关注的是 DRA 设备管理继续扩展、Workload Aware
+Scheduling 开始补齐原生批处理/训练调度能力，以及组快照、大规模 list/watch、节点侧大列表流式返回等稳定性能力持续推进。
 
 ## 发布主题和 Logo
 
@@ -22,7 +23,9 @@ v1.36 的发布主题是 `ハル（Haru）`。Haru 在日语中同时关联“�
 
 ### DRA 1.36 一系列更新
 
-v1.36 的 DRA 不是单个特性毕业，而是一组资源编排能力同时推进。和 AI/GPU 平台最相关的变化包括：`Prioritized List` 进入 Stable，`Extended Resource`、`Partitionable Devices`、`Device Taints`、`Binding Conditions`、`Resource Health Status` 等进入 Beta；同时还开启了 Workload 级 ResourceClaim、面向 CPU/内存的 Native Resources、资源池可见性和 ResourceSlice 属性 List 类型等新方向。
+v1.36 的 DRA 不是单个特性毕业，而是一组资源编排能力同时推进。和 AI/GPU 平台最相关的变化包括：`Prioritized List` 进入 Stable，
+`Extended Resource`、`Partitionable Devices`、`Device Taints`、`Binding Conditions`、`Resource Health Status` 等进入 Beta；
+同时还开启了 Workload 级 ResourceClaim、面向 CPU/内存的 Native Resources、资源池可见性和 ResourceSlice 属性 List 类型等新方向。
 
 这些能力组合起来，带来的直接价值是：
 
@@ -50,17 +53,24 @@ DRA 相关 KEP 可按能力分组理解：
 
 ### WAS 与 Gang Scheduling 继续推进
 
-WAS（Workload Aware Scheduling）是 SIG Scheduling 当前重点方向，关联 KEP 包括 [KEP-4671](https://kep.k8s.io/4671)、[KEP-5832](https://kep.k8s.io/5832)、[KEP-5732](https://kep.k8s.io/5732)、[KEP-5729](https://kep.k8s.io/5729)、[KEP-5710](https://kep.k8s.io/5710)、[KEP-5547](https://kep.k8s.io/5547)。它的核心目标是让调度器理解“工作负载级”约束，而不是只按单个 Pod 做局部最优调度。
+WAS（Workload Aware Scheduling）是 SIG Scheduling 当前重点方向，关联 KEP 包括 [KEP-4671](https://kep.k8s.io/4671)、
+[KEP-5832](https://kep.k8s.io/5832)、[KEP-5732](https://kep.k8s.io/5732)、[KEP-5729](https://kep.k8s.io/5729)、
+[KEP-5710](https://kep.k8s.io/5710)、[KEP-5547](https://kep.k8s.io/5547)。它的核心目标是让调度器理解“工作负载级”约束，而不是只按单个 Pod 做局部最优调度。
 
-通过将 Workload 重构为静态模板、引入独立 PodGroup 运行时 API，并在 kube-scheduler 中新增 PodGroup 调度周期，Kubernetes 开始具备以“整组工作负载”为单位进行原子调度的能力，也就是 Gang Scheduling。对 AI/ML 和大规模批处理来说，这能减少“部分 Pod 已占资源但整体任务无法启动”的资源浪费。
+通过将 Workload 重构为静态模板、引入独立 PodGroup 运行时 API，并在 kube-scheduler 中新增 PodGroup 调度周期，
+Kubernetes 开始具备以“整组工作负载”为单位进行原子调度的能力，也就是 Gang Scheduling。对 AI/ML 和大规模批处理来说，这能减少“部分 Pod 已占资源但整体任务无法启动”的资源浪费。
 
-v1.36 还补充了拓扑感知调度、工作负载感知抢占、面向 PodGroup 的 DRA ResourceClaim 支持，并启动 Job 控制器集成。把这些变化合并看，WAS 正在把过去依赖外部批调度系统的部分能力逐步带回 Kubernetes 原生调度路径。
+v1.36 还补充了拓扑感知调度、工作负载感知抢占、面向 PodGroup 的 DRA ResourceClaim 支持，并启动 Job 控制器集成。
+把这些变化合并看，WAS 正在把过去依赖外部批调度系统的部分能力逐步带回 Kubernetes 原生调度路径。
 
 ### WAS 拓扑感知调度（KEP-5732，Alpha）
 
-WAS 拓扑感知调度的目标是在同一拓扑域内协同放置整组 Pod，而不是逐个 Pod 独立选择节点，从而减少跨机架、跨可用区通信放大和工作负载碎片化。该能力由 `TopologyAwareWorkloadScheduling` feature gate 控制，v1.36 中默认关闭。
+WAS 拓扑感知调度的目标是在同一拓扑域内协同放置整组 Pod，而不是逐个 Pod 独立选择节点，从而减少跨机架、跨可用区通信放大和工作负载碎片化。
+该能力由 `TopologyAwareWorkloadScheduling` feature gate 控制，v1.36 中默认关闭。
 
-调度框架上，v1.36 为 PodGroup 调度新增 `placementGenerate` 与 `placementScore` 两个扩展点，并引入或扩展了 `TopologyPlacement`、`NodeResourcesFit`、`PodGroupPodsCount` 等插件。API 使用上，PodGroup 可通过 `schedulingConstraints.topology[].key` 声明拓扑约束；v1.36 仅支持单个 topology constraint。
+调度框架上，v1.36 为 PodGroup 调度新增 `placementGenerate` 与 `placementScore` 两个扩展点，并引入或扩展了 `TopologyPlacement`、
+`NodeResourcesFit`、`PodGroupPodsCount` 等插件。API 使用上，PodGroup 可通过 `schedulingConstraints.topology[].key` 声明拓扑约束；
+v1.36 仅支持单个 topology constraint。
 
 生产建议是先在拓扑敏感场景灰度验证，例如分布式训练、GPU + NIC 强绑定任务，重点观察跨域流量、任务完成时延和 pending 行为。
 
@@ -85,7 +95,8 @@ GA（General Availability）代表功能进入稳定阶段，也常称 Stable。
 
 过去很多团队依赖 mutating webhook 做策略注入、默认值补全和安全控制，但 webhook 体系本身有明显运维成本：需要额外部署与证书管理、故障会放大 API 请求路径风险，升级和排障链路也更长。对于多集群平台，这类“外置准入逻辑”通常是稳定性薄弱点之一。
 
-v1.36 中，基于 CEL 的 Mutating Admission Policies 进入 GA，意味着“声明式、进程内”的变更准入能力进入稳定阶段。它与已 GA 的 Validating Admission Policy 形成闭环，让集群在“校验 + 变更”两个环节都能减少对外部 webhook 的硬依赖。
+v1.36 中，基于 CEL 的 Mutating Admission Policies 进入 GA，意味着“声明式、进程内”的变更准入能力进入稳定阶段。
+它与已 GA 的 Validating Admission Policy 形成闭环，让集群在“校验 + 变更”两个环节都能减少对外部 webhook 的硬依赖。
 
 落地上建议采用分层迁移：先从无副作用、纯字段变换的 webhook 规则迁入 CEL；再评估是否继续保留少量复杂 webhook，例如强依赖外部系统查询或复杂状态编排的场景。
 
@@ -99,7 +110,8 @@ KEP-740 的价值在于把签名能力标准化地委托给外部系统，如 HS
 
 单卷快照难以覆盖多卷应用的一致性恢复诉求：当数据库数据卷、日志卷、元数据卷之间存在写入顺序关系时，分别快照往往无法保证同一恢复点。对训练平台、状态型中间件和复杂事务应用，这个问题在故障恢复时尤为明显。
 
-Volume Group Snapshot 的核心价值，是把“多个相关卷”作为一个逻辑组进行快照与恢复，目标是提供 crash-consistent 的恢复点。它依赖 CSI 侧的一组扩展 API，能力边界清晰，也更利于存储厂商和平台团队在统一接口下协作。对训练恢复和复杂状态型业务来说，建议把它纳入 RTO/RPO 演练，而不是只做功能开关验证。
+Volume Group Snapshot 的核心价值，是把“多个相关卷”作为一个逻辑组进行快照与恢复，目标是提供 crash-consistent 的恢复点。它依赖 CSI 侧的一组扩展 API，
+能力边界清晰，也更利于存储厂商和平台团队在统一接口下协作。对训练恢复和复杂状态型业务来说，建议把它纳入 RTO/RPO 演练，而不是只做功能开关验证。
 
 ### 细粒度 Kubelet API 鉴权（KEP-2862）
 
@@ -107,13 +119,16 @@ Volume Group Snapshot 的核心价值，是把“多个相关卷”作为一个�
 
 ### DRA AdminAccess for ResourceClaims（KEP-5018）
 
-该特性支持以特权模式创建 ResourceClaim，用于在设备已被占用时执行健康检查、状态查看等管理类任务。对共享加速器环境而言，这有助于把“运维可见性”与“业务占用路径”解耦，减少排障时对业务负载的干扰。使用时需要确保 privileged ResourceClaim 只授权给确实需要的运维或平台身份。
+该特性支持以特权模式创建 ResourceClaim，用于在设备已被占用时执行健康检查、状态查看等管理类任务。对共享加速器环境而言，这有助于把“运维可见性”与“业务占用路径”解耦，减少排障时对业务负载的干扰。
+使用时需要确保 privileged ResourceClaim 只授权给确实需要的运维或平台身份。
 
 ### User Namespaces（GA）
 
 User Namespaces 仅适用于 Linux 节点。其核心价值是将容器内的 UID/GID 与宿主机身份解耦：容器内看起来是 `root`（UID 0）的进程，在宿主机侧映射为非特权高位 UID，从而显著降低容器逃逸后的主机提权风险。
 
-使用方式保持与 Beta 阶段一致：在 Pod 或 PodTemplate 中设置 `hostUsers: false` 即可启用，无需改造镜像。启用后，类似 `CAP_NET_ADMIN` 这类能力会变为用户命名空间内的“局部能力”，可管理容器内资源但不会直接影响主机。配合 Linux 内核的 ID-mapped mounts，卷挂载不再依赖大规模 `chown`，在大卷场景下可明显改善启动与恢复效率。
+使用方式保持与 Beta 阶段一致：在 Pod 或 PodTemplate 中设置 `hostUsers: false` 即可启用，无需改造镜像。
+启用后，类似 `CAP_NET_ADMIN` 这类能力会变为用户命名空间内的“局部能力”，可管理容器内资源但不会直接影响主机。配合 Linux 内核的 ID-mapped mounts，
+卷挂载不再依赖大规模 `chown`，在大卷场景下可明显改善启动与恢复效率。
 
 ### Node Log Query（Windows）
 
@@ -123,7 +138,8 @@ Node Log Query 在 v1.36 进入 Stable，意味着通过 kubelet `/logs` 查询�
 
 ### SELinux Volume Label Changes（KEP-1710）
 
-v1.36 中 SELinux volume label 相关优化进入 Stable，可以减少递归 relabel 带来的挂载延迟，并让 `seLinuxChangePolicy` 成为更明确的工作负载配置项。升级前需要确认现有 Deployment、StatefulSet、DaemonSet 或自定义资源中的 PodTemplate 是否隐式依赖旧行为；对于共享卷场景，尤其要避免特权与非特权 Pod 的标签策略互相影响。
+v1.36 中 SELinux volume label 相关优化进入 Stable，可以减少递归 relabel 带来的挂载延迟，并让 `seLinuxChangePolicy` 成为更明确的工作负载配置项。
+升级前需要确认现有 Deployment、StatefulSet、DaemonSet 或自定义资源中的 PodTemplate 是否隐式依赖旧行为；对于共享卷场景，尤其要避免特权与非特权 Pod 的标签策略互相影响。
 
 ### 更新总览
 
@@ -160,13 +176,17 @@ Mixed Version Proxy 也被称为未知版本互操作代理。该能力在版本
 
 ### Controller Staleness Mitigation（KEP-5647）
 
-KEP-5647 主要解决“控制器基于陈旧 cache 做决策”的问题。Kubernetes controller 通常通过 informer cache 读取对象状态，而这个 cache 来自 apiserver 的 watch stream，本质上是最终一致的；在大规模、高 churn 或 apiserver/watch 延迟场景下，controller 本地视图可能落后于真实状态，进而导致重复 reconcile、错误删除 Pod、错误扩缩容或无意义写入。
+KEP-5647 主要解决“控制器基于陈旧 cache 做决策”的问题。Kubernetes controller 通常通过 informer cache 读取对象状态，
+而这个 cache 来自 apiserver 的 watch stream，本质上是最终一致的；在大规模、高 churn 或 apiserver/watch 延迟场景下，
+controller 本地视图可能落后于真实状态，进而导致重复 reconcile、错误删除 Pod、错误扩缩容或无意义写入。
 
-该 KEP 的核心机制，是让 controller 能感知 informer cache 当前推进到的 resourceVersion，并在关键写入后记录对应 resourceVersion。下一轮 reconcile 前，如果本地 cache 尚未追上前一次写入，就跳过本轮处理并 requeue，等 cache 追上后再继续。它把 stale read 风险转化为可检测、可等待、可回退的控制器机制。
+该 KEP 的核心机制，是让 controller 能感知 informer cache 当前推进到的 resourceVersion，并在关键写入后记录对应 resourceVersion。
+下一轮 reconcile 前，如果本地 cache 尚未追上前一次写入，就跳过本轮处理并 requeue，等 cache 追上后再继续。它把 stale read 风险转化为可检测、可等待、可回退的控制器机制。
 
 ### DRA Beta 能力集合
 
-DRA 在 v1.36 的 Beta 能力集合包括 extended resources、partitionable devices、device taints、binding conditions、resource health status 等方向。对 AI 与异构算力平台，更建议将其作为一组“资源编排能力跃迁”来评估，而不是只看单个 feature gate。
+DRA 在 v1.36 的 Beta 能力集合包括 extended resources、partitionable devices、device taints、binding conditions、
+resource health status 等方向。对 AI 与异构算力平台，更建议将其作为一组“资源编排能力跃迁”来评估，而不是只看单个 feature gate。
 
 ### 更新总览
 
@@ -188,13 +208,16 @@ Alpha 功能默认关闭，建议仅在边界可控场景试点，并明确可�
 
 ### HPA Scale to Zero（KEP-2021）
 
-HPA 在 Object/External metrics 场景支持从 0 到非 0 的伸缩能力，为事件驱动和低频工作负载提供更激进的成本优化空间。它不适用于 CPU/Memory 这类依赖运行中 Pod 的资源指标，而是更适合队列长度、外部事件积压量等可以在副本数为 0 时仍然被观测到的指标。试点时要重点关注冷启动时延、指标时效、误扩缩容保护和回滚路径。
+HPA 在 Object/External metrics 场景支持从 0 到非 0 的伸缩能力，为事件驱动和低频工作负载提供更激进的成本优化空间。
+它不适用于 CPU/Memory 这类依赖运行中 Pod 的资源指标，而是更适合队列长度、外部事件积压量等可以在副本数为 0 时仍然被观测到的指标。试点时要重点关注冷启动时延、指标时效、误扩缩容保护和回滚路径。
 
 ### Server-side Sharded List/Watch（KEP-5866）
 
-KEP-5866 主要解决“apiserver list/watch 流量无法真正水平分片”的问题。在大集群中，Pod 等核心资源事件量很高，很多控制器或观测组件希望通过多副本水平扩展来分摊压力；但传统 client-side sharding 下，每个副本仍然要从 apiserver 接收完整 watch stream，再在本地反序列化、过滤并丢弃不属于自己的对象。
+KEP-5866 主要解决“apiserver list/watch 流量无法真正水平分片”的问题。在大集群中，Pod 等核心资源事件量很高，很多控制器或观测组件希望通过多副本水平扩展来分摊压力；
+但传统 client-side sharding 下，每个副本仍然要从 apiserver 接收完整 watch stream，再在本地反序列化、过滤并丢弃不属于自己的对象。
 
-该 KEP 提出在 LIST/WATCH 请求中加入服务端分片能力，例如通过 shard selector 指定 shard key 和 hash range，由 apiserver 在源头过滤对象和事件，使每个 watcher 只收到自己负责的 shard。它的效果是把“业务侧假分片”升级为“API Server 原生真分片”，降低 watch fan-out、客户端反序列化和无效事件处理成本。
+该 KEP 提出在 LIST/WATCH 请求中加入服务端分片能力，例如通过 shard selector 指定 shard key 和 hash range，由 apiserver 在源头过滤对象和事件，
+使每个 watcher 只收到自己负责的 shard。它的效果是把“业务侧假分片”升级为“API Server 原生真分片”，降低 watch fan-out、客户端反序列化和无效事件处理成本。
 
 ### CRI List Streaming（KEP-5825）
 
@@ -202,13 +225,19 @@ CRI List Streaming 把类似的大列表问题放到节点侧处理：它为 kub
 
 ### Native Histogram Support（KEP-5808）
 
-v1.36 引入 Kubernetes 指标的 Native Histogram 支持，让控制面组件可以导出更高分辨率的延迟分布数据。相比传统 Prometheus histogram 依赖固定 buckets 的方式，Native Histogram 使用更稀疏、动态的表达方式，在不显著增加手工 bucket 维护成本的情况下，提升对长尾延迟和突发抖动的观察能力。对平台团队来说，这项能力最直接服务于 apiserver 等核心组件的 SLI/SLO 建设。
+v1.36 引入 Kubernetes 指标的 Native Histogram 支持，让控制面组件可以导出更高分辨率的延迟分布数据。相比传统 Prometheus histogram 依赖固定 buckets 的方式，
+Native Histogram 使用更稀疏、动态的表达方式，在不显著增加手工 bucket 维护成本的情况下，提升对长尾延迟和突发抖动的观察能力。
+对平台团队来说，这项能力最直接服务于 apiserver 等核心组件的 SLI/SLO 建设。
 
 ### Manifest Based Admission Control Config（KEP-5793）
 
-Manifest Based Admission Control Config 是 v1.36 引入的 Alpha 能力，由 `ManifestBasedAdmissionControlConfig` feature gate 控制，主要作用于 kube-apiserver。它不是新增一种准入策略语言，而是为 admission webhook 和 CEL 准入策略提供一种 API 外部、manifest 化的配置来源：通过 `AdmissionConfiguration` 中的 `staticManifestsDir`，API server 可以在启动时从本地目录加载准入配置，并在运行中监听文件变化后重新加载。
+Manifest Based Admission Control Config 是 v1.36 引入的 Alpha 能力，由 `ManifestBasedAdmissionControlConfig`
+feature gate 控制，主要作用于 kube-apiserver。它不是新增一种准入策略语言，而是为 admission webhook 和 CEL 准入策略提供一种 API 外部、manifest 化的配置来源：
+通过 `AdmissionConfiguration` 中的 `staticManifestsDir`，API server 可以在启动时从本地目录加载准入配置，并在运行中监听文件变化后重新加载。
 
-它解决的是 API 型准入配置的治理问题：避免关键准入配置在集群启动早期尚未创建或尚未生效，也降低其被 Kubernetes API 删除、修改或在 etcd 异常时不可用的风险。它和 Mutating Admission Policies 的关注点不同：MAP 关注“如何声明准入变更逻辑”，而 Manifest Based Admission Control Config 关注“准入配置从哪里加载、何时生效、如何作为平台级基线被保护”。由于仍处于 Alpha，且存在 HA 配置一致性、回滚和监控限制，建议先用于测试集群和配置基线验证。
+它解决的是 API 型准入配置的治理问题：避免关键准入配置在集群启动早期尚未创建或尚未生效，也降低其被 Kubernetes API 删除、修改或在 etcd 异常时不可用的风险。
+它和 Mutating Admission Policies 的关注点不同：MAP 关注“如何声明准入变更逻辑”，而 Manifest Based Admission Control Config
+关注“准入配置从哪里加载、何时生效、如何作为平台级基线被保护”。由于仍处于 Alpha，且存在 HA 配置一致性、回滚和监控限制，建议先用于测试集群和配置基线验证。
 
 ### 更新总览
 

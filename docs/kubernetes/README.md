@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-06
+last_updated: 2026-12-11
 tags: kubernetes, ai-infrastructure, scheduling, resource-management, topology-aware-scheduling
 canonical_path: docs/kubernetes/README.md
 ---
@@ -11,6 +11,16 @@ canonical_path: docs/kubernetes/README.md
 Comprehensive guides for running AI workloads on Kubernetes, covering
 container lifecycle, scheduling optimization, resource management, and
 workload isolation.
+
+## AI/ML SIGs and Working Groups
+
+This 10 December 2026 snapshot shows which Special Interest Groups (SIGs)
+and Working Groups (WGs) support AI/ML workloads, and where the work of
+four archived WGs continues.
+
+![Kubernetes AI/ML SIGs, active WGs, and archived WG successors](../../diagrams/kubernetes-ai-ml-sigs-wgs.png)
+
+[Editable SVG](../../diagrams/kubernetes-ai-ml-sigs-wgs.svg)
 
 ## Learning Path
 
@@ -93,6 +103,9 @@ workload isolation.
   isolation techniques including cgroups, security contexts, user namespaces,
   VM-based isolation (Kata Containers, gVisor), and checkpoint/restore for
   AI workloads
+- **[Kubernetes v1.38 Agent Execution Environment (Chinese)](../blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)**:
+  Dynamic Containers, node-local volumes, Pod-level resources, authorization
+  guardrails, control-plane scaling, and Volcano AgentCube
 
 #### Scalability and Large-Scale Clusters
 

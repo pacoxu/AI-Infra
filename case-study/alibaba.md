@@ -10,7 +10,8 @@ canonical_path: case-study/alibaba.md
 
 ## 一句话结论
 
-阿里云原生开源横跨 **网关（Higress）、应用交付（KubeVela / OpenKruise）、混部调度（Koordinator）、边缘（OpenYurt）、安全运行时（Kata）与数据分发（Fluid / Dragonfly）**；AI 侧以 SGLang / RBG 补齐推理引擎与批路由。
+阿里云原生开源横跨 **网关（Higress）、应用交付（KubeVela / OpenKruise）、混部调度（Koordinator）、边缘（OpenYurt）、
+安全运行时（Kata）与数据分发（Fluid / Dragonfly）**；AI 侧以 SGLang / RBG 补齐推理引擎与批路由。
 
 ## 重点整理
 

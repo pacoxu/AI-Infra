@@ -1,8 +1,8 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-10-20
-tags: inference, llm, vllm, serving, optimization
+last_updated: 2026-12-12
+tags: inference, llm, vllm, sglang, serving, optimization
 canonical_path: docs/inference/README.md
 ---
 
@@ -30,6 +30,7 @@ More details about specific platforms and techniques:
 - [Performance Testing & Benchmark Tools](./performance-testing.md)
 - [SuperNode architectures（Vera Rubin NVL72、Shanghai Cube）](../hardware/supernode.md)
 - [Inference Conformance and Preflight Gate](./inference-conformance.md)
+- [KCD Hangzhou 2026: AI Infra & LLM Serving Track Notes (Chinese)](./kcd-hangzhou-2026-serving-zh.md)
 
 ## Inference Platform Landscape
 
@@ -53,6 +54,26 @@ The core serving engines that execute LLM inference:
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Microsoft | Cross-platform, multi-framework, hardware acceleration |
 | [OpenVINO](https://github.com/openvinotoolkit/openvino) | Intel | Intel hardware optimized, model optimization toolkit |
 | [DeepInfer](https://github.com/deepseek-ai/DeepInfer) | DeepSeek | Offline inference for DeepSeek-V4.1-Flash; Attention DP / CP, MoE EP, DSpark; SM100 and Ascend 950 |
+
+#### vLLM and SGLang release baseline
+
+As of 2026-12-12, the latest stable releases are
+[vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) (2026-12-08) and
+[SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) (2026-12-04).
+The table summarizes their release notes. This repository has not run either release.
+
+| Area | vLLM v0.35.0 | SGLang v1.0.0 |
+| --- | --- | --- |
+| Runtime and packages | Release images move from Python 3.12 to 3.14. The default CUDA build moves from 13.0.3 to 13.2.1; ROCm images and wheels use ROCm 10.1, and `rocm101` wheels support only Python 3.14. | `lmsysorg/sglang:v1.0.0` targets CUDA 13. A PyPI install needs a CUDA 13 driver and toolkit 13.0 or newer. FA3 and FlashMLA now ship as `sgl-fa3` and `sgl-flash-mla`; `flash-attn-4` is no longer installed by default. |
+| Launch compatibility | Removes Mamba1 models, the `lm-format-enforcer` backend, `--mamba-cache-mode`, `--log-config-file` and `--disable-cascade-attn`. Legacy `api_server`, `grpc_server` and `run_batch` entrypoints, and the TorchAO backend, are scheduled for removal in v0.37.0. | Options deprecated in 0.5 stop startup and name their replacement; for example, `--dp-size <N> --enable-dp-attention` becomes `--attn-dp-size <N>`. Invalid environment values also stop startup. A setting SGLang cannot honor is rejected instead of being adjusted or ignored in the cases fixed by 1.0. |
+| Routing and readiness | Adds `/health_generate` to the Python and Rust frontends. The Rust frontend fails at launch for unsupported multimodal models and unimplemented environment-only settings. | [`sgl-router` 0.1.0](https://github.com/sgl-project/sglang/tree/v1.0.0/sgl-router) replaces the removed SGLang Model Gateway, but some gateway features are not available yet. The Rust server is experimental and off unless `SGLANG_RUST_SERVER=1`. |
+| Security | Fixes a `--root-path` authentication bypass and an int32 pointer overflow that could disclose data across users. Adds limits for media preprocessing and tokenization. | Weight updates, LoRA load/unload, profiling, `/pause_generation` and HiCache storage controls require `--admin-api-key`; `--api-key` alone returns 403. `/flush_cache` and `/abort_request` are unchanged. |
+| P/D and KV cache | Adds `prefill_context_kv_only` for prefill instances, NIXL pulls from pipeline-parallel prefill stages, lost-prefill detection for Mooncake, and GPUDirect Storage KV offloading. | Removes PD multiplexing, adds an opt-in Mooncake TENT backend, and requires matching DSpark/DFLASH KV layouts for prefill and decode. Startup fails if Mooncake rejects KV buffer registration. |
+| RL and weight updates | Direct weight reload is enabled by default with `VLLM_RELOAD_MODE=auto`; adds `connex` RDMA and `sparse_disk` weight-transfer backends. | HTTP weight-update routes follow the admin-key rule. Repeated or retried memory release and resume requests no longer stop the scheduler. |
+
+Pin the image digest, driver and launch command before upgrading. Treat performance numbers in
+the release notes as upstream claims; compare engines only with the
+[benchmark baseline](./performance-testing.md#engine-comparison-baseline).
 
 ### Inference Platforms (推理平台)
 
@@ -85,7 +106,7 @@ Components that handle request routing, load balancing, and P/D disaggregation:
 | LMCache | [LMCache](https://github.com/LMCache/LMCache) | KV cache offloading and reuse |
 | Mooncake | [Moonshot AI](https://github.com/kvcache-ai/Mooncake) | KV cache-centric disaggregated inference |
 | RBG | [SGLang](https://github.com/sgl-project/rbg) | RoleBasedGroup CRD for multi-role inference orchestration |
-| SGLang Router | [SGLang](https://github.com/sgl-project/sglang) | Inference routing and load balancing for SGLang |
+| sgl-router | [SGLang](https://github.com/sgl-project/sglang/tree/v1.0.0/sgl-router) | Rust router for SGLang workers, including P/D deployments; v0.1.0 replaces SGLang Model Gateway |
 
 ### Protocol adapters (协议适配)
 

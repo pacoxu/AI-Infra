@@ -139,10 +139,9 @@ validates performance at production-scale clusters.
 - Monitor steady-state control plane performance
 - Test ResourceClaim lifecycle management
 
-**Sample Test Results:**
-
-- [PrometheusSchedulingMetrics - DRA Steady
-  State](https://storage.googleapis.com/kubernetes-ci-logs/logs/ci-kubernetes-e2e-gce-100-node-dra-with-workload/1981178480175353856/artifacts/FastFillSchedulingMetrics_PrometheusSchedulingMetrics_dra-steady-state_2025-10-23T02:12:31Z.json)
+The October 23, 2025 `PrometheusSchedulingMetrics` artifact from CI run
+`1981178480175353856` is no longer available. To collect new measurements,
+follow the upstream [ClusterLoader2 steady-state DRA test](https://github.com/kubernetes/perf-tests/tree/master/clusterloader2/testing/dra).
 
 ### Benchmark Targets
 
@@ -334,12 +333,12 @@ monitoring strategies for DRA workloads, including:
 
 **Performance Comparison Matrix:**
 
-| Metric                    | Device Plugins | DRA        | Overhead  |
-|---------------------------|----------------|------------|-----------|
-| Pod Startup Latency (P99) | 2.5s          | 2.7s       | +8%       |
-| Scheduler CPU             | 150m          | 165m       | +10%      |
-| API Server QPS            | 500           | 520        | +4%       |
-| Memory per 1000 pods      | 500MB         | 550MB      | +10%      |
+| Metric | Device Plugins | DRA | Overhead |
+| --- | --- | --- | --- |
+| Pod Startup Latency (P99) | 2.5s | 2.7s | +8% |
+| Scheduler CPU | 150m | 165m | +10% |
+| API Server QPS | 500 | 520 | +4% |
+| Memory per 1000 pods | 500MB | 550MB | +10% |
 
 **Note:** Values are approximate and vary by workload and cluster
 configuration.

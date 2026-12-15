@@ -396,6 +396,7 @@ keeps versions and access policies consistent.
 
 ## References
 
+- [KCD Hangzhou 2026: Dragonfly + Nydus v3 image acceleration (Chinese)](./kcd-hangzhou-2026-serving-zh.md)
 - [MatrixHub](https://github.com/matrixhub-ai/matrixhub)
 - [Dynamo: Load Models from MatrixHub](https://docs.nvidia.com/dynamo/dev/kubernetes/model-deployment/model-loading/matrix-hub)
 - [ModelExpress](https://github.com/ai-dynamo/modelexpress)

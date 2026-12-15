@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-17
+last_updated: 2026-12-12
 tags: ai-agents, agentic-workflow, kubernetes, mcp, agent-platforms
 canonical_path: agent-infra/README.md
 ---
@@ -25,6 +25,7 @@ Language Models (LLMs) as their core reasoning engine.
 - [Agent Sandbox Infrastructure](#agent-sandbox-infrastructure)
 - [Sandbox control planes (2026-10)](./sandbox-control-planes-zh.md)
 - [Sandbox landscape (2026-11)](./sandbox-landscape-2026-11-zh.md)
+- [KCD Hangzhou 2026 Agent Infra notes](./kcd-hangzhou-2026-agent-infra-zh.md)
 - [Agent Infrastructure Components](#agent-infrastructure-components)
 - [CNCF and Ecosystem Initiatives](#cncf-and-ecosystem-initiatives)
 - [Learning Topics](#learning-topics)
@@ -182,8 +183,9 @@ Custom Resources.
 - Built-in agent lifecycle management
 - Integration with Kubernetes RBAC and security policies
 
-**Status**: CNCF Sandbox (accepted 2025-05-22). Latest release: v1.0.1
-(2026-11-12).
+**Status**: CNCF Sandbox (accepted 2025-05-22).
+[v1.0.2](https://github.com/kagent-dev/kagent/releases/tag/v1.0.2) (2026-12-11)
+restores gRPC serving for Python BYO agents and keeps request headers out of stored session state.
 
 **1.x execution model**: agents are still declared as Kubernetes custom
 resources (`Agent`, `Harness`), but the controller hands execution to
@@ -201,18 +203,30 @@ own-scheduler sandbox routes. It speaks A2A, MCP, and gRPC.
 
 <a href="https://github.com/volcano-sh/agentcube">`AgentCube`</a>
 
-AgentCube is part of the Volcano ecosystem, providing agent orchestration
-capabilities on Kubernetes with a focus on batch workloads and resource
-management.
+AgentCube is a Volcano community project for stateful agent sessions and code
+interpreter workloads on Kubernetes. Its first official release, v0.1.0, was
+published on 2026-04-17. It focuses on session routing and sandbox lifecycle,
+not on batch scheduling itself.
 
 **Key Features:**
 
-- Integration with Volcano scheduling
-- Batch agent execution
-- GPU-aware agent scheduling
-- Queue-based agent management
+- `AgentRuntime` for conversational agents and `CodeInterpreter` for bounded
+  code execution
+- Session-affine Router and Workload Manager for sandbox lifecycle and garbage
+  collection
+- Warm-pool claims for `CodeInterpreter`, using upstream Agent Sandbox
+  `SandboxTemplate` and `SandboxClaim`
+- PicoD runtime daemon with code/file APIs and short-lived Router-issued JWTs
+- Redis / Valkey session state, Python SDK, LangChain integration, and Dify
+  plugin
 
-**Maintained by**: Volcano community (CNCF Graduated project)
+**Status**: v0.1.0 is the first official release; APIs are still evolving.
+Volcano's CNCF status applies to the parent project and should not be read as
+an independent maturity assessment of AgentCube.
+
+See the
+[Kubernetes v1.38 Agent execution environment briefing](../docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+for how AgentCube fits alongside Dynamic Containers and other sandbox models.
 
 ### Volcano Kthena
 
@@ -247,7 +261,10 @@ running AI agents with strong isolation guarantees.
 - Integration with Kubernetes security policies
 - Support for code interpreters and tool execution
 
-**Status**: Kubernetes SIG project (official)
+**Upgrade note:** [v1.0.14](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.14)
+(2026-12-10) routes controller-managed Services by Sandbox UID, not by name hash.
+Clients must accept both requirements in `status.selector` rather than parsing a single
+`key=value` pair. This changes routing, not the isolation boundary of the selected runtime.
 
 See also: [Agent Sandbox Documentation](../docs/kubernetes/isolation.md#6-agent-sandbox)
 
@@ -394,7 +411,7 @@ need OpenKruise (`kruise-daemon`) and the `KruiseIntegration` feature gate.
 
 Chinese briefing:
 [OpenKruise Agents v0.6.0](./sandbox-control-planes-zh.md).
-Docs: <https://openkruise.io/kruiseagents/>.
+Docs: <https://openkruise.io/kruiseagents>.
 
 ### ArgoCD Agent
 
@@ -460,6 +477,7 @@ per-project notes:
 | [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) | Sandbox service | Kubernetes provider is its own `BatchSandbox` (default) or SIG agent-sandbox; Docker runtime also supported | RuntimeClass: gVisor / Kata / Firecracker | 1.3.0-rc.1 |
 | [openkruise/agents](https://github.com/openkruise/agents) | Sandbox primitive + data plane | `agents.kruise.io` CRDs plus an E2B-compatible API | RuntimeClass | v0.6.0 |
 | [agent-substrate/substrate](https://github.com/agent-substrate/substrate) | Actor runtime | `WorkerPool` / `SandboxConfig` CRDs; actor state in its own control plane + PostgreSQL | One gVisor (default) or Kata + Cloud Hypervisor microVM per running actor | v1.0.0 |
+| [volcano-sh/agentcube](https://github.com/volcano-sh/agentcube) | Agent session and sandbox platform | `AgentRuntime` / `CodeInterpreter`; session Router; reuses Agent Sandbox claims for CodeInterpreter warm pools | Sandbox runtime selected by workload template; microVM-oriented examples | v0.1.0 (2026-04-17) |
 | [kagent](https://github.com/kagent-dev/kagent) | Agent orchestration | `Agent` / `Harness` CRDs; execution delegated to Substrate | Inherits Substrate | v1.0.1 |
 | [google/ax](https://github.com/google/ax) | Agent orchestration | Runs on Substrate; own `ax-server` + PostgreSQL; `ax.io/v1alpha1` via the `ax` CLI, not CRDs | Inherits Substrate | v0.3.1 |
 | [CubeSandbox](https://github.com/TencentCloud/CubeSandbox) | Sandbox service | Own scheduler (CubeMaster); Kubernetes deployment in preview since v0.6 | One KVM microVM (RustVMM) per sandbox | v0.8.0 |
@@ -544,7 +562,8 @@ runtimes:
 | Layer | Candidate Projects | Primary Role | Selection Notes |
 | ----- | ------------------ | ------------ | --------------- |
 | Agent-facing sandbox platform | [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox), [CubeSandbox](https://github.com/TencentCloud/CubeSandbox), [E2B](https://github.com/e2b-dev/e2b), [Daytona](https://github.com/daytonaio/daytona), [Sandbox0](https://github.com/sandbox0-ai/sandbox0) | SDK/API, sandbox lifecycle, command/file/browser execution, templates | Use OpenSandbox as the broad self-hosted default; evaluate CubeSandbox for high-density E2B-compatible microVM pools. Daytona's production code went closed-source on 2026-06-11; the public repo is archived at v0.190.0 and receives no further fixes. |
-| Kubernetes lifecycle API | [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox), [agent-sandbox/agent-sandbox](https://github.com/agent-sandbox/agent-sandbox), [volcano-sh/agentcube](https://github.com/volcano-sh/agentcube) | CRD/controller, warm pools, stable sandbox identity, scheduling hooks | `kubernetes-sigs/agent-sandbox` is the neutral K8s API layer; `agent-sandbox/agent-sandbox` adds REST/MCP and E2B compatibility; AgentCube is still proposal/early design. |
+| Kubernetes lifecycle API | [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox), [agent-sandbox/agent-sandbox](https://github.com/agent-sandbox/agent-sandbox) | CRD/controller, warm pools, stable sandbox identity, scheduling hooks | `kubernetes-sigs/agent-sandbox` is the neutral K8s API layer; `agent-sandbox/agent-sandbox` adds REST/MCP and E2B compatibility. |
+| Agent session and sandbox platform | [volcano-sh/agentcube](https://github.com/volcano-sh/agentcube) | AgentRuntime / CodeInterpreter APIs, session routing, sandbox lifecycle, CodeInterpreter warm-pool claims | Volcano community project; v0.1.0 is the first official release and APIs remain early-stage. |
 | Kubernetes sandbox workload with data plane | [openkruise/agents](https://github.com/openkruise/agents) | `SandboxSet` warm pool, E2B API, in-pod L4 deny, gateway L7 / MCP ACL, credential injection, pool autoscaling, pause/resume | v0.6.0 (2026-10-07) ships `traffic-proxy` and `traffic-control-plane`. Parallel to SIG Agent Sandbox: same job (lifecycle plus isolation policy), different API group (`agents.kruise.io`). `CheckpointRestore` keeps rootfs and cannot change the business image. |
 | Managed ACK sandbox security plane | ACK Agent Sandbox 容器版 (`ack-agent-identity`, `ack-agent-sec-scanner`, `ack-sandbox-manager`) | RRSA/STS and API-key injection, OAuth user delegation, enhanced L4/L7, baseline drift scan, cloud guardrails, Tetragon | Productizes the OpenKruise data plane: `ack-sandbox-manager` 0.6.8 installs `agents.kruise.io` TrafficPolicy CRDs. Static scan does not cover ASI07/08/10. See the [security briefing](./sandbox-control-planes-zh.md). |
 | Integrated Kubernetes sandbox distribution | [K8E](https://github.com/xiaods/k8e) | Single-binary cluster, sandbox gateway, warm pools, network policy, and runtime integration | Evaluate when a self-contained sandbox appliance is preferable to assembling each layer. Treat its sub-500ms warm-pool claim and other performance figures as project-reported until reproduced in your environment. |
@@ -737,7 +756,7 @@ and nothing worth preserving."*
 
 ### OpenClaw-Centric Cloud-Native Deployment
 
-[OpenClaw](https://openclawai.github.io/) is an open-source agent framework
+[OpenClaw](https://openclaw.ai/) is an open-source agent framework
 that already includes sandbox abstractions and backend plugins. In practice,
 it maps well to Kubernetes-style control-plane/data-plane separation:
 
@@ -889,6 +908,8 @@ boundary choices**.
   Agent Substrate
 - <a href="./sandbox-landscape-2026-11-zh.md">Agent 沙箱项目全景（2026-11）</a>:
   layer-by-layer comparison in Chinese
+- <a href="./kcd-hangzhou-2026-agent-infra-zh.md">KCD Hangzhou 2026 Agent Infra 笔记</a>:
+  suspend/resume, data, egress, isolation, and memory-sharing talks
 - <a href="https://github.com/Katakate/k7">k7 (Kata sandbox)</a>
 - <a href="https://unikraft.org/">Unikraft</a>
 - <a href="../docs/kubernetes/isolation.md#6-agent-sandbox">Detailed implementation
@@ -961,8 +982,8 @@ Initiative to coordinate efforts across the cloud-native ecosystem.
 
 ### WG AI Integration
 
-<a href="https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md">
-Kubernetes WG AI Integration Charter</a>
+<a href="https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md">
+Kubernetes WG AI Integration Charter (archived)</a>
 
 Working group focused on integrating AI capabilities into Kubernetes,
 including agent workloads.
@@ -1144,8 +1165,8 @@ Major AI model providers are making agents central to their platforms:
 - [KAgent Documentation](https://github.com/kagent-dev/kagent)
 - [Volcano AgentCube](https://github.com/volcano-sh/agentcube)
 - [Volcano Kthena](https://github.com/volcano-sh/kthena)
-- [OpenClaw](https://openclawai.github.io/)
-- [OpenClaw Sandboxing](https://openclawai.github.io/docs/deploying/sandboxing/)
+- [OpenClaw](https://openclaw.ai/)
+- [OpenClaw Sandboxing](https://docs.openclaw.ai/gateway/sandboxing)
 - [Kubernetes SIG Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox)
 - [OpenKruise Agents](https://github.com/openkruise/agents),
   [MXC](https://github.com/microsoft/mxc),
@@ -1158,12 +1179,12 @@ Major AI model providers are making agents central to their platforms:
 - [LangChain DeepAgents](https://github.com/langchain-ai/deepagents)
 - [ArgoCD Agent](https://github.com/argoproj-labs/argocd-agent)
 - [KubeEdge Sedna](https://github.com/kubeedge/sedna)
-- [NVIDIA NeMo Agent Toolkit (Code Sandbox)](https://docs.nvidia.com/nemo/agent-toolkit/latest/reference/sandbox.html)
+- [NVIDIA NeMo Agent Toolkit (Code Sandbox)](https://docs.nvidia.com/nemo/agent-toolkit/latest/components/functions/code-execution.html)
 
 ### Community Resources
 
 - [CNCF Agentic System Initiative](https://github.com/cncf/toc/issues/1746)
-- [WG AI Integration Charter](https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md)
+- [WG AI Integration Charter (archived)](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md)
 - [CNCF Tech Radar 2025](https://radar.cncf.io/)
 - [Agent Evolution Theory - WeChat Article](https://mp.weixin.qq.com/s/NUx4n5j0ftxzZ0Sz29RjOQ)
 - [CNCF: Why sandboxing your agent is not enough](https://www.cncf.io/blog/2026/07/07/why-sandboxing-your-agent-is-not-enough/)

@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-13
+last_updated: 2026-12-08
 tags: repository, structure, documentation, organization
 ---
 
@@ -48,6 +48,7 @@ AI-Infra/
 │   ├── runtime-benchmark.md           # runc/gVisor/Kata/VM benchmark
 │   ├── sandbox-control-planes-zh.md   # Sandbox control planes (2026-10)
 │   ├── sandbox-landscape-2026-11-zh.md # Sandbox projects by layer (2026-11)
+│   ├── kcd-hangzhou-2026-agent-infra-zh.md # KCD Hangzhou 2026 Agent Infra notes
 │   └── scripts/
 │       └── agent-sandbox-benchmark/   # Reproducible benchmark scripts
 ├── case-study/                        # Per-vendor open source portfolios
@@ -96,6 +97,7 @@ file, update the category README (and the main README) instead of this list.
 **Index**: `docs/inference/README.md` (platform landscape: AIBrix, OME,
 Kthena, KServe, llm-d, Dynamo). Anchor documents include
 `pd-disaggregation.md`, `caching.md`, `model-lifecycle.md`, and `dynamo.md`.
+Dated briefing: `kcd-hangzhou-2026-serving-zh.md` (KCD Hangzhou 2026 track).
 
 **Cross-references**: Links to `../kubernetes/` for infrastructure topics
 
@@ -124,6 +126,8 @@ Kthena, KServe, llm-d, Dynamo). Anchor documents include
   policy sandboxes, the OpenKruise Agents data plane, and ACK security plane
 - `sandbox-landscape-2026-11-zh.md` - Dated Chinese briefing (2026-11):
   agent sandbox projects compared by layer, with per-project notes
+- `kcd-hangzhou-2026-agent-infra-zh.md` - Dated Chinese briefing (2026-11):
+  KCD Hangzhou 2026 Agent Infra track plus related keynotes
 
 **Cross-references**: Links to `../docs/kubernetes/isolation.md` for
 sandboxing, `../docs/inference/memory-context-db.md` for agent memory
@@ -135,6 +139,9 @@ sandboxing, `../docs/inference/memory-context-db.md` for agent memory
 **Canonical Files**:
 
 - `README.md` - Overview of observability approaches and references
+- `agent-otel-genai.md` - Agent, tool, and sandbox trace correlation
+- `kcd-hangzhou-2026-observability-zh.md` - Dated Chinese briefing (2026-11):
+  KCD Hangzhou 2026 AI Observability & Reliability track
 
 #### 6. Blog (`docs/blog/`, `docs/archive-blog/`)
 

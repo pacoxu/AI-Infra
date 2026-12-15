@@ -112,14 +112,14 @@ Kubernetes 集群挑战的重要里程碑。
 主流框架：
 
 | 框架 | 核心研发语言 | K8s 适配方式 | 核心定位 |
-|------|------------|-------------|---------|
-| TensorFlow | C++ (底层)、Python (API) | TensorFlow Operator | 通用深度学习（训练 + 推理）|
-| PyTorch | C++ (底层)、Python (API) | PyTorch Operator | 灵活深度学习（科研 + 工业）|
-| Kubeflow | Go (核心)、Python (SDK) | 原生 K8s CRD/Operator | AI 工作流编排（CNCF 孵化）|
+| ------ | ------------ | ------------- | --------- |
+| TensorFlow | C++ (底层)、Python (API) | TensorFlow Operator | 通用深度学习（训练 + 推理） |
+| PyTorch | C++ (底层)、Python (API) | PyTorch Operator | 灵活深度学习（科研 + 工业） |
+| Kubeflow | Go (核心)、Python (SDK) | 原生 K8s CRD/Operator | AI 工作流编排（CNCF 孵化） |
 | MLflow | Python (核心) | Docker 镜像 + K8s 部署 | ML 生命周期管理 |
-| Ray | C++ (底层)、Python | Ray Operator | 分布式 AI 计算（CNCF 沙箱）|
+| Ray | C++ (底层)、Python | Ray Operator | 分布式 AI 计算（CNCF 沙箱） |
 | Horovod | C++ (核心)、Python | 适配 Kubeflow/Operator | 多框架分布式训练 |
-| KFServing | Go (核心)、Python | InferenceService CRD | 云原生推理服务（Kubeflow 生态）|
+| KFServing | Go (核心)、Python | InferenceService CRD | 云原生推理服务（Kubeflow 生态） |
 | TorchServe | Java (核心)、Python | Deployment/Helm | PyTorch 官方推理服务 |
 
 ![AI framework Kubernetes integration table](https://github.com/user-attachments/assets/ac4cbc01-35bf-4332-b2ed-a5bc98cfaba9)
@@ -277,7 +277,7 @@ TKP 大规格 ReplaceQuota 技术及跨集群交付技术
 #### Kubernetes 版本升级收益
 
 | 收益项 | 具体说明 |
-|--------|---------|
+| -------- | --------- |
 | 安全性提升 | 社区修复大量漏洞，加强 RBAC、Webhook、Secret 等安全措施， 有效降低安全风险 |
 | 新功能与优化 | 新版本支持更多高级功能，如 DRA、网络策略、资源扩展、 服务网格等 |
 | 性能与稳定性提高 | 控制面和调度器更优化，节点和负载管理性能提升 |
@@ -416,7 +416,7 @@ kube-apiserver 的稳定性对业务有直接影响
 ### 整体性能提升
 
 | 指标 | 提升幅度 |
-|------|---------|
+| ------ | --------- |
 | API Server 内存 | **降低 50%** |
 | CPU 使用 | **降低 30%** |
 | ETCD 存储水位 | **降低 20%** |

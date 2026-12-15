@@ -10,7 +10,8 @@ canonical_path: case-study/redhat.md
 
 ## 一句话结论
 
-Red Hat 以 **OKD/OpenShift 发行血统 + Operator Framework + KubeVirt + CRI-O + OCM** 构成平台主线，并在 etcd / Knative / KServe / llm-d / vLLM / Istio / Argo / Prometheus 等上游深度参与。
+Red Hat 以 **OKD/OpenShift 发行血统 + Operator Framework + KubeVirt + CRI-O + OCM** 构成平台主线，
+并在 etcd / Knative / KServe / llm-d / vLLM / Istio / Argo / Prometheus 等上游深度参与。
 
 ## 可编辑开源全景图（Mermaid）
 
@@ -108,7 +109,8 @@ flowchart LR
 
 ## 发起/主导（或 Red Hat 血统很强）
 
-- [okd-project/okd](https://github.com/okd-project/okd) / [openshift/origin](https://github.com/openshift/origin)（OKD / OpenShift upstream）
+- [okd-project/okd](https://github.com/okd-project/okd) / [openshift/origin](https://github.com/openshift/origin)（OKD
+  / OpenShift upstream）
 - [open-cluster-management-io/ocm](https://github.com/open-cluster-management-io/ocm)（Open Cluster Management）
 - Operator Framework：  
   [operator-framework/operator-sdk](https://github.com/operator-framework/operator-sdk) /  

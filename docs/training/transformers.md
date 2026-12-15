@@ -402,7 +402,7 @@ Inference: Time Step = N (continues until <EOS>)
 ### Training vs Inference Differences
 
 | Aspect | Training | Inference |
-|--------|----------|-----------|
+| -------- | ---------- | ----------- |
 | **Time Steps** | Single forward pass | Multiple sequential steps |
 | **Input** | Full target sequence | Previously generated tokens |
 | **Decoder Input** | Ground truth (teacher) | Model predictions |
