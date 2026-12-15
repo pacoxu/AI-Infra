@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-12-11
+last_updated: 2026-12-14
 tags: kubernetes, ai-infrastructure, scheduling, resource-management, topology-aware-scheduling
 canonical_path: docs/kubernetes/README.md
 ---
@@ -87,6 +87,10 @@ four archived WGs continues.
   remediation strategies
 - **[Node Resource Interface (NRI)](./nri.md)**: Fine-grained container
   resource management at the runtime level
+- **[Kubernetes v1.38 Agent Primitives (Chinese)](../../agent-infra/kubernetes-v1.38-agent-primitives-zh.md)**:
+  Agent-focused v1.38 gate table (verified against `v1.38.0-rc.1`) covering
+  Dynamic Containers, Pod isolation, workload identity, and control-plane
+  guardrails, with an adoption checklist
 - **[Kubernetes v1.37 DRA and WAS Release Notes](./sig-release/v1.37/release.md)**:
   AI-infrastructure-focused review of DRA migration and device management,
   Workload-Aware Scheduling Beta, feature gates, and upgrade risks

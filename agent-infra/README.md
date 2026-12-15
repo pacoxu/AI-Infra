@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-12-12
+last_updated: 2026-12-14
 tags: ai-agents, agentic-workflow, kubernetes, mcp, agent-platforms
 canonical_path: agent-infra/README.md
 ---
@@ -17,6 +17,7 @@ Language Models (LLMs) as their core reasoning engine.
 ## Table of Contents
 
 - [Overview](#overview)
+  - [2026: Agents Become Infrastructure](#2026-agents-become-infrastructure)
 - [Production Agent Infra: 9 Layers + 4 Cross-Cutting Capabilities](#production-agent-infra-9-layers--4-cross-cutting-capabilities)
 - [Native AI Agent Kits](#native-ai-agent-kits)
 - [Kubernetes-Native Agent Platforms](#kubernetes-native-agent-platforms)
@@ -26,6 +27,7 @@ Language Models (LLMs) as their core reasoning engine.
 - [Sandbox control planes (2026-10)](./sandbox-control-planes-zh.md)
 - [Sandbox landscape (2026-11)](./sandbox-landscape-2026-11-zh.md)
 - [KCD Hangzhou 2026 Agent Infra notes](./kcd-hangzhou-2026-agent-infra-zh.md)
+- [Kubernetes v1.38 Agent primitives (2026-12)](./kubernetes-v1.38-agent-primitives-zh.md)
 - [Agent Infrastructure Components](#agent-infrastructure-components)
 - [CNCF and Ecosystem Initiatives](#cncf-and-ecosystem-initiatives)
 - [Learning Topics](#learning-topics)
@@ -42,6 +44,31 @@ simple model inference to autonomous systems that can:
 - Maintain memory and context across conversations
 - Make decisions based on goals and constraints
 - Learn and adapt from feedback
+
+### 2026: Agents Become Infrastructure
+
+2025 is usually called the first year of agents: coding agents such as Codex
+CLI and Claude Code arrived, and MCP spread. In 2026 agents moved from
+developer tools to production workloads that platforms must host:
+
+- **2026-01-29**: [OpenClaw](https://openclaw.ai/blog/introducing-openclaw)
+  launched. Its announcement reports more than 100,000 GitHub stars and
+  2 million visitors in a single week.
+- **2026-04-22**: Google reported that 75% of its new code is AI-generated and
+  approved by engineers, up from 50% the previous autumn
+  ([Cloud Next 2026](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/)).
+- **2026-10-28**: [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)
+  reported that more than 40% of pull requests in September 2026 started from
+  an agent's first draft, up from 17% in March.
+- **2026-08 to 2026-11**: agent-sandbox v1.0.0; Agent Substrate, gVisor, and
+  OpenShell joined the CNCF Sandbox; KubeVirt graduated. KubeCon North America
+  added an AI inference and agentic track with 45 of 174 main sessions.
+- **2026-12-16 (planned)**: Kubernetes v1.38 adds agent-oriented primitives,
+  including Dynamic Containers, isolated Pod networking, and per-Pod PID limits.
+
+Chinese deep dive with a gate quick-reference checked against
+`v1.38.0-rc.1`:
+[Kubernetes v1.38 与 Agent](./kubernetes-v1.38-agent-primitives-zh.md).
 
 ### Four-Stage Evolution of AI Agents
 
@@ -334,6 +361,11 @@ ready workers and keeps the Kubernetes control plane out of the hot path.
 of Agent Substrate, gVisor, and OpenRL to the CNCF at Sandbox level
 ([Google Open Source Blog](https://opensource.googleblog.com/2026/11/sandboxing-untrusted-ai-agents-at-scale.html)).
 kagent 1.x and [Google AX](#google-ax) run on top of it.
+[v1.1.0](https://github.com/agent-substrate/substrate/releases/tag/v1.1.0)
+(2026-12-15 UTC) adds IPv6 actor networking, egress WebSocket support, RFC 8693
+token exchange, HTTPS client-certificate injection, custom CA bundles, and
+preview external volumes and snapshots. Breaking change: `WorkerPool`
+NetworkPolicy egress now allows only `atenet-egress` and DNS.
 
 **Use Cases:**
 
@@ -446,7 +478,7 @@ community), the current sandbox/runtime ecosystem can be summarized as:
   project with `Sandbox` CRD, `SandboxWarmPool`, and deep GKE integration.
 - **Agent runtime substrate — `agent-substrate/substrate`**: Core runtime
   system for invocation-based agent wake-up, suspend/resume, and shared
-  worker pools on Kubernetes. v1.0.0 and CNCF Sandbox since 2026-11.
+  worker pools on Kubernetes. CNCF Sandbox since 2026-11; v1.1.0 on 2026-12-15.
 - **`OpenSandbox`** (from Alibaba, now `opensandbox-group/OpenSandbox`): Four
   sandbox types (`Coding`, `GUI`, `Exec`, `RL`) plus a three-tier isolation
   design for heterogeneous agent workloads.
@@ -463,6 +495,33 @@ community), the current sandbox/runtime ecosystem can be summarized as:
 These projects indicate a convergence path: **standardized CRD control plane +
 durable actor/session runtime + pluggable sandbox runtime backends + warm pool
 or snapshot-based latency control**.
+
+#### Kubernetes v1.38 Agent Primitives (2026-12)
+
+Kubernetes v1.38 is planned for 2026-12-16; the latest tag on 2026-12-14 is
+[`v1.38.0-rc.1`](https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0-rc.1).
+Rather than add a new agent API, upstream extends the Pod, node, and API server
+so that frameworks such as agent-sandbox and Substrate get supported hooks.
+Stages and defaults below come from the rc.1 feature-gate definitions:
+
+| Platform problem | v1.38 primitive | Stage in rc.1 |
+| --- | --- | --- |
+| Cold start and warm-pool reuse | [KEP-5972](https://kep.k8s.io/5972) Dynamic Containers (`pods/dynamic`, `pods/allocated`); [KEP-6395](https://kep.k8s.io/6395) dynamic node-local ephemeral volumes | Alpha, off |
+| Resource envelope for a reusable Pod | [KEP-2837](https://kep.k8s.io/2837) Pod-level resources; [KEP-5419](https://kep.k8s.io/5419) Pod-level in-place resize | GA |
+| Untrusted code | [KEP-6313](https://kep.k8s.io/6313) `podNetwork: Isolated`; [KEP-6063](https://kep.k8s.io/6063) Pod `limits.pids`; [KEP-6061](https://kep.k8s.io/6061) OCI seccomp profiles; [KEP-5474](https://kep.k8s.io/5474) writable cgroups; [KEP-5714](https://kep.k8s.io/5714) `hostCgroupNamespace` | Alpha, off |
+| Workload identity | [KEP-6283](https://kep.k8s.io/6283) `kubernetes.io/service-serving` signer; ML-DSA for Pod certificates, CSRs, and service account tokens | Alpha (KEP-6283); Beta (ML-DSA) |
+| Guardrails for agents that call the API | [KEP-3104](https://kep.k8s.io/3104) kuberc credential plugin allowlist; [KEP-4006](https://kep.k8s.io/4006) `create` for WebSocket exec/attach; [KEP-5681](https://kep.k8s.io/5681) conditional authorization; [KEP-5793](https://kep.k8s.io/5793) manifest-based admission with `staticOrder` | GA; GA; Alpha; Beta |
+| Control-plane churn | [KEP-3157](https://kep.k8s.io/3157) WatchList; [KEP-5866](https://kep.k8s.io/5866) sharded List/Watch; [KEP-5958](https://kep.k8s.io/5958) managedFields opt-out; [KEP-5825](https://kep.k8s.io/5825) CRI List streaming | GA; Beta; Alpha; Beta |
+
+The direction matches the Maintainer Summit discussion
+[Evolving Kubernetes for Agentic Workloads](https://github.com/cncf/maintainer-summit/discussions/126):
+Kubernetes acts like a kernel for placement, resource envelopes, and security
+boundaries, while frameworks handle high-frequency operations inside them.
+Treat the Alpha features as test-cluster material. Several of them also need
+container runtime support. Full Chinese write-up, gate table, and adoption
+checklist, based on the
+[DaoCloud v1.38 Agent article](https://github.com/DaoCloud-OpenSource/docs/blob/main/kubernetes/sig-release/v1.38/agent.md):
+[Kubernetes v1.38 与 Agent](./kubernetes-v1.38-agent-primitives-zh.md).
 
 #### Agent Sandbox Landscape Update (2026-11)
 
@@ -515,8 +574,9 @@ which added
 [KEP-5972: Dynamic Containers](https://github.com/kubernetes/enhancements/issues/5972),
 merged on 2026-09-25. The PRR follow-up,
 [kubernetes/enhancements#6435](https://github.com/kubernetes/enhancements/pull/6435),
-merged on 2026-09-28. The enhancement is tracked for **v1.38 alpha**; this is
-not yet an implemented, consumable Kubernetes API.
+merged on 2026-09-28. The implementation merged for **v1.38 alpha** behind
+the `DynamicContainers` feature gate, which is off by default (status on
+2026-12-14; see [Kubernetes v1.38 Agent primitives](#kubernetes-v138-agent-primitives-2026-12)).
 
 The KEP frames Dynamic Containers as a building block for making a running Pod
 a mutable execution envelope for high-churn workloads:
@@ -544,13 +604,14 @@ Admission and policy compatibility is handled fail-closed:
   also handle `pods/dynamic`; otherwise requests through the subresource are
   rejected.
 - Dynamic Containers does not bypass the API server for a local-first execution
-  path. Dynamic volume management, dynamic DRA, and API/control-plane scaling
-  are outside this KEP's scope.
+  path. Dynamic DRA and API/control-plane scaling are outside this KEP's scope;
+  dynamic node-local ephemeral volumes are a separate KEP-6395, also Alpha in
+  v1.38.
 
 For this repository, keep agent sandbox architecture decoupled from this KEP
-for now: design warm pools and sandbox APIs around existing CRDs/runtime
-backends, and revisit `pods/dynamic` as implementation and alpha experience
-develop. The KEP's latency goals are not a guarantee of achieved performance.
+until it reaches Beta: design warm pools and sandbox APIs around existing
+CRDs/runtime backends, and use `pods/dynamic` in test clusters to gather Alpha
+experience. The KEP's latency goals are not a guarantee of achieved performance.
 
 #### Agent Sandbox Selection Update (2026-08-25)
 
@@ -1174,6 +1235,7 @@ Major AI model providers are making agents central to their platforms:
   and ACK Agent Sandbox —
   [沙箱控制面](./sandbox-control-planes-zh.md)
 - [Agent Substrate](https://github.com/agent-substrate/substrate)
+- [OpenShell](https://github.com/ai-openshell/openshell) (CNCF Sandbox)
 - [Agent Infra Sandbox](https://github.com/agent-infra/sandbox)
 - [Kube-Agentic-Networking](https://github.com/kubernetes-sigs/kube-agentic-networking)
 - [LangChain DeepAgents](https://github.com/langchain-ai/deepagents)
@@ -1190,6 +1252,8 @@ Major AI model providers are making agents central to their platforms:
 - [CNCF: Why sandboxing your agent is not enough](https://www.cncf.io/blog/2026/07/07/why-sandboxing-your-agent-is-not-enough/)
 - [Browser Use: Building Secure, Scalable Agent Sandbox Infrastructure](https://browser-use.com/posts/two-ways-to-sandbox-agents)
 - [高策: Agent sandbox 可能的选型以及 unikernel 的机会](https://gaocegege.com/Blog/genai/unikernel-agent)
+- [DaoCloud: Kubernetes v1.38 本周发布：Agent 正在成为一等公民](https://github.com/DaoCloud-OpenSource/docs/blob/main/kubernetes/sig-release/v1.38/agent.md)
+- [Maintainer Summit: Evolving Kubernetes for Agentic Workloads](https://github.com/cncf/maintainer-summit/discussions/126)
 
 ### Related Documentation
 
@@ -1197,6 +1261,7 @@ Major AI model providers are making agents central to their platforms:
 - [Agent Sandbox and Isolation](../docs/kubernetes/isolation.md#6-agent-sandbox)
 - [Runtime Benchmark: runc vs gVisor vs Kata vs VM](./runtime-benchmark.md)
 - [Production Agent Infra: 9 Layers + 4 Cross-Cutting Capabilities](./ai-agent-infra-9-layers-zh.md)
+- [Kubernetes v1.38 Agent primitives (Chinese)](./kubernetes-v1.38-agent-primitives-zh.md)
 - [Memory and Context Management](../docs/inference/memory-context-db.md)
 - [LLM Inference Platforms](../docs/inference/README.md) - For model deployment
   platforms like Kaito, AIBrix, and OME that provide the inference backend
