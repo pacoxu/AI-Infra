@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-12-08
+last_updated: 2026-12-14
 tags: blog, kubernetes, ai-infrastructure
 ---
 
@@ -98,6 +98,12 @@ covers the post-merge state:
 - **1.37 freeze anecdote**: the fight started on the SIG Architecture list
   (June 12-13), not on the PR hold. Dawn first argued for an off-by-default
   Alpha, then recused from the exception sign-off; the target moved toward 1.38.
+
+## 2026-09-17: containerd 2.4
+
+- [containerd 2.4：非 LTS 分支的升级注意事项 (Chinese)](./2026-09-17/2026-09-17-containerd-2.4-lts-cleanup-window_zh.md)
+
+Covers the v2.4.0 removals, CRI and NRI changes, and when to stay on the 2.3 LTS branch.
 
 ## 2026-09-16: Agent Substrate 为 GKE 带来高密度、可扩展的可信基础设施
 
