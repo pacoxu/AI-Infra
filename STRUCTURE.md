@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-12-08
+last_updated: 2026-12-14
 tags: repository, structure, documentation, organization
 ---
 
@@ -49,6 +49,7 @@ AI-Infra/
 │   ├── sandbox-control-planes-zh.md   # Sandbox control planes (2026-10)
 │   ├── sandbox-landscape-2026-11-zh.md # Sandbox projects by layer (2026-11)
 │   ├── kcd-hangzhou-2026-agent-infra-zh.md # KCD Hangzhou 2026 Agent Infra notes
+│   ├── kubernetes-v1.38-agent-primitives-zh.md # v1.38 Agent gate table + checklist
 │   └── scripts/
 │       └── agent-sandbox-benchmark/   # Reproducible benchmark scripts
 ├── case-study/                        # Per-vendor open source portfolios
@@ -128,6 +129,9 @@ Dated briefing: `kcd-hangzhou-2026-serving-zh.md` (KCD Hangzhou 2026 track).
   agent sandbox projects compared by layer, with per-project notes
 - `kcd-hangzhou-2026-agent-infra-zh.md` - Dated Chinese briefing (2026-11):
   KCD Hangzhou 2026 Agent Infra track plus related keynotes
+- `kubernetes-v1.38-agent-primitives-zh.md` - Dated Chinese briefing (2026-12):
+  Kubernetes v1.38 Agent primitives, gate stages verified against rc.1, and an
+  adoption checklist
 
 **Cross-references**: Links to `../docs/kubernetes/isolation.md` for
 sandboxing, `../docs/inference/memory-context-db.md` for agent memory

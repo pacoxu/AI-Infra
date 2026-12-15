@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-30
+last_updated: 2026-12-14
 tags: ai-infrastructure, kubernetes, learning-path, landscape
 ---
 
@@ -14,6 +14,28 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
 
 欢迎来到 **AI-Infra** 仓库！本项目为工程师提供了精心策划的全景图和结构化学习路径，
 帮助您在 Kubernetes 和云原生生态系统中构建和运营现代 **AI 基础设施**。
+
+## 🤖 2026 年 Agent 走向基础设施
+
+2025 年常被称为 Agent 元年。到了 2026 年，Agent 成了平台必须承载的生产负载，AI coding 也成了写代码的默认方式之一：
+
+- **Agent 出圈**：[OpenClaw](https://openclaw.ai/blog/introducing-openclaw)（「龙虾」）2026-01-29 正式发布，
+  官方称一周内超过 10 万 GitHub star。Codex、Claude Code 等 Coding Agent 逐渐成熟。
+- **AI coding 占比**：Google 75% 的新代码由 AI 生成并经工程师批准
+  （[2026-04](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/)）；
+  GitHub 上 2026 年 9 月超过 40% 的 PR 由 Agent 起草首稿
+  （[Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)）。
+- **云原生跟上**：agent-sandbox 发布 v1.0；Agent Substrate、gVisor、OpenShell 进入 CNCF Sandbox；
+  KubeCon 北美 2026 约四分之一的主会议题属于 AI 推理与 Agentic 赛道。
+- **Kubernetes v1.38**（计划 2026-12-16 发布）补齐 Agent 原语：Dynamic Containers、网络隔离 Pod、
+  Pod 级 PID 限制、工作负载服务端证书和条件授权。
+
+从这里开始：
+
+- [AI 智能体平台与框架](./agent-infra/README.md)
+- [Kubernetes v1.38 与 Agent：门控速查与落地清单](./agent-infra/kubernetes-v1.38-agent-primitives-zh.md)
+- [生产级 Agent Infra：9 层 + 4 横切能力](./agent-infra/ai-agent-infra-9-layers-zh.md)
+- [Agent 沙箱项目全景（2026-11）](./agent-infra/sandbox-landscape-2026-11-zh.md)
 
 ## 🌐 概述
 
@@ -32,6 +54,7 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
 
 ## 📑 目录
 
+- [2026 年 Agent 走向基础设施](#-2026-年-agent-走向基础设施)
 - [AI-Infra 全景图](#-ai-infra-全景图-2026年11月)
 - [AI Infra 定义](#-ai-infra-定义)
 - [AI 基础设施工程师学习路径](#-ai-基础设施工程师学习路径)
@@ -65,6 +88,18 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
 src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be294981220" />
 
 ### 📂 文档文件
+
+#### AI 智能体
+
+- [AI 智能体平台与框架](./agent-infra/README.md)
+- [Kubernetes v1.38 与 Agent：门控速查与落地清单](./agent-infra/kubernetes-v1.38-agent-primitives-zh.md)
+- [生产级 Agent Infra：9 层 + 4 横切能力](./agent-infra/ai-agent-infra-9-layers-zh.md)
+- [Agent 沙箱控制面（2026-10）](./agent-infra/sandbox-control-planes-zh.md)
+- [Agent 沙箱项目全景：12 个项目按层对比（2026-11）](./agent-infra/sandbox-landscape-2026-11-zh.md)
+- [Agent Sandbox 运行时基准：runc / gVisor / Kata / VM](./agent-infra/runtime-benchmark.md)
+- [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+- [KCD Hangzhou 2026：Agent Infra 专场笔记](./agent-infra/kcd-hangzhou-2026-agent-infra-zh.md)
+- [KCD Hangzhou 2026 速览：27 个议题里的六个信号](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
 
 #### Kubernetes
 
@@ -137,17 +172,6 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 - [可观测性概述](./docs/observability/README.md)
 - [Agent、Tool 与 Sandbox 可观测性（OTel GenAI）](./docs/observability/agent-otel-genai.md)
 - [KCD Hangzhou 2026：AI Observability & Reliability 专场笔记](./docs/observability/kcd-hangzhou-2026-observability-zh.md)
-
-#### AI 智能体
-
-- [AI 智能体平台与框架](./agent-infra/README.md)
-- [生产级 Agent Infra：9 层 + 4 横切能力](./agent-infra/ai-agent-infra-9-layers-zh.md)
-- [Agent 沙箱控制面（2026-10）](./agent-infra/sandbox-control-planes-zh.md)
-- [Agent 沙箱项目全景：12 个项目按层对比（2026-11）](./agent-infra/sandbox-landscape-2026-11-zh.md)
-- [Agent Sandbox 运行时基准：runc / gVisor / Kata / VM](./agent-infra/runtime-benchmark.md)
-- [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
-- [KCD Hangzhou 2026：Agent Infra 专场笔记](./agent-infra/kcd-hangzhou-2026-agent-infra-zh.md)
-- [KCD Hangzhou 2026 速览：27 个议题里的六个信号](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
 
 #### 案例研究
 

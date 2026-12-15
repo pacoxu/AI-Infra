@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-30
+last_updated: 2026-12-14
 tags: ai-infrastructure, kubernetes, learning-path, landscape
 ---
 
@@ -16,6 +16,36 @@ Welcome to the **AI-Infra** repository! This project provides a curated
 landscape and structured learning path for engineers building and operating
 modern **AI infrastructure**, especially in the Kubernetes and cloud-native
 ecosystem.
+
+## 🤖 2026: Agents Become Infrastructure
+
+2025 is usually called the first year of agents. In 2026 agents became
+production workloads that platforms must host, and AI coding became the
+default way much code is written:
+
+- **Agents went viral**: [OpenClaw](https://openclaw.ai/blog/introducing-openclaw)
+  launched on 2026-01-29 and reported more than 100,000 GitHub stars in a
+  single week. Coding agents such as Codex and Claude Code matured.
+- **AI coding share**: Google reported that 75% of its new code is
+  AI-generated and approved by engineers
+  ([2026-04](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/)).
+  On GitHub, more than 40% of pull requests in September 2026 started from an
+  agent's first draft
+  ([Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)).
+- **Cloud native caught up**: agent-sandbox reached v1.0; Agent Substrate,
+  gVisor, and OpenShell joined the CNCF Sandbox; KubeCon North America 2026
+  gave about a quarter of its main sessions to AI inference and agentic
+  topics.
+- **Kubernetes v1.38** (planned for 2026-12-16) adds agent primitives:
+  Dynamic Containers, isolated Pod networking, per-Pod PID limits, workload
+  serving certificates, and conditional authorization.
+
+Start here:
+
+- [AI Agent Platforms and Frameworks](./agent-infra/README.md)
+- [Kubernetes v1.38 Agent Primitives: Gate Table and Checklist (Chinese)](./agent-infra/kubernetes-v1.38-agent-primitives-zh.md)
+- [Production Agent Infra: 9 Layers + 4 Cross-Cutting Capabilities (Chinese)](./agent-infra/ai-agent-infra-9-layers-zh.md)
+- [Agent Sandbox Landscape (Chinese, 2026-11)](./agent-infra/sandbox-landscape-2026-11-zh.md)
 
 ## 🌐 Overview
 
@@ -34,6 +64,7 @@ where to focus their learning.
 
 ## 📑 Table of Contents
 
+- [2026: Agents Become Infrastructure](#-2026-agents-become-infrastructure)
 - [AI-Infra Landscape](#-ai-infra-landscape-2026-november)
 - [AI Infra Definition](#-ai-infra-definition)
 - [Learning Path for AI Infra Engineers](#-learning-path-for-ai-infra-engineers)
@@ -67,6 +98,18 @@ Reference figure:
 src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be294981220" />
 
 ### 📂 Documentation Files
+
+#### AI Agents
+
+- [AI Agent Platforms and Frameworks](./agent-infra/README.md)
+- [Kubernetes v1.38 Agent Primitives: Gate Table and Checklist (Chinese)](./agent-infra/kubernetes-v1.38-agent-primitives-zh.md)
+- [Production Agent Infra: 9 Layers + 4 Cross-Cutting Capabilities](./agent-infra/ai-agent-infra-9-layers-zh.md)
+- [Agent Sandbox Control Planes (Chinese, 2026-10)](./agent-infra/sandbox-control-planes-zh.md)
+- [Agent Sandbox Landscape: 12 Projects by Layer (Chinese, 2026-11)](./agent-infra/sandbox-landscape-2026-11-zh.md)
+- [Agent Sandbox Runtime Benchmark: runc vs gVisor vs Kata vs VM](./agent-infra/runtime-benchmark.md)
+- [Kubernetes v1.38 Agent Execution Environment (Chinese)](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+- [KCD Hangzhou 2026: Agent Infra Track Notes (Chinese)](./agent-infra/kcd-hangzhou-2026-agent-infra-zh.md)
+- [KCD Hangzhou 2026 Takeaways: 27 Talks, Six Signals (Chinese)](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
 
 #### Kubernetes
 
@@ -139,17 +182,6 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 - [Observability Overview](./docs/observability/README.md)
 - [Agent, Tool, and Sandbox Observability (OTel GenAI)](./docs/observability/agent-otel-genai.md)
 - [KCD Hangzhou 2026: AI Observability & Reliability Track Notes (Chinese)](./docs/observability/kcd-hangzhou-2026-observability-zh.md)
-
-#### AI Agents
-
-- [AI Agent Platforms and Frameworks](./agent-infra/README.md)
-- [Production Agent Infra: 9 Layers + 4 Cross-Cutting Capabilities](./agent-infra/ai-agent-infra-9-layers-zh.md)
-- [Agent Sandbox Control Planes (Chinese, 2026-10)](./agent-infra/sandbox-control-planes-zh.md)
-- [Agent Sandbox Landscape: 12 Projects by Layer (Chinese, 2026-11)](./agent-infra/sandbox-landscape-2026-11-zh.md)
-- [Agent Sandbox Runtime Benchmark: runc vs gVisor vs Kata vs VM](./agent-infra/runtime-benchmark.md)
-- [Kubernetes v1.38 Agent Execution Environment (Chinese)](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
-- [KCD Hangzhou 2026: Agent Infra Track Notes (Chinese)](./agent-infra/kcd-hangzhou-2026-agent-infra-zh.md)
-- [KCD Hangzhou 2026 Takeaways: 27 Talks, Six Signals (Chinese)](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
 
 #### Case Studies
 
