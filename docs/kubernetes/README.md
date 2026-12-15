@@ -99,6 +99,8 @@ four archived WGs continues.
 
 #### Workload Isolation
 
+- **[Agent Workload Sandbox Admission Policy](../../agent-infra/admission-policy.md)**:
+  How to select a runtime, enforce placement at admission, and audit exceptions and recovery.
 - **[Isolation Guide](./isolation.md)**: Comprehensive coverage of workload
   isolation techniques including cgroups, security contexts, user namespaces,
   VM-based isolation (Kata Containers, gVisor), and checkpoint/restore for
