@@ -10,7 +10,8 @@ canonical_path: case-study/huawei.md
 
 ## 一句话结论
 
-华为云原生「三驾马车」是 **Karmada（多集群）+ Volcano（批/AI 调度）+ KubeEdge（边云）**；周围补齐 kmesh / kuasar / Sermant / openGemini，AI 侧有 vLLM Ascend 与 Kthena / AgentCube。
+华为云原生「三驾马车」是 **Karmada（多集群）+ Volcano（批/AI 调度）+ KubeEdge（边云）**；周围补齐 kmesh / kuasar / Sermant / openGemini，
+AI 侧有 vLLM Ascend 与 Kthena / AgentCube。
 
 ## 分析基线
 

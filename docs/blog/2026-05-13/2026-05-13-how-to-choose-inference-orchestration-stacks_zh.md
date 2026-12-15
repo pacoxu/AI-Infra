@@ -2,7 +2,7 @@
 status: Active
 maintainer: pacoxu
 date: 2026-05-13
-last_updated: 2026-07-24
+last_updated: 2026-12-12
 tags: inference, orchestration, kubernetes, llm, pd-disaggregation, llm-d, kserve, dynamo, aibrix, kthena, sglang, rbg, vllm
 canonical_path: docs/blog/2026-05-13/2026-05-13-how-to-choose-inference-orchestration-stacks_zh.md
 source_urls:
@@ -13,7 +13,7 @@ source_urls:
   - https://github.com/llm-d/llm-d
   - https://github.com/llm-d/llm-d/releases
   - https://github.com/llm-d/llm-d/releases/tag/v0.8.1
-  - https://llm-d.ai/docs/architecture/architecture
+  - https://llm-d.ai/docs/architecture
   - https://github.com/vllm-project/production-stack
   - https://github.com/vllm-project/production-stack/releases
   - https://docs.vllm.ai/en/latest/deployment/integrations/production-stack.html
@@ -22,20 +22,20 @@ source_urls:
   - https://github.com/vllm-project/aibrix/releases/tag/v0.7.0
   - https://aibrix.readthedocs.io/latest/getting_started/installation/installation.html
   - https://aibrix.readthedocs.io/latest/designs/aibrix-stormservice.html
-  - https://aibrix.readthedocs.io/latest/designs/aibrix-router.html
-  - https://aibrix.readthedocs.io/latest/features/autoscaling/metric-based-autoscaling.html
+  - https://github.com/vllm-project/aibrix/blob/v0.7.0/docs/source/designs/aibrix-router.rst
+  - https://github.com/vllm-project/aibrix/blob/v0.7.0/docs/source/features/autoscaling/metric-based-autoscaling.rst
   - https://kthena.volcano.sh/docs/intro
   - https://github.com/volcano-sh/kthena/releases/tag/v1.0.0
   - https://kthena.volcano.sh/docs/v0.2.0/architecture
   - https://github.com/volcano-sh/kthena/blob/main/docs/proposal/modelserving-role-support-leaderworkerset.md
   - https://github.com/volcano-sh/kthena/pull/767
   - https://volcano.sh/en/blog/introducing-kthena-redefining-llm-inference-for-the-cloud-native-era/
-  - https://docs.nvidia.com/dynamo/latest/kubernetes-deployment/deployment-guide
-  - https://docs.nvidia.com/dynamo/latest/kubernetes-deployment/multinode/grove
+  - https://docs.nvidia.com/dynamo/latest/kubernetes/installation/install-dynamo
+  - https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/grove.md
   - https://docs.nvidia.com/dynamo/components/planner/planner-guide
   - https://github.com/ai-dynamo/dynamo
   - https://docs.sglang.io/
-  - https://docs.sglang.io/advanced_features/router.html
+  - https://github.com/sgl-project/sglang/blob/v0.5.8/sgl-model-gateway/README.md
   - https://github.com/sgl-project/sglang/releases
   - https://github.com/sgl-project/rbg
   - https://github.com/kubernetes-sigs/lws/blob/main/keps/766-DisaggregatedSet/README.md
@@ -99,7 +99,8 @@ source_urls:
 
 ## 3. KServe
 
-截至 `2026-05-13`，KServe 官网把自己定位成 **Standardized Distributed Generative and Predictive AI Inference Platform**。当前 Generative AI 路线明确落到 `LLMInferenceService`。
+截至 `2026-05-13`，KServe 官网把自己定位成 **Standardized Distributed Generative and Predictive AI Inference Platform**。
+当前 Generative AI 路线明确落到 `LLMInferenceService`。
 
 从公开 `0.17` 文档可以看到几件事：
 
@@ -175,6 +176,11 @@ SGLang 当前同时覆盖 runtime 与 gateway。
 
 - runtime 层能力较强
 - 同时在向 serving stack 方向延展
+
+> **更新（2026-12-12）：** [SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0)
+> 已移除 SGLang Model Gateway，由 [`sgl-router` 0.1.0](https://github.com/sgl-project/sglang/tree/v1.0.0/sgl-router)
+> 替代，但部分 gateway 功能尚未迁移。release notes 没有说明 Unified Inference Gateway Mode 是否继续支持，
+> 依赖该模式前请先核对 router 文档。
 
 ### 6.2 RBG
 

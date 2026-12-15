@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-11-18
+last_updated: 2026-12-14
 tags: agents, sandbox, admission, policy, kubernetes, isolation
 canonical_path: agent-infra/admission-policy.md
 ---
@@ -61,9 +61,10 @@ to the sandbox classes supported by the installed Substrate release. Do not
 assume the class name is a Kubernetes `RuntimeClass`. OpenShell's Kubernetes
 supervisor can consume `runtimeClassName`; use the same policy output when
 configuring its supervisor Pod. For
-[agent-sandbox v1.0.x](https://github.com/kubernetes-sigs/agent-sandbox/tree/v1.0.11),
-the API example below uses `agents.x-k8s.io/v1beta1` and places runtime and
-scheduling requirements in `SandboxTemplate.spec.podTemplate.spec`.
+[agent-sandbox v1.0.14](https://github.com/kubernetes-sigs/agent-sandbox/tree/v1.0.14),
+[`SandboxTemplate`](https://github.com/kubernetes-sigs/agent-sandbox/blob/v1.0.14/k8s/crds/extensions.agents.x-k8s.io_sandboxtemplates.yaml)
+uses `extensions.agents.x-k8s.io/v1beta1`, not the core Sandbox API group. Set runtime and
+scheduling requirements in `spec.podTemplate.spec`.
 
 The policy output can also be retained as evidence for
 [KAR-0020 `workload_sandboxing`](https://github.com/cncf/k8s-ai-conformance/blob/main/docs/AIConformance-1.37.yaml).
@@ -383,7 +384,7 @@ not the source of tenant or risk classification. The example uses the
 v1beta1 API and represents the shared Kata profile:
 
 ```yaml
-apiVersion: agents.x-k8s.io/v1beta1
+apiVersion: extensions.agents.x-k8s.io/v1beta1
 kind: SandboxTemplate
 metadata:
   name: agent-kata
@@ -450,7 +451,7 @@ different template.
 Useful implementation references:
 
 - [Kyverno policy exceptions](https://kyverno.io/docs/guides/exceptions/)
-- [OpenShell RuntimeClass support](https://github.com/NVIDIA/OpenShell/pull/5349)
+- [OpenShell RuntimeClass support](https://github.com/ai-openshell/openshell/pull/5349)
 - [Agent Sandbox Kata and gVisor router support](https://github.com/kubernetes-sigs/agent-sandbox/pull/2003)
 - [Agent Sandbox Nitro example](https://github.com/kubernetes-sigs/agent-sandbox/pull/2239)
 - [Agent Sandbox Hyperlight example](https://github.com/kubernetes-sigs/agent-sandbox/pull/2119)

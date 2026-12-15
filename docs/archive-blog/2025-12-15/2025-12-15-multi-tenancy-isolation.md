@@ -579,7 +579,7 @@ Different multicluster solutions provide varying levels of isolation, as illustr
 
 **Reference**:
 
-- <a href="https://www.cncf.io/reports/cncf-technology-radar/">CNCF Technology Radar</a>
+- <a href="https://radar.cncf.io/">CNCF Technology Radar</a>
 
 ## Best Practices for Multi-Tenant AI Infrastructure
 
@@ -645,13 +645,14 @@ strategies with specific use cases, organizations can build secure, efficient, a
 ## References
 
 - <a href="https://kubernetes.io/docs/concepts/security/multi-tenancy/">Kubernetes Multi-Tenancy</a>
-- <a href="https://www.cncf.io/blog/2023/12/15/container-isolation-gone-wrong/">CNCF: Container Isolation</a>
+- <a href="https://www.cncf.io/blog/2022/11/09/multi-tenancy-in-kubernetes-implementation-and-optimization/">
+  CNCF: Multi-tenancy in Kubernetes: implementation and optimization</a>
 - <a href="https://gvisor.dev/">gVisor Official Site</a>
 - <a href="https://katacontainers.io/">Kata Containers Official Site</a>
 - <a href="https://github.com/confidential-containers/confidential-containers">Confidential Containers</a>
 - <a href="https://cloud.google.com/blog/products/containers-kubernetes/agentic-ai-on-kubernetes-and-gke">
   GKE Agent Sandbox</a>
-- <a href="https://www.cncf.io/reports/cncf-technology-radar/">CNCF Technology Radar</a>
+- <a href="https://radar.cncf.io/">CNCF Technology Radar</a>
 - <a href="https://mp.weixin.qq.com/s/W189KuI4QG3WEhsDLov31A">模型 - 多租户安全隔离 (Chinese Article)</a>
 
 ---

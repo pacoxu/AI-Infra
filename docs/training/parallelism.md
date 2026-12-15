@@ -278,7 +278,7 @@ parallelism_config = {
 For a model with M parameters trained on N GPUs:
 
 | Strategy | Memory per GPU | Communication Volume |
-|----------|----------------|---------------------|
+| ---------- | ---------------- | --------------------- |
 | DP | M + Optimizer + Gradients | Gradients only |
 | FSDP | M/N + Optimizer/N + Gradients/N | Parameters + Gradients |
 | CP | Reduced by sequence sharding | K-V in attention |
@@ -292,7 +292,7 @@ For a model with M parameters trained on N GPUs:
 ### When to Use Each Strategy
 
 | Use Case | Recommended Strategy |
-|----------|---------------------|
+| ---------- | --------------------- |
 | Model fits in single GPU | DP (DDP) |
 | Model too large for single GPU | FSDP or Model Parallel |
 | Long context lengths (>8K) | CP + FSDP |
