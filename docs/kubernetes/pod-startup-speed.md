@@ -175,7 +175,7 @@ Basic Pod startup process:
 
 **Image Distribution Solutions:**
 
-- <a href="https://github.com/dragonflyoss/dragonfly2">`Dragonfly`</a>:
+- <a href="https://github.com/dragonflyoss/dragonfly">`Dragonfly`</a>:
   Open source P2P-based file distribution and image acceleration system
 - <a href="https://github.com/dragonflyoss/nydus">`Nydus`</a>: Dragonfly
   Container Image Service for lazy pulling
@@ -327,7 +327,7 @@ For AI agent workloads requiring both fast startup and strong isolation:
 - Production-ready in <a href="https://cloud.google.com/blog/products/containers-kubernetes/agentic-ai-on-kubernetes-and-gke">
   GKE Agent Sandbox</a>
 - Combines gVisor security with snapshot performance
-- See [Workload Isolation Guide](./isolation.md#6-agent-sandbox-kubernetes-sig-project)
+- See [Workload Isolation Guide](./isolation.md#6-agent-sandbox)
   for detailed security architecture
 
 ### General Factors

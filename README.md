@@ -1,13 +1,14 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-08-28
+last_updated: 2026-12-14
 tags: ai-infrastructure, kubernetes, learning-path, landscape
 ---
 
-<img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/fe685204-ea88-4ab6-b252-451aacb1c48a" />
-
 # AI-Infra Landscape & Learning Path 🚀
+
+<img width="256" height="256" alt="image"
+  src="https://github.com/user-attachments/assets/fe685204-ea88-4ab6-b252-451aacb1c48a" />
 
 [中文版](./README.zh-CN.md) | English
 
@@ -33,7 +34,7 @@ where to focus their learning.
 
 ## 📑 Table of Contents
 
-- [AI-Infra Landscape](#-ai-infra-landscape-2026-march)
+- [AI-Infra Landscape](#-ai-infra-landscape-2026-november)
 - [AI Infra Definition](#-ai-infra-definition)
 - [Learning Path for AI Infra Engineers](#-learning-path-for-ai-infra-engineers)
   - [0. Kernel & Runtime (底层内核)](#-0-kernel--runtime-底层内核)
@@ -43,7 +44,7 @@ where to focus their learning.
   - [4. Training on Kubernetes](#-4-training-on-kubernetes)
   - [5. Observability of AI Workloads](#-5-observability-of-ai-workloads)
   - [6. Ecosystem Initiatives](#6-ecosystem-initiatives)
-- [RoadMap](#️-roadmap)
+- [RoadMap](#roadmap)
 - [Contributing](#-contributing)
 - [References](#-references)
 - [Conferences](#conferences)
@@ -75,22 +76,39 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 - [Pod Startup Speed](./docs/kubernetes/pod-startup-speed.md)
 - [GPU Pod Cold Start](./docs/kubernetes/gpu-pod-cold-start.md)
 - [Scheduling Optimization](./docs/kubernetes/scheduling-optimization.md)
+- [LWS High-Priority KEP Learning Path](./docs/kubernetes/lws-keps-learning-path.md)
 - [TAS Validation Report](./docs/kubernetes/tas-validation.md)
+- [Swap Memory Management](./docs/kubernetes/swap-memory-management.md)
 - [Workload Isolation](./docs/kubernetes/isolation.md)
 - [Dynamic Resource Allocation (DRA)](./docs/kubernetes/dra.md)
+- [DRA Driver Feature Matrix](./docs/kubernetes/dra-driver-feature-matrix.md)
 - [DRA Performance Testing](./docs/kubernetes/dra-performance-testing.md)
+- [DRA + Kueue KWOK-only PoC](./docs/kubernetes/dra-kueue-kwok-poc.md) and
+  [Results](./docs/kubernetes/dra-kueue-kwok-results.md)
 - [NVIDIA GPU Operator](./docs/kubernetes/nvidia-gpu-operator.md)
+- [HAMi / MIG / GPU Sharing](./docs/kubernetes/hami-gpu-sharing.md)
 - [NVIDIA AI Cluster Runtime (AICR)](./docs/kubernetes/nvidia-aicr.md)
 - [GPU Fault Detection and Self-Healing](./docs/kubernetes/gpu-fault-detection.md)
 - [Node Resource Interface (NRI)](./docs/kubernetes/nri.md)
 - [Large-Scale Clusters (130K+ Nodes)](./docs/kubernetes/large-scale-clusters.md)
+- Release notes:
+  [v1.37 DRA and WAS (Chinese)](./docs/kubernetes/sig-release/v1.37/release.md) |
+  [v1.36 release (Chinese)](./docs/kubernetes/sig-release/v1.36/release.md) |
+  [v1.36 AI Infra Highlights](./docs/kubernetes/v1.36-ai-infra-highlights.md)
+
+#### Hardware
+
+- [SuperNode architectures (Vera Rubin NVL72, Shanghai Cube)](./docs/hardware/supernode.md)
 
 #### Inference
 
 - [Inference Overview](./docs/inference/README.md)
 - [Model Architectures](./docs/inference/model-architectures.md)
+- [DeepInfer and deepseek-recipe](./docs/inference/deepseek-serving.md)
+- [NVIDIA Dynamo: Panorama Architecture](./docs/inference/dynamo.md)
 - [LoRA: Low-Rank Adaptation](./docs/inference/lora.md)
 - [Grove: Kubernetes Inference Orchestration](./docs/inference/grove.md)
+- [kube-agentic-networking: Agentic Networking Governance](./docs/inference/kube-agentic-networking.md)
 - [AIBrix Platform](./docs/inference/aibrix.md)
 - [OME Platform](./docs/inference/ome.md)
 - [Serverless AI Inference](./docs/inference/serverless.md)
@@ -100,7 +118,10 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 - [Memory & Context DB](./docs/inference/memory-context-db.md)
 - [Large-Scale MoE Models](./docs/inference/large-scale-experts.md)
 - [Model Lifecycle Management](./docs/inference/model-lifecycle.md)
+- [Model Distribution Stack](./docs/inference/model-distribution-stack.md)
+- [KCD Hangzhou 2026: AI Infra & LLM Serving Track Notes (Chinese)](./docs/inference/kcd-hangzhou-2026-serving-zh.md)
 - [Performance Testing](./docs/inference/performance-testing.md)
+- [Inference Conformance and Preflight Gate](./docs/inference/inference-conformance.md)
 
 #### Training
 
@@ -116,18 +137,37 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 #### Observability
 
 - [Observability Overview](./docs/observability/README.md)
+- [Agent, Tool, and Sandbox Observability (OTel GenAI)](./docs/observability/agent-otel-genai.md)
+- [KCD Hangzhou 2026: AI Observability & Reliability Track Notes (Chinese)](./docs/observability/kcd-hangzhou-2026-observability-zh.md)
 
 #### AI Agents
 
 - [AI Agent Platforms and Frameworks](./agent-infra/README.md)
 - [Production Agent Infra: 9 Layers + 4 Cross-Cutting Capabilities](./agent-infra/ai-agent-infra-9-layers-zh.md)
+- [Agent Sandbox Control Planes (Chinese, 2026-10)](./agent-infra/sandbox-control-planes-zh.md)
+- [Agent Sandbox Landscape: 12 Projects by Layer (Chinese, 2026-11)](./agent-infra/sandbox-landscape-2026-11-zh.md)
+- [Agent Sandbox Runtime Benchmark: runc vs gVisor vs Kata vs VM](./agent-infra/runtime-benchmark.md)
+- [Kubernetes v1.38 Agent Execution Environment (Chinese)](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+- [KCD Hangzhou 2026: Agent Infra Track Notes (Chinese)](./agent-infra/kcd-hangzhou-2026-agent-infra-zh.md)
+- [KCD Hangzhou 2026 Takeaways: 27 Talks, Six Signals (Chinese)](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
+
+#### Case Studies
+
+- [Cloud Native Case Studies by Vendor](./case-study/README.md): NVIDIA,
+  DaoCloud, ByteDance, Huawei, Alibaba, Ant Group, Tencent, Google, Azure, AWS,
+  Red Hat, Solo.io
+
+#### Planning
+
+- [RoadMap](./RoadMap.md)
+- [Executable Backlog (2026 Q2)](./docs/planning/executable-backlog-2026Q2.md)
 
 #### Blog
 
 - [Blog List](./BLOG.md)
-- [Latest: Building an AI Factory on Kubernetes (Chinese)](./docs/blog/2026-08-27/2026-08-27-building-an-ai-factory-on-kubernetes_zh.md)
+- [Building an AI Factory on Kubernetes (Chinese)](./docs/blog/2026-08-27/2026-08-27-building-an-ai-factory-on-kubernetes_zh.md)
 
-## 📊 AI-Infra Landscape (2026 March)
+## 📊 AI-Infra Landscape (2026 November)
 
 **Legend:**
 
@@ -137,6 +177,7 @@ src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be29498
 ![AI-Infra Landscape](./diagrams/ai-infra-landscape.svg)
 
 Maintenance:
+
 - Source data: `./diagrams/ai-infra-landscape.data.json`
 - Generate SVG: `node ./scripts/generate-landscape-svg.js`
 
@@ -149,7 +190,7 @@ Infrastructure Architect. The chart is organized into nine core pillars:
 **Industry Influence**, **Architecture Vision**, **Technical Leadership**,
 **Self-Management**, **Family Time**, and **Long-term Thinking**.
 
-|  |  |  | |  | | | | |
+| | | | | | | | | |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Agent Sandbox | New subproject updates | DRA + NRI | GPU CUDA | Reservation and Backfill | Model Switching | Inference Orchestration | Training Fault Recovery | Consider multi-tenant isolation solutions |
 | API Server & ETCD & DRA Performance | **Kubernetes Core(KEPs & Coding)** | Security Upgrades | KV-cache / Prefill-Decode Summary | **AI Workloads & GPU** | Cold Start/Warm Pool | Cluster AutoScaler | **AI Platform Architecture** | Topology Management |
@@ -227,7 +268,11 @@ management. Detailed guides:
 - **RoadMap:**
   - Kubernetes v1.35 WAS Intro:
     [Introducing Workload Aware Scheduling](https://kubernetes.io/blog/2025/12/29/kubernetes-v1-35-introducing-workload-aware-scheduling/)
-  - Gang Scheduling in Kubernetes [#4671](https://github.com/kubernetes/enhancements/pull/4671)
+  - Kubernetes v1.37 (2026-08-26): gang scheduling and workload-aware
+    preemption graduate to Beta; DRA extended resources and device taints
+    reach GA. See
+    [v1.37 DRA and WAS release notes (Chinese)](./docs/kubernetes/sig-release/v1.37/release.md)
+  - Gang Scheduling in Kubernetes [KEP-4671](https://kep.k8s.io/4671)
   - LWS Gang Scheduling [KEP-407](https://github.com/kubernetes-sigs/lws/blob/main/keps/407-gang-scheduling/README.md)
 
 ---
@@ -249,12 +294,13 @@ model serving at scale.
   - Performance testing and benchmarking
 
 - **RoadMap:**
-  - [Serving WG](https://github.com/kubernetes/community/blob/master/wg-serving/README.md)
+  - [Serving WG (archived)](https://github.com/kubernetes/community/blob/main/archive/wg-serving/README.md)
 
 **See [Inference Guide](./docs/inference/README.md)** for comprehensive coverage of
-engines (vLLM, SGLang, Triton, TGI), platforms (Dynamo, AIBrix, OME,
+engines (vLLM, SGLang, Triton, TGI, DeepInfer), platforms (Dynamo, AIBrix, OME,
 Kthena, KServe), serverless solutions (Knative, AWS SageMaker), and deep-dive
 topics: [Model Architectures](./docs/inference/model-architectures.md) |
+[DeepInfer and deepseek-recipe](./docs/inference/deepseek-serving.md) |
 [AIBrix](./docs/inference/aibrix.md) |
 [Serverless](./docs/inference/serverless.md) |
 [P/D Disaggregation](./docs/inference/pd-disaggregation.md) |
@@ -275,11 +321,13 @@ can perceive, reason, and act.
 - **Projects to Learn:**
   - AI Gateway:
     - [`Gateway API Inference Extension`](https://github.com/kubernetes-sigs/gateway-api-inference-extension)
-    - [`Envoy AI Gateway`](https://github.com/envoyproxy/ai-gateway)
+    - [`Agent Router`](https://github.com/theagentrouter/agent-router): formerly
+      Envoy AI Gateway; an Agentic AI Foundation (AAIF) project since 2026-09
     - [`Istio`](https://github.com/istio/istio)
     - [`KGateway`](https://github.com/kgateway-dev/kgateway): previously known as Gloo.
     - [`DaoCloud knoway`](https://github.com/knoway-dev/knoway)
-    - [`Higress`](https://github.com/alibaba/higress): Alibaba
+    - [`Higress`](https://github.com/higress-group/higress): Alibaba; CNCF Sandbox
+      since 2026-03
     - [`Kong`](https://github.com/Kong/kong)
     - [`Semantic Router`](https://github.com/vllm-project/semantic-router): vLLM Project
   - Native Agent Kits:
@@ -288,21 +336,29 @@ can perceive, reason, and act.
   - Kubernetes-Native Agent Platforms:
     - [`KAgent`](https://github.com/kagent-dev/kagent): CNCF Sandbox - K8s-native
       agent orchestration
-    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): Agent
-      orchestration in Volcano ecosystem
+    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): session
+      routing and Kubernetes sandbox lifecycle for agents and code interpreters
     - [`Volcano Kthena`](https://github.com/volcano-sh/kthena): Advanced agent
       scheduling in Volcano
     - [`KubeEdge Sedna`](https://github.com/kubeedge/sedna): Edge-cloud
       collaborative AI with federated learning
     - [`Kubernetes SIG Agent Sandbox`](https://github.com/kubernetes-sigs/agent-sandbox):
       Secure sandbox for AI agents
+    - [`K8E`](https://github.com/xiaods/k8e): Self-hosted, single-binary
+      Kubernetes sandbox distribution with warm pools and pluggable gVisor,
+      Kata Containers, or Firecracker isolation
     - [`Agent Substrate`](https://github.com/agent-substrate/substrate):
       Core system and high-density Kubernetes runtime for stateful agent actors with
-      suspend/resume and real-time routing
+      suspend/resume and real-time routing; v1.0.0 and CNCF Sandbox since
+      2026-11. Landscape: [中文](./agent-infra/sandbox-landscape-2026-11-zh.md)
+    - [`Google AX`](https://github.com/google/ax): agent platform on Agent
+      Substrate (`Task`, `Workspace`, `Gateway`, `Model`); v0.3.x preview
     - [`Agent Infra Sandbox`](https://github.com/agent-infra/sandbox): Community
       sandbox infrastructure
-    - [`OpenKruise Agents`](https://github.com/openkruise/agents): Application
-      lifecycle agent operations
+    - [`OpenKruise Agents`](https://github.com/openkruise/agents): Agent Sandbox
+      lifecycle plus an in-cluster data plane (L4/L7 policy, credential
+      injection, warm-pool autoscaling, pause/resume). v0.6.0 briefing:
+      [中文](./agent-infra/sandbox-control-planes-zh.md)
     - [`ArgoCD Agent`](https://github.com/argoproj-labs/argocd-agent): Agent-based
       GitOps deployments
   - Agent Development Frameworks:
@@ -328,6 +384,22 @@ can perceive, reason, and act.
     - [`kube-agentic-networking`](https://github.com/kubernetes-sigs/kube-agentic-networking):
       Agentic networking policies and governance for agents and tools in
       Kubernetes
+    - [`Microsoft Execution Containers`](https://github.com/microsoft/mxc):
+      GA policy sandbox. One JSON policy maps to process, session, WSL, and
+      experimental microVM backends. Briefing:
+      [中文](./agent-infra/sandbox-control-planes-zh.md)
+    - [`Strands Box`](https://github.com/strands-agents/box): local macOS
+      preview. Seatbelt containment plus Dogwood conditional policy
+    - [`Anthropic Sandbox Runtime`](https://github.com/anthropics/sandbox-runtime):
+      OS-level filesystem and network restrictions for arbitrary processes
+      (`srt`: Seatbelt, bubblewrap, or Windows Filtering Platform), without a
+      container or VM
+    - [`Microsoft NVX`](https://github.com/microsoft/nvx): research prototype;
+      cross-platform microVM sandbox on OpenVMM (KVM, MSHV, WHP)
+    - **ACK Agent Sandbox 容器版**: Alibaba Cloud identity, egress policy,
+      baseline scan, and runtime guardrails on top of the OpenKruise Agents
+      data plane. Briefing:
+      [中文](./agent-infra/sandbox-control-planes-zh.md)
     - **Model Context Protocol (MCP)**: Agent-to-agent communication standard
       (CNCF Tech Radar 2025: Adopt)
     - **Agent2Agent (A2A)**: Direct agent communication patterns
@@ -350,7 +422,7 @@ can perceive, reason, and act.
 
 - **Community Initiatives:**
   - [CNCF Agentic System Initiative](https://github.com/cncf/toc/issues/1746)
-  - [WG AI Integration](https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md)
+  - [WG AI Integration charter (archived)](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md)
   - [CNCF Tech Radar 2025](https://radar.cncf.io/) - Agentic AI Platforms section
 
 **See [AI Agent Platforms Guide](./agent-infra/README.md)** for comprehensive
@@ -442,6 +514,8 @@ For GPU fault detection and self-healing, see the
 
 ---
 
+<a name="roadmap"></a>
+
 ## 🗺️ RoadMap
 
 For planned features, upcoming topics, and discussion on what may or may not be
@@ -459,7 +533,8 @@ addressing key challenges including:
 
 ## 🤝 Contributing
 
-We welcome contributions to improve this landscape and path! Whether it's a new project, learning material, or diagram update — please open a PR or issue.
+We welcome contributions to improve this landscape and path! Whether it's a new project,
+learning material, or diagram update — please open a PR or issue.
 
 ## 📚 References
 
@@ -472,13 +547,15 @@ We welcome contributions to improve this landscape and path! Whether it's a new 
 - [Awesome AI Infrastructures](https://github.com/1duo/awesome-ai-infrastructures)
 - [AI Infra Landscape](https://github.com/tensorchord/ai-infra-landscape)
 - [Awesome LLMOps (GitHub)](https://github.com/InftyAI/Awesome-LLMOps)
-- [AI Fundermentals](https://github.com/ForceInjection/AI-fundermentals)
+- [AI Fundamentals](https://github.com/ForceInjection/AI-fundamentals)
 - [CNCF TAG Workloads Foundation](https://github.com/cncf/toc/blob/main/tags/tag-workloads-foundation/README.md)
 - [CNCF TAG Infrastructure](https://github.com/cncf/toc/blob/main/tags/tag-infrastructure/README.md)
 - [CNCF AI Initiative](https://github.com/cncf/toc/issues?q=is%3Aissue%20state%3Aopen%20label%3Akind%2Finitiative)
-- Kubernetes [WG AI Gateway](https://github.com/kubernetes/community/blob/master/wg-ai-gateway/README.md)
-- Kubernetes [WG AI Conformance](https://github.com/kubernetes/community/blob/master/wg-ai-conformance/README.md)
-- Kubernetes [WG AI Integration](https://github.com/kubernetes/community/blob/master/wg-ai-integration/README.md)
+- Kubernetes [WG AI Gateway](https://github.com/kubernetes/community/blob/main/archive/wg-ai-gateway/README.md) (archived)
+- Kubernetes [WG AI Conformance](https://github.com/kubernetes/community/blob/main/archive/wg-ai-conformance/README.md)
+  (archived)
+- Kubernetes [WG AI Integration](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/README.md)
+  (archived)
 - [CNCF Agentic System Initiative](https://github.com/cncf/toc/issues/1746)
 - [CNCF Tech Radar 2025](https://radar.cncf.io/) - Agentic AI Platforms
 
@@ -490,11 +567,19 @@ For AI Agent projects and developments, see [#30](https://github.com/pacoxu/AI-I
 
 Here are some key conferences in the AI Infra space:
 
-- AI_dev: for instance, [AI_dev EU 2025](https://aideveu2025.sched.com/)
-- [PyTorch Conference](https://pytorch.org/pytorchcon/) by PyTorch Foundation
-- KubeCon+CloudNativeCon AI+ML Track, for instance, [KubeCon NA 2025](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule-at-a-glance/) and co-located events [Cloud Native + Kubernetes AI Day](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/co-located-events/cloud-native-kubernetes-ai-day/)
+- Open Source Summit: from 2026 the Linux Foundation runs AI_dev content inside
+  Open Source Summit events instead of a standalone AI_dev summit
+  ([2026 events program](https://www.linuxfoundation.org/press/linux-foundation-reveals-2026-global-events-program-advancing-open-source-ai-and-enabling-community-based-innovation))
+- [PyTorch Conference](https://events.linuxfoundation.org/pytorch-conference/) by PyTorch Foundation
+- KubeCon + CloudNativeCon AI tracks:
+  [KubeCon NA 2026](https://www.cncf.io/announcements/2026/08/10/cncf-reveals-kubecon-cloudnativecon-north-america-2026-schedule-adds-new-ai-inference-agentic-track/)
+  (Salt Lake City, 2026-11-09 to 11-12) added an AI Inference + Agentic track;
+  [KubeCon EU 2027](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/)
+  (Barcelona, 2027-03-15 to 03-18) hosts the co-located
+  [Cloud Native AI + Inference Day](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/co-located-events/cloud-native-ai-inference-day-europe/)
 - AICon in China by QCon.
-- GOSIM(Global Open-Source Innovation Meetup): for instance, [GOSIM Hangzhou 2025](https://hangzhou2025.gosim.org/)
+- [GOSIM](https://gosim.org/) (Global Open-Source Innovation Meetup): for
+  instance, [GOSIM Paris 2026](https://paris2026.gosim.org/) (2026-05-05 to 05-06)
 
 ## 📜 License
 

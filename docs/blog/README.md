@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-08-28
+last_updated: 2026-12-14
 tags: blog, kubernetes, ai-infrastructure
 ---
 
@@ -12,22 +12,133 @@ Older posts have been archived to [docs/archive-blog](../archive-blog/README.md)
 This directory contains blog posts and articles about AI infrastructure,
 Kubernetes scheduling, and related topics.
 
-## 2026-08-27: 在 Kubernetes 上构建 AI Factory：从 GPU 集群走向多租户 AI 云
+## 2026-12-08: KCD Hangzhou 2026 AI Infra 速览：27 个议题里的六个信号
 
-- [在 Kubernetes 上构建 AI Factory：从 GPU 集群走向多租户 AI 云 (Chinese)](./2026-08-27/2026-08-27-building-an-ai-factory-on-kubernetes_zh.md)
+- [KCD Hangzhou 2026 AI Infra 速览：27 个议题里的六个信号 (Chinese)](./2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
 
-An architecture-focused Chinese synthesis of the CNCF article, plus a
-repository coverage audit:
+Digest of the 27 public decks from KCD Hangzhou 2026 (2026-11-28) with
+per-talk one-liners and links to three track notes:
 
-- Reframes an AI factory around GPU density, tenant isolation, and chargeback
-  rather than model serving alone
-- Maps the stack from bare-metal validation through tenant clusters,
-  scheduling, Slurm, networking, security, remediation, and FinOps
-- Separates control-plane isolation from data-plane and hardware boundaries
-- Identifies 16 projects or products that had no repository mention before
-  this update, plus five that only appeared in peripheral or archived content
-- Applies a relevance-tiered inclusion policy: core AI infrastructure projects
-  enter the learning path while adjacent platform dependencies stay concise
+- **Serving**: [image/weight/GPU-state cold start](../inference/kcd-hangzhou-2026-serving-zh.md),
+  AIBrix `ModelClaim`, vLLM GLM-5.3, llm-d on MUSA, GPU checkpoint/restore.
+- **Observability**: [agent trajectories, OTel GenAI, "real vs fake TTFT"](../observability/kcd-hangzhou-2026-observability-zh.md),
+  Knsight, Aitra.
+- **Agent Infra**: [sandbox suspend/resume, data, egress, isolation, memory sharing](../../agent-infra/kcd-hangzhou-2026-agent-infra-zh.md).
+- **Keynotes**: CNCF update, 招商银行 Agentic RL → Agent Infra, 千问 online/offline
+  GPU co-location, and the agent-sandbox 1.0 → Dynamic Containers talk.
+
+## 2026-11-26: Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境
+
+- [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境 (Chinese)](./2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+
+Synthesizes the user-provided Kubernetes v1.38 article and KCD Hangzhou 2026
+presentation with upstream references:
+
+- **Execution envelope**: compares Pod-per-sandbox, Actor/Worker, microVM, and
+  Wasm models.
+- **Kubernetes APIs**: covers Dynamic Containers (KEP-5972), Dynamic
+  Node-Local Volumes (KEP-6395), and Pod-level resource resize (KEP-5419).
+- **Guardrails and operations**: explains explicit authorization, fail-closed
+  admission, credential boundaries, dormant-agent upgrades, and control-plane
+  churn measurement.
+- **Volcano AgentCube**: positions its session routing, workload APIs, and
+  warm-pool claims alongside Agent Sandbox and isolation runtimes.
+
+## 2026-09-30: Agent 沙盒十个月：从 agent-sandbox 1.0 到 Dynamic Containers
+
+- [Agent 沙盒十个月：从 agent-sandbox 1.0 到 Dynamic Containers (Chinese)](./2026-09-30/2026-09-30-agent-sandbox-k8s-ecosystem-update_zh.md)
+
+Follow-up to the 2025-11-28 agent-sandbox article, rewritten around four beats:
+
+1. **agent-sandbox 1.0** as the lifecycle-API milestone (`v1beta1`, no conversion webhooks)
+2. **GKE stack**: Agent Substrate + google/ax + gVisor/microVM, with overseas counterparts
+   (NVIDIA OpenShell, Azure Container Apps Sandboxes)
+3. **China scene**: Kata + Agent Sandbox at KubeCon/OpenInfra, plus 火山 VCI / 腾讯 CubeSandbox / 阿里 OpenSandbox
+4. **KEP-5972 Dynamic Containers**: merged, **1.38 alpha** — breaks static main-container assumptions
+   and invites co-evolution with sandbox projects
+
+2026-10-21 addendum in the post: OpenKruise Agents v0.6.0 is the missing data-plane row. Notes live in [Agent 沙箱控制面](../../agent-infra/sandbox-control-planes-zh.md).
+
+## 2026-09-28: LWS v0.11.0 与 KEP-666 Gang Scheduling
+
+- [LWS v0.11.0：KEP-666 原生 Gang Scheduling 落地 (Chinese)](./2026-09-28/2026-09-28-lws-v0.11.0-kep-666-gang-scheduling_zh.md)
+
+A short Chinese release note focused on LWS `v0.11.0` and KEP-666 Phase 1, with a 2026-10-09 addendum on the planned `v1.0.0`:
+
+- **Why**: all-or-nothing admission for leader-worker replicas on Kubernetes 1.37 WAS
+- **What shipped**: alpha `spec.scheduling`, default-off `WorkloadAwareScheduling`, flat Workload + PodGroups
+- **Default shape**: `spec.scheduling: {}` → one PodGroup per replica with `minCount = size`
+- **PRs**: KEP [#979](https://github.com/kubernetes-sigs/lws/pull/979),
+  Phase 1 [#982](https://github.com/kubernetes-sigs/lws/pull/982),
+  Hash [#1072](https://github.com/kubernetes-sigs/lws/pull/1072)
+- **v1.0.0**: released on 2026-10-16 ([release](https://github.com/kubernetes-sigs/lws/releases/tag/v1.0.0));
+  the post's 2026-10-09 addendum predates it. Per that addendum this is not a new CRD group, KEP-666 stays Alpha,
+  and pre-slices DisaggregatedSets must finish one rollout on v0.10/v0.11 before the upgrade.
+
+## 2026-09-17: KEP-5972 Dynamic Containers（合并前快照）
+
+- [KEP-5972 Dynamic Containers：把十年不变的 Pod 容器列表改成动态执行信封 (Chinese)](./2026-09-17/2026-09-17-kep-5972-dynamic-containers_zh.md)
+
+A Chinese KEP briefing drafted against the then-open upstream proposal; the API
+details are a snapshot of `d53aad1c`.
+[kubernetes/enhancements#6169](https://github.com/kubernetes/enhancements/pull/6169)
+merged on 2026-09-25 (UTC) and the KEP now targets v1.38 alpha; the
+[2026-09-30 follow-up](./2026-09-30/2026-09-30-agent-sandbox-k8s-ecosystem-update_zh.md)
+covers the post-merge state:
+
+- **What it does**: lets running Pods add and remove main containers through
+  `pods/dynamic`, turning the Pod into a resource envelope instead of a static
+  container list.
+- **The break**: `.spec.containers` is no longer an immutable CREATE-time set;
+  Kubernetes keeps L1 placement while Ray, Slurm, or agent runtimes do L2
+  container churn inside the envelope.
+- **Safety pivot**: mutability is not a default Pod UPDATE; it is an explicit
+  subresource with fail-closed admission and no grant in the default `edit`
+  role.
+- **1.37 freeze anecdote**: the fight started on the SIG Architecture list
+  (June 12-13), not on the PR hold. Dawn first argued for an off-by-default
+  Alpha, then recused from the exception sign-off; the target moved toward 1.38.
+
+## 2026-09-16: Agent Substrate 为 GKE 带来高密度、可扩展的可信基础设施
+
+- [Agent Substrate 为 GKE 带来高密度、可扩展的可信基础设施 (Chinese)](./2026-09-16/2026-09-16-agent-substrate-available-on-gke_zh.md)
+
+A Chinese translation of Google Cloud's announcement that Agent Substrate is
+available on GKE, with original product and documentation links restored:
+
+- **Agent-native runtime**: open-source, secure-by-default execution layer for
+  millions of sandboxes, targeting 10x density versus standard containers.
+- **Suspend/resume economics**: sub-500ms resume at 500+ activations per
+  second, packing 1,000+ dormant agents per host by snapshotting idle state.
+- **Kernel and network isolation**: Cloud Hypervisor microVMs or gVisor, plus
+  an integrated gateway for egress/ingress control.
+- **GKE optimization**: custom ComputeClasses, Google Axion, and optional
+  Filestore agent volumes for millisecond NFS attach/detach with RWX locking.
+- **Availability**: open source for any Kubernetes cluster; GKE customers can
+  use it for non-production now, with production GA on an allowlist.
+
+## 2026-09-10: 从 DRA 到集群升级：AI Infra 交流中的七个工程问题
+
+- [从 DRA 到集群升级：AI Infra 交流中的七个工程问题 (Chinese)](./2026-09-10/2026-09-10-workshop-kubecon-ai-infra-takeaways_zh.md)
+
+A sanitized, team-oriented synthesis of Workshop and KubeCon discussions:
+
+- Separates durable engineering takeaways from unverified roadmap or vendor
+  statements
+- Frames DRA adoption around version compatibility, Device Plugin migration,
+  and the scheduler/Kubelet/driver responsibility boundary
+- Maps two-level scheduling across queue admission, workload-level placement,
+  DRA allocation, and node-local device preparation
+- Turns GPU sandbox and cold-start observations into measurable benchmark
+  stages
+- Connects immutable-node upgrades, strict maintenance windows, List/Watch
+  bursts, etcd pressure, DRANET, and CEL guardrails to concrete follow-up work
+
+## 2026-08-27: 在 Kubernetes 上构建 AI Factory
+
+- [从 GPU 集群走向多租户 AI 云 (Chinese)](./2026-08-27/2026-08-27-building-an-ai-factory-on-kubernetes_zh.md)
+
+Maps tenant control planes, GPU scheduling, network isolation and chargeback to the repository's learning paths.
 
 ## 2026-06-15: KEP-766 DisaggregatedSet 深入解读：为何对 AI 工作负载重要
 

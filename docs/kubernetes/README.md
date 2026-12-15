@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-08-28
+last_updated: 2026-12-14
 tags: kubernetes, ai-infrastructure, scheduling, resource-management, topology-aware-scheduling
 canonical_path: docs/kubernetes/README.md
 ---
@@ -11,6 +11,16 @@ canonical_path: docs/kubernetes/README.md
 Comprehensive guides for running AI workloads on Kubernetes, covering
 container lifecycle, scheduling optimization, resource management, and
 workload isolation.
+
+## AI/ML SIGs and Working Groups
+
+This 10 December 2026 snapshot shows which Special Interest Groups (SIGs)
+and Working Groups (WGs) support AI/ML workloads, and where the work of
+four archived WGs continues.
+
+![Kubernetes AI/ML SIGs, active WGs, and archived WG successors](../../diagrams/kubernetes-ai-ml-sigs-wgs.png)
+
+[Editable SVG](../../diagrams/kubernetes-ai-ml-sigs-wgs.svg)
 
 ## Learning Path
 
@@ -27,6 +37,9 @@ workload isolation.
 - **[Pod Startup Speed Optimization](./pod-startup-speed.md)**: Strategies
   for accelerating pod startup including image optimization, scheduling
   improvements, and GPU workload considerations
+- **[GPU Pod Cold Start](./gpu-pod-cold-start.md)**: Strategies to minimize
+  cold-start latency for GPU Pods, with an editable startup critical-path
+  diagram
 
 ### Advanced Topics
 
@@ -50,6 +63,15 @@ workload isolation.
 - **[DRA Driver Feature Matrix](./dra-driver-feature-matrix.md)**: Public DRA
   implementation ecosystem mapped to explicit Beta / GA feature signals,
   active WIP, and current public gaps
+- **[DRA Performance Testing](./dra-performance-testing.md)**: Testing
+  strategies, metrics, and infrastructure used to validate DRA performance and
+  scalability
+- **[DRA + Kueue KWOK-only PoC](./dra-kueue-kwok-poc.md)**: Reproducible
+  Kubernetes 1.36 control-plane baseline for DRA allocation, Kueue admission,
+  borrowing, reclaim, failure recovery, and scale
+- **[DRA + Kueue KWOK-only Results](./dra-kueue-kwok-results.md)**: Three-round
+  acceptance contract, result status, failure attribution, and MultiKueue
+  consumer boundary
 - **[NVIDIA GPU Operator](./nvidia-gpu-operator.md)**: Automated GPU driver
   installation, device plugin deployment, DRA driver integration, and GPU
   monitoring with DCGM
@@ -65,6 +87,12 @@ workload isolation.
   remediation strategies
 - **[Node Resource Interface (NRI)](./nri.md)**: Fine-grained container
   resource management at the runtime level
+- **[Kubernetes v1.37 DRA and WAS Release Notes](./sig-release/v1.37/release.md)**:
+  AI-infrastructure-focused review of DRA migration and device management,
+  Workload-Aware Scheduling Beta, feature gates, and upgrade risks
+- **[Kubernetes v1.36 Release Article (Chinese)](./sig-release/v1.36/release.md)**:
+  Release-day walkthrough of v1.36 themes, DRA updates, and Workload-Aware
+  Scheduling progress
 - **[Kubernetes v1.36 AI Infra Highlights](./v1.36-ai-infra-highlights.md)**:
   Curated v1.36 release signals focused on AI infrastructure relevance,
   upgrade risks, and recommended actions
@@ -72,20 +100,19 @@ workload isolation.
 #### Workload Isolation
 
 - **[Isolation Guide](./isolation.md)**: Comprehensive coverage of workload
-  isolation techniques including tenant clusters (vCluster), cgroups,
-  security contexts, user namespaces, VM-based isolation (Kata Containers,
-  gVisor), and checkpoint/restore for AI workloads
+  isolation techniques including tenant clusters (vCluster), cgroups, security contexts, user namespaces,
+  VM-based isolation (Kata Containers, gVisor), and checkpoint/restore for
+  AI workloads
+- **[Kubernetes v1.38 Agent Execution Environment (Chinese)](../blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)**:
+  Dynamic Containers, node-local volumes, Pod-level resources, authorization
+  guardrails, control-plane scaling, and Volcano AgentCube
 
 #### GPU Networking and Data Path
 
-- [`Multus CNI`](https://github.com/k8snetworkplumbingwg/multus-cni) is a
-  high-relevance AI infrastructure component when training or disaggregated
-  inference pods need both a normal Kubernetes service network and a separate
-  SR-IOV / RDMA data-plane interface.
-- Keep the roles separate: the primary CNI handles cluster connectivity and
-  NetworkPolicy; Multus attaches additional interfaces; SR-IOV, RDMA, RoCE or
-  InfiniBand provide the fast path. Multus alone neither configures RDMA nor
-  creates a tenant security boundary.
+Use [Multus CNI](https://github.com/k8snetworkplumbingwg/multus-cni) when training or disaggregated
+inference Pods need both a service network and an SR-IOV or RDMA interface. The primary CNI provides
+cluster connectivity; Multus attaches the additional interface. It does not configure RDMA or isolate
+tenant traffic on that interface.
 
 #### Scalability and Large-Scale Clusters
 
@@ -138,6 +165,8 @@ integration checklist:
 6. Understand [Pod Lifecycle](./pod-lifecycle.md) for debugging
 7. Use [Swap Memory Management](./swap-memory-management.md) when tuning
    kubelet behavior under memory pressure
+8. Review [Kubernetes v1.37 DRA and WAS Release Notes](./sig-release/v1.37/release.md)
+   before testing native PodGroup scheduling or DRA-backed extended resources
 
 ### For Platform Engineers
 

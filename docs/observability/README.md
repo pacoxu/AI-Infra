@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-08-28
+last_updated: 2026-12-14
 tags: observability, monitoring, metrics, gpu, llm, inference
 canonical_path: docs/observability/README.md
 ---
@@ -22,6 +22,12 @@ AI workload observability spans multiple layers:
 3. **Scheduler Layer**: Queue depth, scheduling latency, resource allocation
 4. **Application Layer**: LLM request traces, prompt performance, model quality
 5. **FinOps Layer**: Per-tenant GPU allocation, usage, pricing, and chargeback
+
+For agent-to-tool-to-sandbox trace correlation, event fields, queries, and
+dashboard recommendations, see [Agent, Tool, and Sandbox
+Observability](agent-otel-genai.md). For the KCD Hangzhou 2026 talks on
+agent trajectories, OTel GenAI SemConv, PD-path TTFT diagnosis, and J/token,
+see the [track notes](kcd-hangzhou-2026-observability-zh.md).
 
 ## Infrastructure-Side Observability
 
@@ -408,9 +414,9 @@ instruction following, factuality, safety, and multilingual capabilities.
 | [AlpacaEval](https://github.com/tatsu-lab/alpaca_eval) | Automated pairwise evaluation for instruction following and dialogue quality |
 | [lighteval](https://github.com/huggingface/lighteval) | Lightweight evaluation framework from Hugging Face, easy to integrate in CI |
 | [EvalPlus](https://github.com/evalplus/evalplus) | Enhanced HumanEval code evaluation with stricter test cases |
-| [SWE-bench](https://github.com/princeton-nlp/SWE-bench) | Real software engineering task benchmark for evaluating code agents |
+| [SWE-bench](https://github.com/SWE-bench/SWE-bench) | Real software engineering task benchmark for evaluating code agents |
 | [FastChat / MT-Bench](https://github.com/lm-sys/FastChat) | Multi-turn dialogue evaluation scripts and benchmarks |
-| [Ragas](https://github.com/explodinggradients/ragas) / [DeepEval](https://github.com/confident-ai/deepeval) | RAG pipeline and application-chain quality evaluation |
+| [Ragas](https://github.com/vibrantlabsai/ragas) / [DeepEval](https://github.com/confident-ai/deepeval) | RAG pipeline and application-chain quality evaluation |
 
 ### Key Benchmark Datasets
 

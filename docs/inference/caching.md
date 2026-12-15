@@ -1,8 +1,8 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-10-29
-tags: inference, caching, kv-cache, prefix-caching, llm-optimization
+last_updated: 2026-12-12
+tags: inference, caching, kv-cache, prefix-caching, kvcr, llm-optimization
 canonical_path: docs/inference/caching.md
 ---
 
@@ -199,6 +199,8 @@ hardware capabilities to overcome network bottlenecks:
   with low latency
 - **Lingqiao SuperNode Shared Memory**: Hardware-accelerated shared memory
   across nodes
+- **Rack-scale SuperNodes**: NVLink / Mesh domains such as Vera Rubin NVL72
+  and Shanghai Cube. See [SuperNode architectures](../hardware/supernode.md)
 
 These hardware advancements are highly compatible with distributed KV cache
 management requirements, providing:
@@ -266,7 +268,27 @@ management within the Dynamo ecosystem.
 - Efficient memory utilization
 
 For architecture details, see the
-[KVBM Architecture Documentation](https://github.com/ai-dynamo/dynamo/blob/main/docs/architecture/kvbm_architecture.md).
+[KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md).
+
+### KV Cache Runner (KVCR)
+
+[`KV Cache Runner (KVCR)`](https://github.com/ai-dynamo/kvcr) treats KV cache as
+a distributed resource spanning memory and storage tiers. A KV-aware router
+maintains the global cache inventory and sends source hints, while each KVCR
+instance manages local residency, policy, and data movement.
+
+**Key Features:**
+
+- Router-guided cache reuse, load balancing, and prefetching
+- Pluggable admission, eviction, placement, and staging policies
+- Cross-tier and peer-to-peer movement through NIXL
+- Optional `KVCR-Guard` for preserving KVCR-owned host memory across engine
+  failures
+- Framework- and router-agnostic integration model
+
+KVCR is under active development and is not yet recommended for production
+use. Treat it as an emerging design alongside Dynamo KVBM, not as a proven
+drop-in replacement.
 
 ### Host Memory Caching
 
@@ -393,7 +415,9 @@ Higher bandwidth interconnects enable:
 ### Lingqiao SuperNode Shared Memory
 
 Lingqiao SuperNode technology provides hardware-accelerated shared memory
-across physically distributed nodes, creating a unified memory space.
+across physically distributed nodes, creating a unified memory space. Rack-scale
+systems such as Vera Rubin NVL72 and Shanghai Cube are covered separately in
+[SuperNode architectures](../hardware/supernode.md).
 
 **Key Features:**
 
@@ -421,7 +445,7 @@ LMCache, and Mooncake.
 
 <!-- markdownlint-disable MD013 -->
 | Feature | NIXL | LMCache | Mooncake |
-|---------|------|---------|----------|
+| --------- | ------ | --------- | ---------- |
 | **Project Type** | Shared prefix caching | Independent prefix caching | Distributed KV cache service |
 | **Primary Use Case** | Cross-request prefix sharing | Long-context TTFT reduction | Distributed storage management |
 | **Caching Scope** | Shared across requests/users | Per-session/service | Cluster-wide distributed |
@@ -451,20 +475,34 @@ LMCache, and Mooncake.
 
 ## Project Implementations
 
-### SGlang Storage Options
+### SGLang Storage Options
 
-[`SGlang`](https://github.com/sgl-project/sglang) provides multiple storage
-backends for KV cache management:
+[`SGLang`](https://github.com/sgl-project/sglang) HiCache can use external storage
+backends for KV cache. The v1.0.0 storage directory includes:
 
-- **hf3fs deepseek HF3FS**: HuggingFace-based distributed file system
+- **hf3fs**: DeepSeek 3FS storage
 - **mooncake_store**: Mooncake integration for L3 KV Cache distributed storage
   - Enables cross-node KV cache sharing
   - Supports persistent storage across service restarts
   - Optimized for large-scale inference deployments
 - **nixl**: Integration with NIXL for shared prefix caching
+- **lmcache**, **aibrix_kvcache** and **flexkv**: adapters for other KV cache projects
+- **file**, **fast_file**, **mmap**, **shm** and **seaweedfs**: file, memory-map, shared-memory and
+  SeaweedFS backends
+- **eic**, **npu_memcache**, **simm**, **tensorcast_store** and **umbp**: additional platform or
+  vendor backends
 
 Storage implementations can be found in the
-[SGlang memory cache storage directory](https://github.com/sgl-project/sglang/tree/9b5f0f64f52033f5965d5b593df5df45c9be8c24/python/sglang/srt/mem_cache/storage).
+[SGLang v1.0.0 storage directory](https://github.com/sgl-project/sglang/tree/v1.0.0/python/sglang/srt/mem_cache/storage).
+In 1.0, HiCache storage-backend controls are admin routes. Start the server with `--admin-api-key`
+if automation changes storage settings at runtime; credentials are redacted from server info and logs.
+
+### vLLM KV Offloading
+
+[vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) adds GPUDirect Storage
+filesystem offloading, an RDMA-capable object tier and background CPU-tier initialization.
+It also adds `access_mode` (`read`, `write` or `readwrite`) and CPU chunk eviction metrics.
+These are release-note capabilities, not measured cache hit or latency results in this repository.
 
 ### llm-d Routing Sidecar
 
@@ -485,8 +523,10 @@ Implementation details can be found in the
 - [NIXL GitHub Repository](https://github.com/ai-dynamo/nixl)
 - [LMCache GitHub Repository](https://github.com/LMCache/lmcache)
 - [Mooncake GitHub Repository](https://github.com/kvcache-ai/Mooncake)
-- [Dynamo KVBM Architecture](https://github.com/ai-dynamo/dynamo/blob/main/docs/architecture/kvbm_architecture.md)
-- [SGlang Memory Cache Storage](https://github.com/sgl-project/sglang/tree/9b5f0f64f52033f5965d5b593df5df45c9be8c24/python/sglang/srt/mem_cache/storage)
+- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md)
+- [KVCR GitHub Repository](https://github.com/ai-dynamo/kvcr)
+- [KVCR Design Overview](https://github.com/ai-dynamo/kvcr/blob/main/docs/design_overview.md)
+- [SGLang v1.0.0 Memory Cache Storage](https://github.com/sgl-project/sglang/tree/v1.0.0/python/sglang/srt/mem_cache/storage)
 - [llm-d Routing Sidecar](https://github.com/llm-d/llm-d-routing-sidecar)
 - [Red Hat DCN Documentation](https://docs.redhat.com/en/documentation/red_hat_openstack_platform/17.1/html/deploying_a_distributed_compute_node_dcn_architecture/understanding_dcn)
 - [InfiniBand Trade Association](https://www.infinibandta.org/)

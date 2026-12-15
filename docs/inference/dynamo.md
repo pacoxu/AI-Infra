@@ -1,8 +1,8 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-07-16
-tags: inference, dynamo, architecture, kv-cache, routing, grove, nixl, modelexpress, model-streamer, ai-dynamo
+last_updated: 2026-10-15
+tags: inference, dynamo, architecture, kv-cache, routing, grove, nixl, kvcr, modelexpress, model-streamer, ai-dynamo, snapshot, checkpoint-restore
 canonical_path: docs/inference/dynamo.md
 ---
 
@@ -179,7 +179,7 @@ flowchart TB
 ## End-To-End Request Flow
 
 The official
-[dynamo-flow.md](https://github.com/ai-dynamo/dynamo/blob/main/docs/design-docs/dynamo-flow.md)
+[Dynamo flow diagram](https://github.com/ai-dynamo/dynamo/blob/main/docs/fern/assets/img/dynamo-flow.png)
 adds the dynamic view that the panorama alone does not show: how a single
 disaggregated request moves through the system.
 
@@ -248,13 +248,16 @@ flowchart LR
 | State plane | KV lifecycle, reuse, and transfer | KVBM, KV events, NIXL, sticky-session metadata |
 | Control plane | Profiling, planning, deployment, and scaling | Profiler, AIConfigurator, Planner, Operator, Grove |
 | Platform services | Transport, discovery, observability | TCP/NATS request plane, Kubernetes or etcd discovery, NATS/ZMQ event plane |
-| Storage tiers | Memory hierarchy for KV and weights | HBM, host DRAM, local SSD, object or file storage |
+| Model and storage sources | Model registry plus memory hierarchy for KV and weights | MatrixHub, HBM, host DRAM, local SSD, object or file storage |
 | Hardware | Physical execution substrate | GPU nodes, NVLink, RDMA fabrics, heterogeneous accelerators |
 
-## Model Loading Plane: Model Streamer And ModelExpress
+## Model Loading Plane: MatrixHub, Model Streamer, And ModelExpress
 
-Dynamo's model-loading path has two complementary acceleration points:
+Dynamo's model-loading path has three complementary layers:
 
+- **MatrixHub** provides a self-hosted, Hugging Face-compatible model registry.
+  Dynamo workers can point `HF_ENDPOINT` at an in-cluster MatrixHub service and
+  download a pre-cached model without contacting public Hugging Face directly.
 - **Run:ai Model Streamer** concurrently reads SafeTensors from local files,
   S3, GCS, or Azure Blob and streams tensors through a bounded CPU buffer
   toward GPU memory. In vLLM this is exposed through the
@@ -266,21 +269,59 @@ Dynamo's model-loading path has two complementary acceleration points:
 The combined path is therefore:
 
 ```text
-object storage -> Model Streamer -> first/source worker
-               -> ModelExpress + NIXL/RDMA -> later workers
+Hugging Face / private model -> MatrixHub -> HF-compatible download -> first worker
+object / file storage ---------------------> Model Streamer ---------> GPU memory
+source worker -----------------------------> ModelExpress + NIXL ---> later workers
 ```
 
-ModelExpress is not a model registry or a KV-cache manager, and Model Streamer
-does not remove engine initialization, JIT compilation, CUDA Graph capture, or
-warm-up from the cold-start critical path. See
+MatrixHub owns the governed model source and download path; it is not a KV-cache
+manager or a replacement for runtime loading. ModelExpress is not a model
+registry, and Model Streamer does not remove engine initialization, JIT
+compilation, CUDA Graph capture, or warm-up from the cold-start critical path.
+See the official
+[MatrixHub model-loading guide](https://docs.nvidia.com/dynamo/dev/kubernetes/model-deployment/model-loading/matrix-hub)
+for the `HF_ENDPOINT` deployment pattern, and see
 [Cache Offload 深入：Run:ai Model Streamer、Dynamo ModelExpress 与大模型加载加速](../blog/2026-05-18/2026-05-18-model-streamer-modelexpress-model-loading-zh.md)
 for the vLLM/Dynamo configuration, comparison matrix, and production
 guardrails.
 
+## Dynamo Snapshot: Fast Worker Startup
+
+Weight streaming shortens *load*; **Dynamo Snapshot** shortens *everything after
+load* on scale-out by checkpointing an initialized GPU worker and restoring
+later pods with CRIU + [`cuda-checkpoint`](https://github.com/NVIDIA/cuda-checkpoint).
+
+| Path | What it accelerates | Typical effect |
+| --- | --- | --- |
+| Model Streamer / ModelExpress | Weight download and HBM fill | Faster first/peer load; engine init remains |
+| **Snapshot** | Full warm start from process checkpoint | ~10 s restore vs ~1 min cold (order of magnitude) |
+
+**Flow:**
+
+1. Start a worker once → capture initialized state (`DynamoCheckpoint` or
+   DGD-managed automatic checkpoint)
+2. Store the artifact on a namespace-local snapshot PVC
+3. Later `DynamoGraphDeployment` workers restore via
+   `checkpoint.enabled: true` and optional `checkpointRef`
+
+**Operational notes:**
+
+- Requires privileged `snapshot-agent`, placeholder runtime image, and recent
+  NVIDIA drivers (docs cite 580.xx+)
+- Prefer ReadWriteMany storage for cross-node restore
+- Preview limits: mainly single-GPU vLLM/SGLang LLM workers; not a substitute
+  for application-level sleep/wake (see llm-d FMA)
+
+Full comparison with llm-d Fast Model Actuation, YAML sketches, and
+constraints:
+[Dynamo Snapshot (Checkpoint / Restore)](./model-lifecycle.md#dynamo-snapshot-checkpoint--restore).
+Upstream:
+[docs/kubernetes/snapshot.md](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md).
+
 ## KVBM: The Center Of Dynamo's State Plane
 
 The official
-[KVBM design doc](https://github.com/ai-dynamo/dynamo/blob/main/docs/design-docs/kvbm-design.md)
+[KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md)
 makes it clear that KVBM is not just a cache container. It is the state-plane
 orchestration layer that tracks block lifecycle, memory tier placement, and
 cross-node movement.
@@ -324,10 +365,31 @@ KV visibility and transfer portable:
 That is the architectural reason NIXL sits next to KVBM in the panorama rather
 than under the engine layer.
 
+## KVCR: An Emerging Router-Hinted KV Runtime
+
+[`KV Cache Runner (KVCR)`](https://github.com/ai-dynamo/kvcr) explores a newer
+cache-management boundary. The KV-aware router retains the global cache
+inventory and routing view, while each KVCR instance manages its local DRAM,
+SSD, and configured object-storage residency.
+
+KVCR uses router hints to find reusable cache data, applies pluggable admission,
+eviction, placement, and staging policies, and delegates local or peer-to-peer
+movement to NIXL. The optional `KVCR-Guard` process can preserve KVCR-owned DRAM
+after an engine failure and make the committed cache available during restart.
+
+KVCR is designed to be framework- and router-agnostic. Its published integration
+work includes TensorRT-LLM, vLLM, SGLang, Dynamo KV Router, `sgl-router`, and
+`llm-d` routing paths. The repository is still under active development, may
+introduce breaking changes, and is not yet recommended for production use.
+
+KVBM and KVCR therefore belong to the same broad state-plane discussion, but
+should currently be evaluated as distinct, evolving components rather than
+assuming that one is a drop-in replacement for the other.
+
 ## Discovery Plane: How Components Find Workers
 
 The official
-[discovery-plane.svg](https://github.com/ai-dynamo/dynamo/blob/main/docs/assets/img/discovery-plane.svg)
+[discovery-plane.svg](https://github.com/ai-dynamo/dynamo/blob/main/docs/fern/assets/img/discovery-plane.svg)
 shows a simple but important split:
 
 - **components** such as `Frontend`, `Router`, and `Planner` need to
@@ -424,11 +486,17 @@ broader inference and post-training platform.
   [AIConfigurator](https://github.com/ai-dynamo/aiconfigurator) explores
   deployment candidates offline, while Planner and Global Planner apply
   scaling decisions online.
-- **Model startup and memory**:
+- **Model distribution, startup, and memory**:
+  [MatrixHub](https://github.com/matrixhub-ai/matrixhub) supplies an
+  HF-compatible private model source,
   [ModelExpress](https://github.com/ai-dynamo/modelexpress) reduces model
-  startup latency, and
+  startup latency inside the cluster, and
   [FlexTensor](https://github.com/ai-dynamo/flextensor) extends model fit by
   streaming tensors between host and GPU memory.
+- **KV cache runtime**:
+  [KVCR](https://github.com/ai-dynamo/kvcr) combines router-provided cache hints,
+  pluggable cache policies, resilient host-memory ownership, and NIXL-backed
+  tier or peer transfers.
 - **Non-LLM coverage**:
   [AITune](https://github.com/ai-dynamo/aitune) expands Dynamo toward generic
   PyTorch inference, especially for bespoke non-LLM models.
@@ -438,7 +506,8 @@ broader inference and post-training platform.
 - Dynamo is a **system layer** for distributed inference, not a standalone
   replacement for model engines.
 - Its most distinctive capabilities sit in the **request plane**, the
-  **state plane** around KVBM and NIXL, and the **control plane** around
+  **state plane** around KVBM, emerging KVCR work, and NIXL, and the
+  **control plane** around
   Planner, Operator, and Grove.
 - The surrounding `ai-dynamo` projects extend Dynamo in three directions:
   **planning**, **Kubernetes orchestration**, and **memory / weight movement**.
@@ -446,8 +515,15 @@ broader inference and post-training platform.
 ## References
 
 - [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo)
-- [Dynamo KVBM Design](https://github.com/ai-dynamo/dynamo/blob/main/docs/design-docs/kvbm-design.md)
-- [Dynamo Discovery Plane SVG](https://github.com/ai-dynamo/dynamo/blob/main/docs/assets/img/discovery-plane.svg)
+- [Dynamo Snapshot (Kubernetes)](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/snapshot.md)
+- [NVIDIA Dynamo Snapshot blog](https://developer.nvidia.com/blog/nvidia-dynamo-snapshot-fast-startup-for-inference-workloads-on-kubernetes/)
+- [Model Lifecycle — Dynamo Snapshot](./model-lifecycle.md#dynamo-snapshot-checkpoint--restore)
+- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md)
+- [ai-dynamo/kvcr](https://github.com/ai-dynamo/kvcr)
+- [KVCR Design Overview](https://github.com/ai-dynamo/kvcr/blob/main/docs/design_overview.md)
+- [matrixhub-ai/matrixhub](https://github.com/matrixhub-ai/matrixhub)
+- [Dynamo: Load Models from MatrixHub](https://docs.nvidia.com/dynamo/dev/kubernetes/model-deployment/model-loading/matrix-hub)
+- [Dynamo Discovery Plane SVG](https://github.com/ai-dynamo/dynamo/blob/main/docs/fern/assets/img/discovery-plane.svg)
 - [Dynamo Issue #5506: H1 '26 roadmap](https://github.com/ai-dynamo/dynamo/issues/5506)
 - [Dynamo Issue #9208: Toward Dynamo 2.0](https://github.com/ai-dynamo/dynamo/issues/9208)
 - [ai-dynamo/grove](https://github.com/ai-dynamo/grove)

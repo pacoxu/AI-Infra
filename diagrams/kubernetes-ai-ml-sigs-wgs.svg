@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1569" height="872" viewBox="0 0 1569 872"
+     role="img" aria-labelledby="title description">
+  <title id="title">AI/ML SIGs and WGs in Kubernetes</title>
+  <desc id="description">Snapshot on 10 December 2026. Seven Special Interest Groups sponsor
+    AI/ML work. The active Working Groups for Batch, Workload-aware Scheduling, and Device
+    Management are shown alongside adjacent groups. The bottom row traces the work of four
+    archived groups to the SIG subprojects that continue it.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: #182237; }
+      .title { font-size: 40px; font-weight: 850; letter-spacing: -.3px; fill: #14204a; }
+      .subtitle { font-size: 14.5px; fill: #47546c; }
+      .sig { fill: #f4eefc; stroke: #cdb9ea; }
+      .active { fill: #e9f1fc; stroke: #afceee; }
+      .adjacent { fill: white; stroke: #c4d9f0; }
+      .archived { fill: white; stroke: #d7dce3; }
+      .sig-name, .name { font-size: 16px; font-weight: 700; fill: #14204a; }
+      .sig-name { fill: #2e1b5b; }
+      .wg-name { font-size: 17px; font-weight: 750; fill: #14204a; }
+      .archived-name { font-size: 16px; font-weight: 700; fill: #202936; }
+      .wg-body { font-size: 13px; }
+      .detail { fill: #47546c; }
+      .active ~ .detail { font-size: 11.5px; }
+      .small { font-size: 11px; }
+      .section { font-size: 10px; font-weight: 700; letter-spacing: .6px; fill: #234e91; }
+      .badge text { font-size: 9px; font-weight: 750; fill: white; text-anchor: middle; }
+      .new { fill: #2152cc; }
+      .closed { fill: #c72530; }
+      .icon { fill: none; stroke: white; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .icon-bg { fill: #6d28d9; }
+      .arrow { fill: none; stroke: #607087; stroke-width: 1.25; marker-end: url(#arrowhead); }
+      .arrow-label { font-size: 9.5px; fill: #35435c; }
+    </style>
+    <marker id="arrowhead" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#607087"/>
+    </marker>
+  </defs>
+  <rect width="1569" height="872" fill="white"/>
+  <text class="title" x="38" y="77">AI/ML SIGs and WGs in Kubernetes</text>
+  <text class="subtitle" x="38" y="106">Status on 10 December 2026. Four AI working groups were archived this year; their work now lives in SIG subprojects.</text>
+
+  <g id="legend" transform="translate(1079.5 40.5)">
+    <rect width="452" height="67.5" rx="7" fill="white" stroke="#e1e5eb"/>
+    <rect class="active" x="15" y="17" width="16" height="11" rx="2"/>
+    <text class="small" x="37" y="26.5">WG = Working Group</text>
+    <rect class="sig" x="171" y="17" width="16" height="11" rx="2"/>
+    <text class="small" x="193" y="26.5">SIG = Special Interest Group</text>
+    <g class="badge" transform="translate(15 39)">
+      <rect class="closed" width="57" height="12.5" rx="2.5"/><text x="28.5" y="9.5">ARCHIVED</text>
+    </g>
+    <text class="small" x="77" y="49.5">archived in 2026</text>
+    <g class="badge" transform="translate(187 39)">
+      <rect class="new" width="31" height="12.5" rx="2.5"/><text x="15.5" y="9.5">NEW</text>
+    </g>
+    <text class="small" x="224" y="49.5">created in 2026</text>
+  </g>
+
+  <g id="special-interest-groups">
+    <g id="sig-scheduling" transform="translate(38.5 136.5)">
+      <rect class="sig" width="356" height="93" rx="8"/>
+      <g transform="translate(13 31)">
+        <rect class="icon-bg" width="31" height="31" rx="6"/>
+        <g class="icon"><rect x="8.5" y="9.5" width="14" height="13" rx="2"/><path d="M12 7.5v4m7-4v4M9 14h13"/></g>
+      </g>
+      <text class="sig-name" x="54.5" y="26.5">SIG Scheduling</text>
+      <text x="54.5" y="44">kube-scheduler: Workload + PodGroup APIs</text>
+      <text x="54.5" y="61.5">Kueue · scheduler-library</text>
+      <g class="badge" transform="translate(201.5 51)">
+        <rect class="new" width="31" height="12.5" rx="2.5"/><text x="15.5" y="9.5">NEW</text>
+      </g>
+      <text x="54.5" y="79.5">dra-driver-topology · KWOK</text>
+    </g>
+    <g id="sig-apps" transform="translate(38.5 238.5)">
+      <rect class="sig" width="356" height="93" rx="8"/>
+      <g transform="translate(13 31)">
+        <rect class="icon-bg" width="31" height="31" rx="6"/>
+        <path class="icon" d="m15.5 7.5 7 4v8l-7 4-7-4v-8Zm-7 4 7 4 7-4m-7 4v8"/>
+      </g>
+      <text class="sig-name" x="54.5" y="26">SIG Apps</text>
+      <text x="54.5" y="44">agent-sandbox · mcp-lifecycle-operator</text>
+      <text x="54.5" y="61.5">kube-agents · devops-bench</text>
+      <g class="badge" transform="translate(222.5 51)">
+        <rect class="new" width="31" height="12.5" rx="2.5"/><text x="15.5" y="9.5">NEW</text>
+      </g>
+      <text x="54.5" y="79">LWS · JobSet</text>
+    </g>
+    <g id="sig-network" transform="translate(38.5 340.5)">
+      <rect class="sig" width="356" height="93" rx="8"/>
+      <g transform="translate(13 31)">
+        <rect class="icon-bg" width="31" height="31" rx="6"/>
+        <g class="icon">
+          <path d="m14.4 11-4.6 8m7-8 4.5 8M12 21h7"/>
+          <circle cx="15.5" cy="9" r="2"/><circle cx="9" cy="21" r="2"/><circle cx="22" cy="21" r="2"/>
+        </g>
+      </g>
+      <text class="sig-name" x="54.5" y="26">SIG Network</text>
+      <text x="54.5" y="44">GAIA: Gateway for AI and Agents</text>
+      <g class="badge" transform="translate(244.5 33)">
+        <rect class="new" width="31" height="12.5" rx="2.5"/><text x="15.5" y="9.5">NEW</text>
+      </g>
+      <text x="54.5" y="61.5">Gateway API Inference Extension</text>
+      <text x="54.5" y="79">kube-agentic-networking · dranet</text>
+    </g>
+    <g id="sig-node" transform="translate(38.5 442.5)">
+      <rect class="sig" width="356" height="92.5" rx="8"/>
+      <g transform="translate(13 30.5)">
+        <rect class="icon-bg" width="31" height="31" rx="6"/>
+        <g class="icon"><rect x="10.5" y="10.5" width="10" height="10" rx="2"/>
+          <path d="M13 8v2.5M18 8v2.5M13 20.5V23M18 20.5V23M8 13h2.5M8 18h2.5M20.5 13H23M20.5 18H23"/></g>
+      </g>
+      <text class="sig-name" x="54.5" y="26">SIG Node</text>
+      <text x="54.5" y="43.5">DRA in kubelet · dra-example-driver</text>
+      <text x="54.5" y="61">dra-driver-nvidia-gpu</text>
+      <g class="badge" transform="translate(180.5 50.5)">
+        <rect class="new" width="31" height="12.5" rx="2.5"/><text x="15.5" y="9.5">NEW</text>
+      </g>
+      <text x="54.5" y="79">dra-driver-google-tpu</text>
+      <g class="badge" transform="translate(183 68.5)">
+        <rect class="new" width="31" height="12.5" rx="2.5"/><text x="15.5" y="9.5">NEW</text>
+      </g>
+    </g>
+    <g id="sig-autoscaling" transform="translate(38.5 544)">
+      <rect class="sig" width="356" height="92.5" rx="8"/>
+      <g transform="translate(13 31)">
+        <rect class="icon-bg" width="31" height="31" rx="6"/>
+        <path class="icon" d="m10 21 11-11M9.5 16v6h6M16 9h6v6"/>
+      </g>
+      <text class="sig-name" x="54.5" y="26">SIG Autoscaling</text>
+      <text x="54.5" y="44">model-serving-signals</text>
+      <g class="badge" transform="translate(185.5 33)">
+        <rect class="new" width="31" height="12.5" rx="2.5"/><text x="15.5" y="9.5">NEW</text>
+      </g>
+      <text x="54.5" y="61.5">(co-sponsored by SIG Instrumentation)</text>
+      <text x="54.5" y="79">Karpenter · Cluster Autoscaler · HPA</text>
+    </g>
+    <g id="sig-architecture" transform="translate(38.5 646)">
+      <rect class="sig" width="356" height="92.5" rx="8"/>
+      <g transform="translate(13 30.5)">
+        <rect class="icon-bg" width="31" height="31" rx="6"/>
+        <path class="icon" d="m7.5 12 8-4 8 4-8 4Zm0 4 8 4 8-4m-16 4 8 4 8-4"/>
+      </g>
+      <text class="sig-name" x="54.5" y="26">SIG Architecture</text>
+      <text x="54.5" y="43.5">ai-conformance subproject</text>
+      <g class="badge" transform="translate(212 33)">
+        <rect class="new" width="31" height="12.5" rx="2.5"/><text x="15.5" y="9.5">NEW</text>
+      </g>
+      <text x="54.5" y="61.5">KARs per release, v1.33 to v1.38</text>
+      <text x="54.5" y="79">wg-device-management prototypes</text>
+    </g>
+    <g id="sig-scalability" transform="translate(38.5 747.5)">
+      <rect class="sig" width="356" height="93" rx="8"/>
+      <g transform="translate(13 31)">
+        <rect class="icon-bg" width="31" height="31" rx="6"/>
+        <path class="icon" d="M9.5 22.5V17m4 5.5v-9m4 9v-6m4 6v-14"/>
+      </g>
+      <text class="sig-name" x="54.5" y="34.5">SIG Scalability</text>
+      <text x="54.5" y="52.5">inference-perf</text>
+      <text x="54.5" y="70">GenAI inference benchmarking tool</text>
+    </g>
+  </g>
+
+  <g id="working-groups">
+    <rect x="513.5" y="136.5" width="1018" height="404" rx="12" fill="#f5f8ff" stroke="#dce8f8"/>
+    <text class="section" x="530.5" y="157">ACTIVE WORKING GROUPS</text>
+    <g id="wg-batch" transform="translate(530.5 170.5)">
+      <rect class="active" width="262.5" height="197.5" rx="8"/>
+      <text class="wg-name" x="14.5" y="29.5">WG Batch</text>
+      <text class="wg-body" x="14.5" y="48">Main project: Kueue
+        <tspan x="14.5" dy="18.5">Batch queues, quota and AI/ML jobs</tspan></text>
+      <text class="detail" x="14.5" y="84.5">SIGs: Apps · Autoscaling · Node ·
+        <tspan x="14.5" dy="19">Scheduling</tspan></text>
+    </g>
+    <g id="wg-workload-aware-scheduling" transform="translate(889.5 170.5)">
+      <rect class="active" width="266" height="197.5" rx="8"/>
+      <text class="wg-name" x="15" y="29.5">WG Workload-aware<tspan x="15" dy="21">Scheduling</tspan></text>
+      <g class="badge" transform="translate(112 39.5)">
+        <rect class="new" width="85.5" height="12.5" rx="2.5"/><text x="42.75" y="9.5">NEW · MAY 2026</text>
+      </g>
+      <text class="wg-body" x="15" y="69.5">Workload + PodGroup APIs, gang and
+        <tspan x="15" dy="18">topology-aware scheduling, workload-</tspan>
+        <tspan x="15" dy="18">aware preemption</tspan></text>
+      <text class="detail" x="15" y="124.5">APIs beta in v1.37, v1 targeted for v1.38
+        <tspan x="15" dy="18.5">SIGs: Scheduling · Apps · Autoscaling</tspan></text>
+    </g>
+    <g id="wg-device-management" transform="translate(1252 170.5)">
+      <rect class="active" width="262.5" height="197.5" rx="8"/>
+      <text class="wg-name" x="14.5" y="29.5">WG Device Management</text>
+      <text class="wg-body" x="14.5" y="48">DRA ecosystem and drivers: NVIDIA
+        <tspan x="14.5" dy="18.5">GPU, Google TPU, CPU, dranet,</tspan>
+        <tspan x="14.5" dy="18">topology</tspan></text>
+      <text class="detail" x="14.5" y="103.5">DRA core is GA; extended resources GA in
+        <tspan x="14.5" dy="18">v1.37.</tspan>
+        <tspan x="14.5" dy="18.5">SIGs: Architecture · Autoscaling · Network ·</tspan>
+        <tspan x="14.5" dy="18.5">Node · Scheduling</tspan></text>
+    </g>
+
+    <text class="section" x="530.5" y="404" style="fill:#536078; font-size:9.5px">ADJACENT WORKING GROUPS, NOT AI-SPECIFIC</text>
+    <g id="wg-checkpoint-restore" transform="translate(530.5 419.5)">
+      <rect class="adjacent" width="262.5" height="84.5" rx="8"/>
+      <text class="name" x="14.5" y="27.5">WG Checkpoint Restore</text>
+      <text x="14.5" y="44.5">Checkpoint/restore support in
+        <tspan x="14.5" dy="17.5">Kubernetes</tspan></text>
+    </g>
+    <g id="wg-node-lifecycle" transform="translate(889.5 419.5)">
+      <rect class="adjacent" width="266" height="84.5" rx="8"/>
+      <text class="name" x="15" y="27.5">WG Node Lifecycle</text>
+      <text x="15" y="44.5">Node drain, Pod disruption, termination</text>
+    </g>
+    <g id="wg-workload-conformance" transform="translate(1252 419.5)">
+      <rect class="adjacent" width="262.5" height="84.5" rx="8"/>
+      <text class="name" x="14.5" y="27.5">WG Workload Conformance</text>
+      <g class="badge" transform="translate(14.5 33.5)">
+        <rect class="new" width="84" height="12.5" rx="2.5"/><text x="42" y="9.5">NEW · OCT 2026</text>
+      </g>
+      <text x="14.5" y="61.5">Runtime standard for workloads</text>
+    </g>
+    <text class="small detail" x="530.5" y="527">Other active WGs, not AI-related: Data Protection · etcd Operator · Node Identity (new, Sep 2026)</text>
+  </g>
+
+  <g id="archived-working-groups">
+    <rect x="513.5" y="558.5" width="1018" height="282" rx="12" fill="#f8f8f8" stroke="#e4e6eb"/>
+    <text class="section" x="530.5" y="578" style="fill:#931e28">ARCHIVED IN 2026 · WORK CONTINUES IN SIG SUBPROJECTS</text>
+    <g id="wg-serving" transform="translate(530.5 593.5)">
+      <rect class="archived" width="233" height="192" rx="8"/>
+      <text class="archived-name" x="13" y="28.5">WG Serving</text>
+      <g class="badge" transform="translate(13 35)">
+        <rect class="closed" width="107.5" height="12.5" rx="2.5"/><text x="53.75" y="9.5">ARCHIVED · FEB 2026</text>
+      </g>
+      <text x="13" y="62.5">→ SIG Network: Gateway API
+        <tspan x="13" dy="17">Inference Extension</tspan>
+        <tspan x="13" dy="17">→ SIG Scalability: inference-perf</tspan>
+        <tspan class="detail" x="13" dy="17">Related: LWS (SIG Apps), model-</tspan>
+        <tspan class="detail" x="13" dy="17">serving-signals (SIG Autoscaling),</tspan>
+        <tspan class="detail" x="13" dy="17">llm-d</tspan></text>
+    </g>
+    <g id="wg-ai-conformance" transform="translate(781 593.5)">
+      <rect class="archived" width="233" height="192" rx="8"/>
+      <text class="archived-name" x="13" y="28.5">WG AI Conformance</text>
+      <g class="badge" transform="translate(13 35)">
+        <rect class="closed" width="112" height="12.5" rx="2.5"/><text x="56" y="9.5">ARCHIVED · MAR 2026</text>
+      </g>
+      <text x="13" y="62.5">→ SIG Architecture: ai-conformance
+        <tspan x="13" dy="17">subproject</tspan>
+        <tspan x="13" dy="17">KARs defined per release, v1.33 to</tspan>
+        <tspan x="13" dy="17">v1.38</tspan>
+        <tspan class="detail" x="13" dy="17">Certification program run by CNCF</tspan></text>
+    </g>
+    <g id="wg-ai-integration" transform="translate(1031.5 593.5)">
+      <rect class="archived" width="233" height="192" rx="8"/>
+      <text class="archived-name" x="13" y="28.5">WG AI Integration</text>
+      <g class="badge" transform="translate(13 35)">
+        <rect class="closed" width="110" height="12.5" rx="2.5"/><text x="55" y="9.5">ARCHIVED · APR 2026</text>
+      </g>
+      <text x="13" y="62.5">→ SIG Apps: agent-sandbox, mcp-
+        <tspan x="13" dy="17">lifecycle-operator</tspan>
+        <tspan x="13" dy="17">→ SIG Network: kube-agentic-</tspan>
+        <tspan x="13" dy="17">networking</tspan></text>
+    </g>
+    <g id="wg-ai-gateway" transform="translate(1281.5 593.5)">
+      <rect class="archived" width="233" height="192" rx="8"/>
+      <text class="archived-name" x="13" y="28.5">WG AI Gateway</text>
+      <g class="badge" transform="translate(13 35)">
+        <rect class="closed" width="111" height="12.5" rx="2.5"/><text x="55.5" y="9.5">ARCHIVED · NOV 2026</text>
+      </g>
+      <text x="13" y="62.5">→ SIG Network / Gateway API:
+        <tspan x="13" dy="17">GAIA, Gateway for AI and Agents</tspan>
+        <tspan class="detail" x="13" dy="17">GAIA meets weekly, Thu 11:00 PT</tspan></text>
+    </g>
+    <text class="small detail" x="530.5" y="812">Source: kubernetes/community (sigs.yaml and archive/) at commit 6b3f7dd, 10 Dec 2026. Kubernetes v1.38 is due 16 Dec 2026.</text>
+  </g>
+
+  <g id="relationships">
+    <path d="M406 136v705.5" fill="none" stroke="#bca0de" stroke-width="1.25"/>
+    <g id="sponsorship">
+      <path class="arrow" d="M406 285h106"/>
+      <text class="arrow-label" x="459.5" y="274" text-anchor="middle">sponsoring SIGs</text>
+    </g>
+    <g id="archived-work-transfer">
+      <path class="arrow" d="M514 692.5H407.5"/>
+      <text class="arrow-label" x="460" y="682" text-anchor="middle">work moved to
+        <tspan x="460" dy="28">SIG subprojects</tspan></text>
+    </g>
+    <g id="kueue-building-blocks">
+      <path class="arrow" d="M889.5 269.5H794.5"/>
+      <text class="arrow-label" x="841.5" y="259" text-anchor="middle">building blocks
+        <tspan x="841.5" dy="28">for Kueue</tspan></text>
+    </g>
+    <g id="podgroup-dra-claims">
+      <path class="arrow" d="M1252 269.5h-95"/>
+      <text class="arrow-label" x="1204" y="259" text-anchor="middle">DRA claims
+        <tspan x="1204" dy="28">for PodGroups</tspan></text>
+    </g>
+    <g id="disruption-and-eviction">
+      <path class="arrow" d="M1022.5 419.5V370"/>
+      <text class="arrow-label" x="1031" y="397">disruption and eviction</text>
+    </g>
+  </g>
+</svg>
