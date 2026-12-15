@@ -1,8 +1,16 @@
 {
   "included": [
     {
+      "repo": "agentgateway/agentgateway",
+      "url": "https://github.com/agentgateway/agentgateway"
+    },
+    {
       "repo": "ai-dynamo/dynamo",
       "url": "https://github.com/ai-dynamo/dynamo"
+    },
+    {
+      "repo": "ai-dynamo/grove",
+      "url": "https://github.com/ai-dynamo/grove"
     },
     {
       "repo": "ai-dynamo/modelexpress",
@@ -61,10 +69,6 @@
       "url": "https://github.com/eleutherai/lm-evaluation-harness"
     },
     {
-      "repo": "envoyproxy/ai-gateway",
-      "url": "https://github.com/envoyproxy/ai-gateway"
-    },
-    {
       "repo": "explodinggradients/ragas",
       "url": "https://github.com/explodinggradients/ragas"
     },
@@ -105,6 +109,10 @@
       "url": "https://github.com/internlm/lmdeploy"
     },
     {
+      "repo": "k8snetworkplumbingwg/multus-cni",
+      "url": "https://github.com/k8snetworkplumbingwg/multus-cni"
+    },
+    {
       "repo": "kagent-dev/kagent",
       "url": "https://github.com/kagent-dev/kagent"
     },
@@ -141,8 +149,24 @@
       "url": "https://github.com/kubeflow/pipelines"
     },
     {
+      "repo": "kubeflow/trainer",
+      "url": "https://github.com/kubeflow/trainer"
+    },
+    {
+      "repo": "kuberay-project/kuberay",
+      "url": "https://github.com/kuberay-project/kuberay"
+    },
+    {
       "repo": "kubernetes-sigs/agent-sandbox",
       "url": "https://github.com/kubernetes-sigs/agent-sandbox"
+    },
+    {
+      "repo": "kubernetes-sigs/dra-driver-nvidia-gpu",
+      "url": "https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu"
+    },
+    {
+      "repo": "kubernetes-sigs/dranet",
+      "url": "https://github.com/kubernetes-sigs/dranet"
     },
     {
       "repo": "kubernetes-sigs/gateway-api-inference-extension",
@@ -161,6 +185,10 @@
       "url": "https://github.com/kubernetes-sigs/kueue"
     },
     {
+      "repo": "kubernetes-sigs/lws",
+      "url": "https://github.com/kubernetes-sigs/lws"
+    },
+    {
       "repo": "kvcache-ai/mooncake",
       "url": "https://github.com/kvcache-ai/mooncake"
     },
@@ -173,6 +201,10 @@
       "url": "https://github.com/langgenius/dify"
     },
     {
+      "repo": "llm-d-incubation/llm-d-fast-model-actuation",
+      "url": "https://github.com/llm-d-incubation/llm-d-fast-model-actuation"
+    },
+    {
       "repo": "llm-d/llm-d",
       "url": "https://github.com/llm-d/llm-d"
     },
@@ -183,6 +215,10 @@
     {
       "repo": "lmcache/lmcache",
       "url": "https://github.com/lmcache/lmcache"
+    },
+    {
+      "repo": "loft-sh/vcluster",
+      "url": "https://github.com/loft-sh/vcluster"
     },
     {
       "repo": "milvus-io/milvus",
@@ -201,12 +237,28 @@
       "url": "https://github.com/netflix/metaflow"
     },
     {
+      "repo": "nvidia/enroot",
+      "url": "https://github.com/NVIDIA/enroot"
+    },
+    {
+      "repo": "nvidia/gpu-operator",
+      "url": "https://github.com/NVIDIA/gpu-operator"
+    },
+    {
+      "repo": "nvidia/pyxis",
+      "url": "https://github.com/NVIDIA/pyxis"
+    },
+    {
       "repo": "ollama/ollama",
       "url": "https://github.com/ollama/ollama"
     },
     {
       "repo": "open-compass/opencompass",
       "url": "https://github.com/open-compass/opencompass"
+    },
+    {
+      "repo": "opencost/opencost",
+      "url": "https://github.com/opencost/opencost"
     },
     {
       "repo": "openlit/openlit",
@@ -241,10 +293,6 @@
       "url": "https://github.com/qdrant/qdrant"
     },
     {
-      "repo": "ray-project/kuberay",
-      "url": "https://github.com/ray-project/kuberay"
-    },
-    {
       "repo": "ray-project/ray",
       "url": "https://github.com/ray-project/ray"
     },
@@ -267,6 +315,14 @@
     {
       "repo": "sgl-project/sglang",
       "url": "https://github.com/sgl-project/sglang"
+    },
+    {
+      "repo": "slinkyproject/slurm-operator",
+      "url": "https://github.com/SlinkyProject/slurm-operator"
+    },
+    {
+      "repo": "theagentrouter/agent-router",
+      "url": "https://github.com/theagentrouter/agent-router"
     },
     {
       "repo": "thudm/slime",
@@ -295,6 +351,10 @@
     {
       "repo": "vllm-project/vllm",
       "url": "https://github.com/vllm-project/vllm"
+    },
+    {
+      "repo": "volcano-sh/agentcube",
+      "url": "https://github.com/volcano-sh/agentcube"
     },
     {
       "repo": "volcano-sh/kthena",
@@ -329,10 +389,6 @@
     {
       "repo": "agent-field/agentfield",
       "url": "https://github.com/agent-field/agentfield"
-    },
-    {
-      "repo": "agentgateway/agentgateway",
-      "url": "https://github.com/agentgateway/agentgateway"
     },
     {
       "repo": "agentops-ai/agentops",
