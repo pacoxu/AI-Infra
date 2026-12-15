@@ -1,8 +1,8 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-04-28
-tags: inference, llm, vllm, serving, optimization
+last_updated: 2026-12-12
+tags: inference, llm, vllm, sglang, serving, optimization
 canonical_path: docs/inference/README.md
 ---
 
@@ -14,6 +14,8 @@ techniques for Kubernetes-native deployments.
 More details about specific platforms and techniques:
 
 - [Model Architectures (Llama, Qwen, DeepSeek, Flux)](./model-architectures.md)
+- [DeepInfer and deepseek-recipe](./deepseek-serving.md)
+- [NVIDIA Dynamo: Panorama Architecture](./dynamo.md)
 - [LoRA: Low-Rank Adaptation for Efficient LLM Serving](./lora.md)
 - [Grove: Kubernetes API for Inference Orchestration](./grove.md)
 - [kube-agentic-networking: Agentic Networking Governance](./kube-agentic-networking.md)
@@ -23,9 +25,12 @@ More details about specific platforms and techniques:
 - [Caching in LLM Inference](./caching.md)
 - [Memory, Context, and Database for AI Agents](./memory-context-db.md)
 - [Large Scale Experts (MoE Models)](./large-scale-experts.md)
-- [Model Lifecycle Management (Cold-Start, Sleep Mode, Offloading)](./model-lifecycle.md)
+- [Model Lifecycle Management (Cold-Start, Sleep Mode, FMA, Dynamo Snapshot)](./model-lifecycle.md)
 - [One Diagram for Model Distribution (HF, MatrixHub, Harbor, Dragonfly, ModelPack, ModelExpress)](./model-distribution-stack.md)
 - [Performance Testing & Benchmark Tools](./performance-testing.md)
+- [SuperNode architectures（Vera Rubin NVL72、Shanghai Cube）](../hardware/supernode.md)
+- [Inference Conformance and Preflight Gate](./inference-conformance.md)
+- [KCD Hangzhou 2026: AI Infra & LLM Serving Track Notes (Chinese)](./kcd-hangzhou-2026-serving-zh.md)
 
 ## Inference Platform Landscape
 
@@ -48,6 +53,27 @@ The core serving engines that execute LLM inference:
 | [Ollama](https://github.com/ollama/ollama) | Ollama | Developer-friendly, local deployment, model library |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Microsoft | Cross-platform, multi-framework, hardware acceleration |
 | [OpenVINO](https://github.com/openvinotoolkit/openvino) | Intel | Intel hardware optimized, model optimization toolkit |
+| [DeepInfer](https://github.com/deepseek-ai/DeepInfer) | DeepSeek | Offline inference for DeepSeek-V4.1-Flash; Attention DP / CP, MoE EP, DSpark; SM100 and Ascend 950 |
+
+#### vLLM and SGLang release baseline
+
+As of 2026-12-12, the latest stable releases are
+[vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) (2026-12-08) and
+[SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) (2026-12-04).
+The table summarizes their release notes. This repository has not run either release.
+
+| Area | vLLM v0.35.0 | SGLang v1.0.0 |
+| --- | --- | --- |
+| Runtime and packages | Release images move from Python 3.12 to 3.14. The default CUDA build moves from 13.0.3 to 13.2.1; ROCm images and wheels use ROCm 10.1, and `rocm101` wheels support only Python 3.14. | `lmsysorg/sglang:v1.0.0` targets CUDA 13. A PyPI install needs a CUDA 13 driver and toolkit 13.0 or newer. FA3 and FlashMLA now ship as `sgl-fa3` and `sgl-flash-mla`; `flash-attn-4` is no longer installed by default. |
+| Launch compatibility | Removes Mamba1 models, the `lm-format-enforcer` backend, `--mamba-cache-mode`, `--log-config-file` and `--disable-cascade-attn`. Legacy `api_server`, `grpc_server` and `run_batch` entrypoints, and the TorchAO backend, are scheduled for removal in v0.37.0. | Options deprecated in 0.5 stop startup and name their replacement; for example, `--dp-size <N> --enable-dp-attention` becomes `--attn-dp-size <N>`. Invalid environment values also stop startup. A setting SGLang cannot honor is rejected instead of being adjusted or ignored in the cases fixed by 1.0. |
+| Routing and readiness | Adds `/health_generate` to the Python and Rust frontends. The Rust frontend fails at launch for unsupported multimodal models and unimplemented environment-only settings. | [`sgl-router` 0.1.0](https://github.com/sgl-project/sglang/tree/v1.0.0/sgl-router) replaces the removed SGLang Model Gateway, but some gateway features are not available yet. The Rust server is experimental and off unless `SGLANG_RUST_SERVER=1`. |
+| Security | Fixes a `--root-path` authentication bypass and an int32 pointer overflow that could disclose data across users. Adds limits for media preprocessing and tokenization. | Weight updates, LoRA load/unload, profiling, `/pause_generation` and HiCache storage controls require `--admin-api-key`; `--api-key` alone returns 403. `/flush_cache` and `/abort_request` are unchanged. |
+| P/D and KV cache | Adds `prefill_context_kv_only` for prefill instances, NIXL pulls from pipeline-parallel prefill stages, lost-prefill detection for Mooncake, and GPUDirect Storage KV offloading. | Removes PD multiplexing, adds an opt-in Mooncake TENT backend, and requires matching DSpark/DFLASH KV layouts for prefill and decode. Startup fails if Mooncake rejects KV buffer registration. |
+| RL and weight updates | Direct weight reload is enabled by default with `VLLM_RELOAD_MODE=auto`; adds `connex` RDMA and `sparse_disk` weight-transfer backends. | HTTP weight-update routes follow the admin-key rule. Repeated or retried memory release and resume requests no longer stop the scheduler. |
+
+Pin the image digest, driver and launch command before upgrading. Treat performance numbers in
+the release notes as upstream claims; compare engines only with the
+[benchmark baseline](./performance-testing.md#engine-comparison-baseline).
 
 ### Inference Platforms (推理平台)
 
@@ -59,7 +85,7 @@ Kubernetes-native platforms for orchestrating LLM inference at scale:
 | [Grove](https://github.com/ai-dynamo/grove) | NVIDIA (ai-dynamo) | PodCliqueSet CRDs | Hierarchical gang scheduling, topology-aware, multi-level autoscaling, startup ordering |
 | [Kthena](https://github.com/volcano-sh/kthena) | Volcano (CNCF Sandbox) | Serving Group / LWS | Gang scheduling, topology-aware, revision control |
 | [NVIDIA Dynamo](https://github.com/ai-dynamo/dynamo) | NVIDIA | Grove + Kubernetes integration (LWS / RBG) | NVIDIA-optimized, disaggregated serving, KV routing |
-| [OME](https://github.com/sgl-project/ome) | SGLang Project | Operator pattern | Model management, lifecycle, multi-engine support |
+| [OME](https://github.com/ome-projects/ome) | SGLang Project | Operator pattern | Model management, lifecycle, multi-engine support |
 | [KServe](https://github.com/kserve/kserve) | CNCF Incubating | InferenceService CRD | Multi-framework, canary, explainability, serverless |
 | [llm-d](https://github.com/llm-d/llm-d) | Red Hat / IBM | Dual LWS + KServe | P/D disaggregation reference implementation |
 | [vLLM production-stack](https://github.com/vllm-project/production-stack) | vLLM Project | Helm-based | Router, multi-instance, KV-aware routing |
@@ -80,7 +106,22 @@ Components that handle request routing, load balancing, and P/D disaggregation:
 | LMCache | [LMCache](https://github.com/LMCache/LMCache) | KV cache offloading and reuse |
 | Mooncake | [Moonshot AI](https://github.com/kvcache-ai/Mooncake) | KV cache-centric disaggregated inference |
 | RBG | [SGLang](https://github.com/sgl-project/rbg) | RoleBasedGroup CRD for multi-role inference orchestration |
-| SGLang Router | [SGLang](https://github.com/sgl-project/sglang) | Inference routing and load balancing for SGLang |
+| sgl-router | [SGLang](https://github.com/sgl-project/sglang/tree/v1.0.0/sgl-router) | Rust router for SGLang workers, including P/D deployments; v0.1.0 replaces SGLang Model Gateway |
+
+### Protocol adapters (协议适配)
+
+Libraries that sit between an API gateway and an inference engine. They
+render model-specific prompts and parse output. They do not route traffic or
+run the model.
+
+| Component | Project | Purpose |
+| --- | --- | --- |
+| deepseek-recipe | [DeepSeek](https://github.com/deepseek-ai/deepseek-recipe) | Messages / Chat Completions / Responses ↔ DeepSeek V4 and V4.1 prompts and token ids |
+
+DeepInfer is the engine on the other side of that contract. The open-source
+drop stops at offline inference: a KV cache system, VE / prefill / decode
+disaggregation, and DP replica load balancing stay platform work. See
+[DeepInfer and deepseek-recipe](./deepseek-serving.md).
 
 ## Featured Projects
 
@@ -151,8 +192,8 @@ For detailed information, see
 inference platform that transforms how organizations deploy and manage Large
 Language Models in production. Kthena is part of the Volcano ecosystem and
 provides comprehensive infrastructure for scalable LLM inference. **Latest
-release: v0.3.0** introduces LeaderWorkerSet support, network topology-aware
-scheduling, and enhanced observability.
+release: v1.0.0** adds coordinated role-level P/D autoscaling, session-aware
+routing, safer role-level rolling updates, and richer cache-aware observability.
 
 **Key highlights:**
 
@@ -165,6 +206,9 @@ scheduling, and enhanced observability.
 - **Router Observability**: Comprehensive metrics, debug port, and E2E testing
   for production reliability
 - **Enhanced Rolling Updates**: Configurable maxUnavailable for faster rollouts
+- **Coordinated P/D Autoscaling**: Independent role metrics with optional
+  prefill/decode replica-ratio constraints
+- **Session Boost**: Prioritizes follow-up requests to improve warm KV-cache reuse
 - **Plugin Framework**: Extensible architecture for custom configuration logic
 - **vLLM Data Parallel**: Support for vLLM data parallel deployment modes
 
@@ -206,10 +250,17 @@ NVIDIA hardware and software stacks.
 - **Smart KV routing**: Intelligent routing based on KV cache locality
 - **NIXL transport**: High-performance KV cache transfer protocol
 - **AIConfigurator**: Data-driven P/D configuration optimization tool
+- **Snapshot (checkpoint/restore)**: CRIU + `cuda-checkpoint` warm start of
+  initialized workers (~10 s vs ~1 min cold); see
+  [model lifecycle](./model-lifecycle.md#dynamo-snapshot-checkpoint--restore)
 - **RBG ecosystem progress**: Companion examples merged in
   [sgl-project/rbg#255](https://github.com/sgl-project/rbg/pull/255), while
   Dynamo-side integration guide is tracked in
   [ai-dynamo/dynamo#5457](https://github.com/ai-dynamo/dynamo/pull/5457)
+
+For a top-down view of how Dynamo fits together with Grove, Planner, KVBM,
+NIXL, and the underlying hardware and storage tiers, see
+[NVIDIA Dynamo: Panorama Architecture](./dynamo.md).
 
 ### KServe
 
@@ -255,6 +306,10 @@ Low-level GPU kernel libraries that accelerate LLM inference operations:
   memory-efficient attention kernel
 - [`xFormers`](https://github.com/facebookresearch/xformers): Optimized
   transformer building blocks and related kernels (Meta)
+- [`FlashMLA`](https://github.com/deepseek-ai/FlashMLA): MLA decoding kernels
+  used by DeepInfer, and integrated by vLLM and SGLang for DeepSeek models
+- [`DeepSelect`](https://github.com/deepseek-ai/DeepSelect): Top-k selection
+  for DeepSeek sparse attention
 
 ### Math Primitives
 
@@ -262,6 +317,13 @@ Low-level GPU kernel libraries that accelerate LLM inference operations:
   building blocks for CUDA
 - [`DeepGEMM`](https://github.com/deepseek-ai/DeepGEMM): High-performance GEMM
   implementation from DeepSeek
+- [`TileKernels`](https://github.com/deepseek-ai/TileKernels): Tiled kernels
+  consumed by DeepInfer alongside in-tree TileLang ops
+
+### MoE Communication
+
+- [`DeepEP`](https://github.com/deepseek-ai/DeepEP): Expert-parallel dispatch
+  and combine, overlapping MoE communication with compute
 
 ## Quantization (量化与低精度)
 
@@ -274,7 +336,7 @@ Model quantization tools reduce memory footprint and improve inference speed:
 | [AWQ](https://github.com/mit-han-lab/llm-awq) | MIT Han Lab | Activation-aware weight quantization |
 | [AMD Quark](https://quark.docs.amd.com/) | AMD | Model optimization and quantization for AMD ecosystem |
 | [LLM Compressor](https://github.com/vllm-project/llm-compressor) | vLLM Project | LLM compression/quantization toolchain |
-| [NVIDIA ModelOpt](https://github.com/NVIDIA/TensorRT-Model-Optimizer) | NVIDIA | Model optimization and quantization for NVIDIA ecosystem |
+| [NVIDIA ModelOpt](https://github.com/NVIDIA/Model-Optimizer) | NVIDIA | Model optimization and quantization for NVIDIA ecosystem |
 
 ## Cost Optimization
 
@@ -290,6 +352,7 @@ Run multiple workloads on a single GPU to increase utilization:
 | **Time-slicing** | CUDA time-multiplexing between pods | Small models, dev/test |
 | **MIG (Multi-Instance GPU)** | Hardware GPU partitioning (A100/H100) | Isolated, predictable workloads |
 | **MPS (Multi-Process Service)** | CUDA context sharing with memory isolation | Batch inference, high throughput |
+| **HAMi** | Software GPU memory/core quotas and scheduling | Flexible fractions, heterogeneous accelerators |
 | **vGPU** | Virtualized GPU with memory limits | Enterprise multi-tenancy |
 
 **MIG configuration via NVIDIA GPU Operator:**
@@ -300,7 +363,9 @@ Run multiple workloads on a single GPU to increase utilization:
 kubectl label node <node> nvidia.com/mig.config=all-1g.10gb
 ```
 
-See [NVIDIA GPU Operator](../kubernetes/nvidia-gpu-operator.md) for MIG setup.
+See [NVIDIA GPU Operator](../kubernetes/nvidia-gpu-operator.md) for MIG setup,
+and [HAMi / MIG / GPU Sharing](../kubernetes/hami-gpu-sharing.md) for
+platform-level tradeoffs.
 
 ### Spot / Preemptible Instances
 

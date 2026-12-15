@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-04-15
+last_updated: 2026-12-12
 tags: inference, pd-disaggregation, prefill-decode, llm-optimization
 canonical_path: docs/inference/pd-disaggregation.md
 ---
@@ -29,6 +29,7 @@ status in common AI Infra projects, and the future roadmap for its adoption.
   - [Volcano Kthena](#volcano-kthena)
   - [llm-d](#llm-d)
 - [Project Support Status](#project-support-status)
+  - [vLLM and SGLang engines](#vllm-and-sglang-engines)
   - [NVIDIA Dynamo](#nvidia-dynamo)
   - [vLLM production stack](#vllm-production-stack)
   - [AIBrix](#aibrix)
@@ -515,9 +516,9 @@ management and multi-tenancy support.
 Kubernetes-native LLM inference platform that provides comprehensive
 infrastructure for deploying and managing Large Language Models in production
 environments. As part of the Volcano ecosystem, Kthena brings enterprise-grade
-capabilities to LLM inference workloads. **Latest release: v0.3.0** establishes
-Kthena as a robust and scalable platform for AI inference with significant
-enhancements for P/D disaggregation.
+capabilities to LLM inference workloads. **Latest release: v1.0.0** strengthens
+production P/D disaggregation with coordinated role-level autoscaling,
+session-aware routing, and safer rolling updates.
 
 **Key Capabilities:**
 
@@ -530,7 +531,7 @@ enhancements for P/D disaggregation.
 - **Workload Orchestration**: Comprehensive lifecycle management for inference
   workloads including scaling and failure handling
 
-**v0.3.0 New Features for P/D Disaggregation:**
+**P/D Disaggregation Features:**
 
 - **LeaderWorkerSet Support**: Native integration with LeaderWorkerSet (LWS)
   API enables sophisticated management of distributed inference workloads with
@@ -548,6 +549,11 @@ enhancements for P/D disaggregation.
 - **Router Observability**: Comprehensive observability framework with debug
   port (default 15000), detailed metrics for monitoring latency/throughput,
   and E2E test suite for production reliability
+- **Coordinated P/D Autoscaling**: `AutoscalingPolicy.spec.disaggregatedTarget`
+  lets prefill and decode roles scale from separate metrics while optional
+  ratio constraints keep the deployment balanced
+- **Session Boost**: Prioritizes follow-up requests from recent sessions to
+  improve the chance of reusing warm KV cache
 
 **Integration with P/D Disaggregation:**
 
@@ -564,7 +570,7 @@ Kthena provides infrastructure support for P/D disaggregation through:
 
 **Production Advantages:**
 
-With v0.3.0, Kthena is particularly well-suited for organizations building
+With v1.0.0, Kthena is particularly well-suited for organizations building
 production LLM inference platforms with P/D disaggregation requirements:
 
 - Network topology awareness significantly reduces communication overhead
@@ -573,6 +579,11 @@ production LLM inference platforms with P/D disaggregation requirements:
 - Comprehensive observability enables production monitoring and debugging
 - Native revision control supports safe canary deployments and rollbacks
 
+The v1.0.0 autoscaling API is not backward compatible:
+`AutoscalingPolicyBinding` was removed. Existing targets must move into
+`AutoscalingPolicy.spec.homogeneousTarget`, `heterogeneousTarget`, or
+`disaggregatedTarget` before upgrading.
+
 ### llm-d
 
 [`llm-d`](https://github.com/llm-d/llm-d) is a production-ready LLM inference
@@ -580,6 +591,11 @@ platform that implements Prefill-Decode disaggregation using a dual
 LeaderWorkSet (LWS) architecture. As a reference implementation for P/D
 disaggregation on Kubernetes, llm-d demonstrates best practices for
 orchestrating disaggregated inference workloads.
+
+[llm-d v1.1.0](https://github.com/llm-d/llm-d/releases/tag/v1.1.0) adds support for the upstream
+`vllm.Inference` and SGLang gRPC protocols in the endpoint picker, P/D sidecar and coordinator.
+The sidecar holds a streaming response until it knows the prefill outcome. This is a request-handling
+change, not evidence that in-flight requests survive replica loss or that a given accelerator plugin is compatible.
 
 **Key Architecture:**
 
@@ -617,6 +633,27 @@ simplicity.
 ---
 
 ## Project Support Status
+
+### vLLM and SGLang engines
+
+The December engine releases change P/D behavior below the Kubernetes workload layer. The
+following notes come from the [vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0)
+and [SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) release notes;
+neither has been tested in this repository.
+
+- **vLLM v0.35.0:** prefill instances can use `prefill_context_kv_only`. NIXL can pull KV from
+  pipeline-parallel prefill stages, and the Mooncake path detects lost prefill workers.
+  `FaultToleranceConfig.request_failure_policy="recompute"` can recompute unfinished requests after
+  engine recovery. Validate that policy with your router and connector before using it as evidence for
+  [replica churn](https://github.com/pacoxu/AI-Infra/issues/437).
+- **SGLang v1.0.0:** [`sgl-router` 0.1.0](https://github.com/sgl-project/sglang/tree/v1.0.0/sgl-router)
+  distributes requests across P/D workers and replaces SGLang Model Gateway. Some gateway features
+  are not available yet. PD multiplexing and `--enable-pdmux` are removed. Mooncake TENT is opt-in,
+  and DSpark/DFLASH prefill and decode workers must publish matching `spec_kv_layout` values.
+  Startup now fails if Mooncake rejects KV buffer registration.
+
+Platform templates that set SGLang flags directly must remove options deprecated in 0.5 before
+upgrading. For example, replace `--dp-size <N> --enable-dp-attention` with `--attn-dp-size <N>`.
 
 ### NVIDIA Dynamo
 
@@ -963,6 +1000,7 @@ across heterogeneous GPU clusters.
 
 ## References
 
+- [KCD Hangzhou 2026: zero-downtime P/D upgrade and llm-d on MUSA (Chinese)](./kcd-hangzhou-2026-serving-zh.md)
 - <https://github.com/kubernetes-sigs/lws>
 - <https://github.com/llm-d/llm-d>
 - <https://github.com/llm-d/llm-d-routing-sidecar>

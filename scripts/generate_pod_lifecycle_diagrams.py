@@ -49,7 +49,9 @@ PALETTE = {
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(FONT_BOLD if bold else FONT_REGULAR, size)
+    arial = FONT_BOLD if bold else FONT_REGULAR
+    fallback = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    return ImageFont.truetype(arial if Path(arial).is_file() else fallback, size)
 
 
 def text_size(draw: ImageDraw.ImageDraw, text: str, text_font: ImageFont.FreeTypeFont) -> tuple[int, int]:
@@ -417,7 +419,7 @@ def generate_apiserver_interfaces() -> Image.Image:
     draw_note(
         draw,
         (520, 650, 910, 810),
-        "v1.36 Focus",
+        "v1.37 Focus",
         "PodReadyToStartContainers, DisruptionTarget, PodResize conditions, and container restart rules now matter in day two debugging.",
     )
     draw_note(
@@ -479,7 +481,7 @@ def generate_main_flow() -> Image.Image:
     draw_note(
         draw,
         (540, 710, 970, 840),
-        "v1.36 Signals",
+        "v1.37 Signals",
         "PodResizePending, PodResizeInProgress, DisruptionTarget, container restart rules, and RestartAllContainers can change behavior without creating a new Pod.",
     )
     draw_note(

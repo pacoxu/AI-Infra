@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-10-30
+last_updated: 2026-12-12
 tags: pytorch, deepspeed, vllm, accelerator, training, inference
 canonical_path: docs/training/pytorch-ecosystem.md
 ---
@@ -47,7 +47,7 @@ allowing frameworks like DeepSpeed and vLLM to leverage different backends:
 
 ### DeepSpeed Accelerator Integration
 
-[`DeepSpeed`](https://github.com/microsoft/DeepSpeed) provides a flexible
+[`DeepSpeed`](https://github.com/deepspeedai/DeepSpeed) provides a flexible
 accelerator abstraction layer that enables training optimization across
 multiple hardware backends.
 
@@ -265,7 +265,7 @@ To add a new accelerator backend to the PyTorch ecosystem:
 
 ### Training Frameworks
 
-- <a href="https://github.com/microsoft/DeepSpeed">`DeepSpeed`</a>:
+- <a href="https://github.com/deepspeedai/DeepSpeed">`DeepSpeed`</a>:
   Microsoft's deep learning optimization library with multi-accelerator
   support.
 - <a href="https://github.com/pytorch/pytorch">`PyTorch`</a>: Core deep
@@ -297,7 +297,7 @@ To add a new accelerator backend to the PyTorch ecosystem:
 - <a href="https://github.com/NVIDIA/nccl">`NCCL`</a>: NVIDIA Collective
   Communication Library for multi-GPU training.
 - **HCCL**: Huawei Collective Communication Library for Ascend NPUs.
-- <a href="https://github.com/intel/oneCCL">`oneCCL`</a>: Intel's
+- <a href="https://github.com/uxlfoundation/oneCCL">`oneCCL`</a>: Intel's
   collective communication library.
 
 ## Learning Topics
@@ -341,6 +341,12 @@ To add a new accelerator backend to the PyTorch ecosystem:
   - Worker class implementation
   - Model runner customization
   - Custom operation integration
+
+- **Upgrade check for vLLM v0.35.0:** the
+  [release](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) moves images to
+  Python 3.14 and the default CUDA build to 13.2.1. ROCm uses 10.1, and `rocm101` wheels support
+  only Python 3.14. Rebuild out-of-tree plugins, custom-op wheels and mounted extensions for the
+  target image. The release also removes `rocm-smi_lib`, so update tooling that depends on it.
 
 - **Attention Optimization:**
   - PagedAttention algorithm

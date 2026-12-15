@@ -1,8 +1,8 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-10-31
-tags: training, kubernetes, fault-tolerance, distributed-training
+last_updated: 2026-12-12
+tags: training, kubernetes, fault-tolerance, distributed-training, jobset, kueue, kuberay
 canonical_path: docs/training/README.md
 ---
 
@@ -29,6 +29,8 @@ More details about specific topics:
 - [Kubeflow Training Operator and Trainer V2](./kubeflow.md)
 - [ArgoCD for GitOps Workflows](./argocd.md)
 - [MLOps: Machine Learning Operations Lifecycle](./mlops.md)
+- [AI 训练作业管理：JobSet、Kueue、Ray 与 Gang
+  Scheduling](../blog/2026-04-13/2026-04-13-ai-training-job-management-jobset-kueue-ray-gang_zh.md)
 
 ### Key Challenges at Scale
 
@@ -118,7 +120,7 @@ Key components of their framework:
 
 ### Training Operators
 
-- [`Training Operator`](https://github.com/kubeflow/training-operator):
+- [`Training Operator`](https://github.com/kubeflow/trainer):
   Kubernetes-native operators for distributed training (PyTorch, TensorFlow,
   XGBoost, etc.). Part of Kubeflow project. See
   [Kubeflow documentation](./kubeflow.md) for detailed guide on Kubeflow
@@ -128,22 +130,25 @@ Key components of their framework:
   batch workloads.
 - [`Kueue`](https://github.com/kubernetes-sigs/kueue):
   Kubernetes SIG project for job queueing and resource quotas.
-- [`KubeRay`](https://github.com/ray-project/kuberay):
+- [`KubeRay`](https://github.com/kuberay-project/kuberay):
   Kubernetes operator for Ray clusters; enables Ray-based distributed
   training and serving (Ray Train, Ray Tune) on Kubernetes.
+  [v1.8.0](https://github.com/kuberay-project/kuberay/releases/tag/v1.8.0)
+  is a stable release; delivering Kubernetes node labels to Ray workers is still alpha and off by default.
+  Clusters staying on v1.7 can use its [v1.7.3 patch](https://github.com/kuberay-project/kuberay/releases/tag/v1.7.3).
 
 ### Core Training Frameworks
 
 - [`PyTorch`](https://github.com/pytorch/pytorch): Primary framework for
   distributed training and the center of the AI/ML ecosystem.
-- [`JAX`](https://github.com/google/jax): Google's high-performance numerical
+- [`JAX`](https://github.com/jax-ml/jax): Google's high-performance numerical
   computing library; commonly used in TPU scenarios and research.
 
 ### Distributed Training Libraries
 
 - [`Megatron-LM`](https://github.com/NVIDIA/Megatron-LM):
   NVIDIA's framework for training large language models (TP/PP parallelism).
-- [`DeepSpeed`](https://github.com/microsoft/DeepSpeed):
+- [`DeepSpeed`](https://github.com/deepspeedai/DeepSpeed):
   Microsoft's deep learning optimization library (ZeRO, offload,
   checkpoint).
 - [`PyTorch FSDP`](https://pytorch.org/docs/stable/fsdp.html): Fully Sharded
@@ -160,20 +165,27 @@ Key components of their framework:
   Fine-Tuning — LoRA, Adapter, and related techniques.
 - [`Axolotl`](https://github.com/axolotl-ai-cloud/axolotl): Opinionated
   engineering pipeline for SFT/LoRA finetuning workflows.
-- [`LLaMA-Factory`](https://github.com/hiyouga/LLaMA-Factory): Toolbox
+- [`LLaMA-Factory`](https://github.com/hiyouga/LlamaFactory): Toolbox
   supporting SFT, LoRA, DPO and other finetuning recipes for LLaMA and
   other models.
 
 ### Post-training / RLHF (强化学习对齐)
 
-- [`verl`](https://github.com/volcengine/verl): RL training system framework
+- [`verl`](https://github.com/verl-project/verl): RL training system framework
   designed for LLMs (ByteDance/VolcEngine).
-- [`SLIME`](https://github.com/TIGER-AI-Lab/SLIME): RL scaling framework for
+- [`slime`](https://github.com/THUDM/slime): RL scaling framework for
   LLM post-training.
 - [`OpenRLHF`](https://github.com/OpenRLHF/OpenRLHF): Open-source RLHF
   training framework for large language models.
 - [`TRL`](https://github.com/huggingface/trl): Hugging Face library for
   PPO, DPO, and other RL-based training recipes.
+
+**Rollout engine upgrades (December 2026):** [vLLM v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0)
+uses direct weight reload by default (`VLLM_RELOAD_MODE=auto`). It also adds `connex` RDMA and
+`sparse_disk` weight-transfer backends. Its images move to Python 3.14 and CUDA 13.2.1.
+[SGLang v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) requires
+`--admin-api-key` for HTTP weight-update and pause routes. Trainers that call these routes need
+the admin key. Check each trainer's supported engine versions before upgrading a rollout image.
 
 ### Fault Tolerance and Checkpointing
 
@@ -182,7 +194,7 @@ Key components of their framework:
 - [`Megatron-LM`](https://github.com/NVIDIA/Megatron-LM):
   NVIDIA's framework for training large language models with built-in
   fault tolerance.
-- [`DeepSpeed`](https://github.com/microsoft/DeepSpeed):
+- [`DeepSpeed`](https://github.com/deepspeedai/DeepSpeed):
   Microsoft's deep learning optimization library with checkpointing and
   fault tolerance features.
 
@@ -200,7 +212,7 @@ Key components of their framework:
 - [`3FS`](https://github.com/deepseek-ai/3FS): DeepSeek's high-performance
   distributed file system optimized for AI training (checkpoint IO and
   small-file/metadata-intensive workloads).
-- [`safetensors`](https://github.com/huggingface/safetensors): Hugging Face's
+- [`safetensors`](https://github.com/safetensors/safetensors): Hugging Face's
   safe and fast tensor serialization format for model weights.
 - [`TensorStore`](https://github.com/google/tensorstore): Google's library for
   efficient reading/writing of large sharded arrays and checkpoints.
@@ -328,7 +340,7 @@ Key components of their framework:
 
 ### Training Operator Enhancements
 
-- [Training Operator Issues](https://github.com/kubeflow/training-operator/issues):
+- [Training Operator Issues](https://github.com/kubeflow/trainer/issues):
   Feature requests and enhancements
 - **Automatic Failure Recovery:**
   Self-healing training jobs with intelligent retry logic

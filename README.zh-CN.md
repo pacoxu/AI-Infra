@@ -1,13 +1,14 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-03-26
+last_updated: 2026-11-30
 tags: ai-infrastructure, kubernetes, learning-path, landscape
 ---
 
-<img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/fe685204-ea88-4ab6-b252-451aacb1c48a" />
-
 # AI-Infra 全景图与学习路径 🚀
+
+<img width="256" height="256" alt="image"
+  src="https://github.com/user-attachments/assets/fe685204-ea88-4ab6-b252-451aacb1c48a" />
 
 中文版 | [English](./README.md)
 
@@ -31,7 +32,8 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
 
 ## 📑 目录
 
-- [AI-Infra 全景图](#-ai-infra-全景图-2026年3月)
+- [AI-Infra 全景图](#-ai-infra-全景图-2026年11月)
+- [AI Infra 定义](#-ai-infra-定义)
 - [AI 基础设施工程师学习路径](#-ai-基础设施工程师学习路径)
   - [0. 内核与运行时](#-0-内核与运行时底层内核)
   - [1. 调度与工作负载](#-1-调度与工作负载调度与工作负载)
@@ -40,11 +42,27 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
   - [4. Kubernetes 上的训练](#-4-kubernetes-上的训练)
   - [5. AI 工作负载的可观测性](#-5-ai-工作负载的可观测性)
   - [6. 生态系统倡议](#6-生态系统倡议)
-- [路线图](#️-路线图)
+- [路线图](#roadmap)
 - [贡献](#-贡献)
 - [参考资料](#-参考资料)
 - [会议](#会议)
 - [许可证](#-许可证)
+
+## 🧩 AI Infra 定义
+
+本仓库采用以下 AI Infra 长期边界定义：
+
+1. **训练**：分布式训练系统设计与执行
+   （`DP`/`TP`/`EP`/`SP`/`PP`），以及调度、运行时与可靠性。
+2. **推理（P/D）**：面向 prefill/decode 的服务栈，包括 `KVCache`、
+   PD 分离、模型路由与效率优化。
+3. **RL（训推一致性）**：策略闭环、在线/离线效率与 agentic
+   workflow 在训练与推理之间的协同。
+
+参考图：
+
+<img width="900" alt="AI infra software stack definition"
+src="https://github.com/user-attachments/assets/dcdb9f6a-c554-4878-b4b6-1be294981220" />
 
 ### 📂 文档文件
 
@@ -56,20 +74,39 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
 - [Pod 启动速度](./docs/kubernetes/pod-startup-speed.md)
 - [GPU Pod 冷启动](./docs/kubernetes/gpu-pod-cold-start.md)
 - [调度优化](./docs/kubernetes/scheduling-optimization.md)
+- [LWS 高优先级 KEP 学习路径](./docs/kubernetes/lws-keps-learning-path.md)
+- [TAS 验证报告](./docs/kubernetes/tas-validation.md)
+- [Swap 内存管理](./docs/kubernetes/swap-memory-management.md)
 - [工作负载隔离](./docs/kubernetes/isolation.md)
 - [动态资源分配 (DRA)](./docs/kubernetes/dra.md)
+- [DRA Driver 特性矩阵](./docs/kubernetes/dra-driver-feature-matrix.md)
 - [DRA 性能测试](./docs/kubernetes/dra-performance-testing.md)
+- [DRA + Kueue KWOK 控制面 PoC](./docs/kubernetes/dra-kueue-kwok-poc.md) 与
+  [结果](./docs/kubernetes/dra-kueue-kwok-results.md)
 - [NVIDIA GPU Operator](./docs/kubernetes/nvidia-gpu-operator.md)
+- [HAMi / MIG / GPU 共享](./docs/kubernetes/hami-gpu-sharing.md)
 - [NVIDIA AI 集群运行时 (AICR)](./docs/kubernetes/nvidia-aicr.md)
 - [GPU 故障检测与自愈](./docs/kubernetes/gpu-fault-detection.md)
 - [节点资源接口 (NRI)](./docs/kubernetes/nri.md)
 - [大规模集群 (130K+ 节点)](./docs/kubernetes/large-scale-clusters.md)
+- 版本解读：
+  [v1.37 DRA 与 WAS](./docs/kubernetes/sig-release/v1.37/release.md) |
+  [v1.36 正式发布](./docs/kubernetes/sig-release/v1.36/release.md) |
+  [v1.36 AI Infra 要点（英文）](./docs/kubernetes/v1.36-ai-infra-highlights.md)
+
+#### 硬件
+
+- [超节点（Vera Rubin NVL72、Shanghai Cube）](./docs/hardware/supernode.md)
 
 #### 推理
 
 - [推理概述](./docs/inference/README.md)
 - [模型架构](./docs/inference/model-architectures.md)
+- [DeepInfer 与 deepseek-recipe](./docs/inference/deepseek-serving.md)
+- [NVIDIA Dynamo 全景架构](./docs/inference/dynamo.md)
 - [LoRA: 低秩适应](./docs/inference/lora.md)
+- [Grove：Kubernetes 推理编排](./docs/inference/grove.md)
+- [kube-agentic-networking：智能体网络治理](./docs/inference/kube-agentic-networking.md)
 - [AIBrix 平台](./docs/inference/aibrix.md)
 - [OME 平台](./docs/inference/ome.md)
 - [无服务器 AI 推理](./docs/inference/serverless.md)
@@ -79,7 +116,10 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
 - [内存与上下文数据库](./docs/inference/memory-context-db.md)
 - [大规模 MoE 模型](./docs/inference/large-scale-experts.md)
 - [模型生命周期管理](./docs/inference/model-lifecycle.md)
+- [模型分发全景](./docs/inference/model-distribution-stack.md)
+- [KCD Hangzhou 2026：AI Infra & LLM Serving 专场笔记](./docs/inference/kcd-hangzhou-2026-serving-zh.md)
 - [性能测试](./docs/inference/performance-testing.md)
+- [推理 Conformance 与 Preflight 门禁](./docs/inference/inference-conformance.md)
 
 #### 训练
 
@@ -95,20 +135,36 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
 #### 可观测性
 
 - [可观测性概述](./docs/observability/README.md)
+- [Agent、Tool 与 Sandbox 可观测性（OTel GenAI）](./docs/observability/agent-otel-genai.md)
+- [KCD Hangzhou 2026：AI Observability & Reliability 专场笔记](./docs/observability/kcd-hangzhou-2026-observability-zh.md)
 
 #### AI 智能体
 
 - [AI 智能体平台与框架](./agent-infra/README.md)
+- [生产级 Agent Infra：9 层 + 4 横切能力](./agent-infra/ai-agent-infra-9-layers-zh.md)
+- [Agent 沙箱控制面（2026-10）](./agent-infra/sandbox-control-planes-zh.md)
+- [Agent 沙箱项目全景：12 个项目按层对比（2026-11）](./agent-infra/sandbox-landscape-2026-11-zh.md)
+- [Agent Sandbox 运行时基准：runc / gVisor / Kata / VM](./agent-infra/runtime-benchmark.md)
+- [Kubernetes v1.38 Agent 视角：Pod 成为可复用的执行环境](./docs/blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)
+- [KCD Hangzhou 2026：Agent Infra 专场笔记](./agent-infra/kcd-hangzhou-2026-agent-infra-zh.md)
+- [KCD Hangzhou 2026 速览：27 个议题里的六个信号](./docs/blog/2026-12-08/2026-12-08-kcd-hangzhou-2026-ai-infra-takeaways_zh.md)
+
+#### 案例研究
+
+- [按厂商整理的云原生案例](./case-study/README.md)：NVIDIA、DaoCloud、字节跳动、
+  华为、阿里巴巴、蚂蚁集团、腾讯、Google、Azure、AWS、Red Hat、Solo.io
+
+#### 规划
+
+- [路线图](./RoadMap.md)
+- [可执行 Backlog（2026 Q2）](./docs/planning/executable-backlog-2026Q2.md)
 
 #### 博客
 
-- [博客概述](./docs/blog/README.md)
-- [最新：Dynamo / Grove / KAI / GPU DRA 主线拆解](./docs/blog/2026-05-11/2026-05-11-dynamo-grove-kai-dra-ecosystem-zh.md)
-- [最新：vLLM v0.18.0 发布解读（中文）](./docs/blog/2026-03-24/2026-03-24-vllm-v0.18.0-ai-infra-highlights_zh.md)
-- [最新：NVIDIA AICR 中文介绍](./docs/blog/2026-03-13/2026-03-13-nvidia-aicr-introduction_zh.md)
-- [最新：拜耳 15,000 节点 GKE 回顾](./docs/blog/2026-03-13/2026-03-13-bayer-gke-15000-nodes_zh.md)
+- [博客列表（含最近文章）](./BLOG.md)
+- [完整博客索引](./docs/blog/README.md)
 
-## 📊 AI-Infra 全景图 (2026年3月)
+## 📊 AI-Infra 全景图 (2026年11月)
 
 **图例:**
 
@@ -116,6 +172,11 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
 > - 右侧标签 = 功能类别
 
 ![AI-Infra 全景图](./diagrams/ai-infra-landscape.svg)
+
+维护方式：
+
+- 数据源：`./diagrams/ai-infra-landscape.data.json`
+- 生成 SVG：`node ./scripts/generate-landscape-svg.js`
 
 ## 🎯 云原生 AI 架构师目标达成图
 
@@ -125,7 +186,7 @@ tags: ai-infrastructure, kubernetes, learning-path, landscape
 **行业影响力**、**架构视野**、**技术领导力**、**自我管理**、**家庭陪伴**
 和 **长期主义**。
 
-|  |  |  | |  | | | | |
+| | | | | | | | | |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Agent Sandbox | 新子项目更新了解 | DRA + NRI | GPU CUDA | 预留和回填 | 模型切换 | 推理编排 | 训练故障恢复 | 考虑多租户隔离方案 |
 | API Server & ETCD & DRA 性能 | **Kubernetes 核心功力(KEPs & Coding)** | 安全升级 | KV-cache / Prefill-Decode 归纳 | **AI 工作负载 & GPU** | 冷启动/预热池 | Cluster AutoScaler | **AI 平台架构** | 拓扑管理 |
@@ -197,7 +258,10 @@ Kubernetes 集群中 AI 工作负载的高级调度、工作负载编排和设�
 - **路线图:**
   - Kubernetes v1.35 WAS 介绍:
     [Introducing Workload Aware Scheduling](https://kubernetes.io/blog/2025/12/29/kubernetes-v1-35-introducing-workload-aware-scheduling/)
-  - Kubernetes 中的 Gang 调度 [#4671](https://github.com/kubernetes/enhancements/pull/4671)
+  - Kubernetes v1.37（2026-08-26 发布）：Gang 调度与工作负载感知抢占进入 Beta，
+    DRA Extended Resource 与设备污点 GA。详见
+    [v1.37 DRA 与 WAS 发布解读](./docs/kubernetes/sig-release/v1.37/release.md)
+  - Kubernetes 中的 Gang 调度 [KEP-4671](https://kep.k8s.io/4671)
   - LWS Gang 调度 [KEP-407](https://github.com/kubernetes-sigs/lws/blob/main/keps/407-gang-scheduling/README.md)
 
 ---
@@ -218,12 +282,13 @@ LLM 推理引擎、平台和优化技术，用于大规模高效模型服务。
   - 性能测试和基准测试
 
 - **路线图:**
-  - [Serving WG](https://github.com/kubernetes/community/blob/master/wg-serving/README.md)
+  - [Serving WG（已归档）](https://github.com/kubernetes/community/blob/main/archive/wg-serving/README.md)
 
 **详细内容请参见 [推理指南](./docs/inference/README.md)**，
-包含引擎（vLLM, SGLang, Triton, TGI）、平台（Dynamo, AIBrix, OME,
+包含引擎（vLLM, SGLang, Triton, TGI, DeepInfer）、平台（Dynamo, AIBrix, OME,
 Kthena, KServe）、无服务器解决方案（Knative, AWS SageMaker）的全面介绍，以及深入主题：
 [模型架构](./docs/inference/model-architectures.md) |
+[DeepInfer 与 deepseek-recipe](./docs/inference/deepseek-serving.md) |
 [AIBrix](./docs/inference/aibrix.md) |
 [无服务器](./docs/inference/serverless.md) |
 [P/D 分离](./docs/inference/pd-disaggregation.md) |
@@ -243,11 +308,13 @@ AI 网关为 LLM API 提供路由、负载均衡和管理，
 - **学习项目:**
   - AI 网关:
     - [`Gateway API Inference Extension`](https://github.com/kubernetes-sigs/gateway-api-inference-extension)
-    - [`Envoy AI Gateway`](https://github.com/envoyproxy/ai-gateway)
+    - [`Agent Router`](https://github.com/theagentrouter/agent-router): 原 Envoy AI
+      Gateway，2026-09 起为 Agentic AI Foundation（AAIF）项目
     - [`Istio`](https://github.com/istio/istio)
     - [`KGateway`](https://github.com/kgateway-dev/kgateway): 前称 Gloo
     - [`DaoCloud knoway`](https://github.com/knoway-dev/knoway)
-    - [`Higress`](https://github.com/alibaba/higress): 阿里巴巴
+    - [`Higress`](https://github.com/higress-group/higress): 阿里巴巴；2026-03 起为
+      CNCF Sandbox
     - [`Kong`](https://github.com/Kong/kong)
     - [`Semantic Router`](https://github.com/vllm-project/semantic-router): vLLM 项目
   - 原生智能体套件:
@@ -256,16 +323,27 @@ AI 网关为 LLM API 提供路由、负载均衡和管理，
   - Kubernetes 原生智能体平台:
     - [`KAgent`](https://github.com/kagent-dev/kagent): CNCF Sandbox - K8s 原生
       智能体编排
-    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): Volcano
-      生态系统中的智能体编排
+    - [`Volcano AgentCube`](https://github.com/volcano-sh/agentcube): 面向 Agent
+      会话与代码解释器的路由和 Kubernetes 沙箱生命周期管理
     - [`Volcano Kthena`](https://github.com/volcano-sh/kthena): Volcano 中的高级智能体调度
     - [`KubeEdge Sedna`](https://github.com/kubeedge/sedna): 边云协同 AI 与联邦学习
     - [`Kubernetes SIG Agent Sandbox`](https://github.com/kubernetes-sigs/agent-sandbox):
       AI 智能体的安全沙箱
+    - [`K8E`](https://github.com/xiaods/k8e): 自托管、单二进制的
+      Kubernetes 沙箱发行版，提供 Warm Pool，并可接入 gVisor、
+      Kata Containers 或 Firecracker 隔离
+    - [`Agent Substrate`](https://github.com/agent-substrate/substrate):
+      面向有状态智能体会话的核心系统和高密度 Kubernetes 运行时，支持
+      suspend/resume 与实时流量路由。v1.0.0，2026-11 起为 CNCF Sandbox。
+      专题：[Agent 沙箱项目全景](./agent-infra/sandbox-landscape-2026-11-zh.md)
+    - [`Google AX`](https://github.com/google/ax): 跑在 Agent Substrate 上的
+      智能体平台（`Task`、`Workspace`、`Gateway`、`Model`），v0.3.x 预览
     - [`Agent Infra Sandbox`](https://github.com/agent-infra/sandbox): 社区
       沙箱基础设施
-    - [`OpenKruise Agents`](https://github.com/openkruise/agents): 应用
-      生命周期智能体操作
+    - [`OpenKruise Agents`](https://github.com/openkruise/agents): Agent Sandbox
+      全生命周期，以及集群内数据面（L4/L7 策略、凭证注入、预热池弹性、休眠唤醒）。
+      v0.6.0 专题：
+      [中文简报](./agent-infra/sandbox-control-planes-zh.md)
     - [`ArgoCD Agent`](https://github.com/argoproj-labs/argocd-agent): 基于智能体
       的 GitOps 部署
   - 智能体开发框架:
@@ -287,6 +365,19 @@ AI 网关为 LLM API 提供路由、负载均衡和管理，
   - 智能体基础设施:
     - [`kube-agentic-networking`](https://github.com/kubernetes-sigs/kube-agentic-networking):
       Kubernetes 中智能体和工具的网络策略与治理
+    - [`Microsoft Execution Containers`](https://github.com/microsoft/mxc):
+      已 GA 的策略沙箱。一份 JSON 映射到进程、会话、WSL 和实验性微 VM。
+      专题：[中文简报](./agent-infra/sandbox-control-planes-zh.md)
+    - [`Strands Box`](https://github.com/strands-agents/box): 本地 macOS 预览。
+      Seatbelt 隔离加上 Dogwood 条件策略
+    - [`Anthropic Sandbox Runtime`](https://github.com/anthropics/sandbox-runtime):
+      不依赖容器或虚拟机的操作系统级文件与网络限制（`srt`：macOS Seatbelt、
+      Linux bubblewrap、Windows Filtering Platform）
+    - [`Microsoft NVX`](https://github.com/microsoft/nvx): 研究原型。基于 OpenVMM
+      的跨平台微 VM 沙箱（KVM、MSHV、WHP）
+    - **ACK Agent Sandbox 容器版**: 阿里云上的身份、出口策略、基线巡检和运行时
+      防护，叠在 OpenKruise Agents 数据面上。专题：
+      [中文简报](./agent-infra/sandbox-control-planes-zh.md)
     - **模型上下文协议 (MCP)**: 智能体间通信标准 (CNCF Tech Radar 2025: Adopt)
     - **Agent2Agent (A2A)**: 直接智能体通信模式
     - **ACP (智能体通信协议)**: 多智能体通信标准
@@ -309,12 +400,13 @@ AI 网关为 LLM API 提供路由、负载均衡和管理，
 
 - **社区倡议:**
   - [CNCF 智能体系统倡议](https://github.com/cncf/toc/issues/1746)
-  - [WG AI Integration](https://github.com/kubernetes/community/blob/master/wg-ai-integration/charter.md)
+  - [WG AI Integration 章程（已归档）](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/charter.md)
   - [CNCF Tech Radar 2025](https://radar.cncf.io/) - 智能体 AI 平台部分
 
 **参见 [AI 智能体平台指南](./agent-infra/README.md)**，全面了解智能体平台、
 框架、MCP 协议、智能体基础设施组件，以及在 Kubernetes 上构建和部署
-AI 智能体的详细学习路径。
+AI 智能体的详细学习路径。生产级分层架构请参见
+[Agent Infra 9 层 + 4 横切能力](./agent-infra/ai-agent-infra-9-layers-zh.md)。
 
 ---
 
@@ -389,6 +481,8 @@ LLM 评估平台（TruLens, Deepchecks）的全面介绍。
 
 ---
 
+<a name="roadmap"></a>
+
 ## 🗺️ 路线图
 
 有关计划功能、即将推出的主题以及关于此仓库可能包含或不包含内容的讨论，
@@ -412,14 +506,20 @@ LLM 评估平台（TruLens, Deepchecks）的全面介绍。
 
 - [CNCF 全景图](https://landscape.cncf.io/)
 - [Awesome LLMOps](https://awesome-llmops.inftyai.com/)
+- [Open Infra Index](https://github.com/deepseek-ai/open-infra-index)
+- [InfraTech](https://github.com/CalvinXKY/InfraTech)
 - [AI Infra Learning](https://github.com/cr7258/ai-infra-learning)
 - [AI Infra Learning Docs](https://github.com/ai-infra-learning/docs)
+- [Awesome AI Infrastructures](https://github.com/1duo/awesome-ai-infrastructures)
+- [AI Infra Landscape](https://github.com/tensorchord/ai-infra-landscape)
+- [Awesome LLMOps (GitHub)](https://github.com/InftyAI/Awesome-LLMOps)
+- [AI Fundamentals](https://github.com/ForceInjection/AI-fundamentals)
 - [CNCF TAG Workloads Foundation](https://github.com/cncf/toc/blob/main/tags/tag-workloads-foundation/README.md)
 - [CNCF TAG Infrastructure](https://github.com/cncf/toc/blob/main/tags/tag-infrastructure/README.md)
 - [CNCF AI Initiative](https://github.com/cncf/toc/issues?q=is%3Aissue%20state%3Aopen%20label%3Akind%2Finitiative)
-- Kubernetes [WG AI Gateway](https://github.com/kubernetes/community/blob/master/wg-ai-gateway/README.md)
-- Kubernetes [WG AI Conformance](https://github.com/kubernetes/community/blob/master/wg-ai-conformance/README.md)
-- Kubernetes [WG AI Integration](https://github.com/kubernetes/community/blob/master/wg-ai-integration/README.md)
+- Kubernetes [WG AI Gateway](https://github.com/kubernetes/community/blob/main/archive/wg-ai-gateway/README.md)（已归档）
+- Kubernetes [WG AI Conformance](https://github.com/kubernetes/community/blob/main/archive/wg-ai-conformance/README.md)（已归档）
+- Kubernetes [WG AI Integration](https://github.com/kubernetes/community/blob/main/archive/wg-ai-integration/README.md)（已归档）
 - [CNCF 智能体系统倡议](https://github.com/cncf/toc/issues/1746)
 - [CNCF Tech Radar 2025](https://radar.cncf.io/) - 智能体 AI 平台
 
@@ -431,13 +531,19 @@ LLM 评估平台（TruLens, Deepchecks）的全面介绍。
 
 以下是 AI 基础设施领域的一些重要会议：
 
-- AI_dev: 例如，[AI_dev EU 2025](https://aideveu2025.sched.com/)
-- [PyTorch Conference](https://pytorch.org/pytorchcon/) by PyTorch Foundation
-- KubeCon+CloudNativeCon AI+ML Track，
-  例如，[KubeCon NA 2025](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule-at-a-glance/)
-  和共同举办的活动 [Cloud Native + Kubernetes AI Day](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/co-located-events/cloud-native-kubernetes-ai-day/)
+- Open Source Summit：自 2026 年起 Linux Foundation 不再单独举办 AI_dev，相关内容并入
+  Open Source Summit 各站
+  （[2026 活动计划](https://www.linuxfoundation.org/press/linux-foundation-reveals-2026-global-events-program-advancing-open-source-ai-and-enabling-community-based-innovation)）
+- [PyTorch Conference](https://events.linuxfoundation.org/pytorch-conference/) by PyTorch Foundation
+- KubeCon + CloudNativeCon 的 AI 方向：
+  [KubeCon NA 2026](https://www.cncf.io/announcements/2026/08/10/cncf-reveals-kubecon-cloudnativecon-north-america-2026-schedule-adds-new-ai-inference-agentic-track/)
+  （盐湖城，2026-11-09 至 11-12）新增 AI Inference + Agentic 专题；
+  [KubeCon EU 2027](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/)
+  （巴塞罗那，2027-03-15 至 03-18）同期举办
+  [Cloud Native AI + Inference Day](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/co-located-events/cloud-native-ai-inference-day-europe/)
 - AICon in China by QCon
-- GOSIM(全球开源创新峰会): 例如，[GOSIM Hangzhou 2025](https://hangzhou2025.gosim.org/)
+- [GOSIM](https://gosim.org/)（全球开源创新峰会）：例如
+  [GOSIM Paris 2026](https://paris2026.gosim.org/)（2026-05-05 至 05-06）
 
 ## 📜 许可证
 

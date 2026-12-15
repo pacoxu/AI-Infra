@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-10-29
+last_updated: 2026-12-12
 tags: training, kubeflow, pytorch, tensorflow, ml-operators
 canonical_path: docs/training/kubeflow.md
 ---
@@ -37,7 +37,7 @@ the complete ML lifecycle:
   ML metadata and artifact tracking
 - <a href="https://github.com/kubeflow/mpi-operator">`MPI Operator`</a>:
   MPI-style distributed training support
-- <a href="https://github.com/kubeflow/training-operator">`Training Operator`</a>:
+- <a href="https://github.com/kubeflow/trainer">`Training Operator`</a>:
   Unified training operator for multiple frameworks
 
 ### Integration Components
@@ -58,10 +58,11 @@ the complete ML lifecycle:
 
 ## Kubeflow Training Operator
 
-The <a href="https://github.com/kubeflow/training-operator">`Training
+The <a href="https://github.com/kubeflow/trainer">`Training
 Operator`</a> (formerly TF Operator, PyTorch Operator, etc.) provides
 Kubernetes-native support for distributed training across multiple ML
-frameworks.
+frameworks. Its repository was renamed from `kubeflow/training-operator` to
+`kubeflow/trainer`, which now hosts Kubeflow Trainer v2.
 
 ### Supported Frameworks
 
@@ -89,6 +90,13 @@ frameworks.
 <a href="https://www.kubeflow.org/docs/components/training/trainer-v2/">`Kubeflow
 Trainer V2`</a> is the next generation training interface that simplifies
 distributed training on Kubernetes with a Python-first API.
+
+[Trainer v2.4.0](https://github.com/kubeflow/trainer/releases/tag/v2.4.0)
+adds DRA support for `TrainJob`; the new `OptimizationJob` API is still alpha.
+When upgrading from v2.0–v2.2, install
+[v2.3 first](https://github.com/kubeflow/trainer/releases/tag/v2.3.0).
+Let MPI-based TrainJobs finish before upgrading to v2.4: a suspended job created before the upgrade
+cannot resume with the new MPI environment variables because its JobSet is immutable.
 
 ### Key Features of Trainer V2
 
@@ -272,7 +280,7 @@ workflows. See [ArgoCD for AI Workloads](./argocd.md) for more details.
   Operator Documentation</a>
 - <a href="https://www.kubeflow.org/docs/components/training/trainer-v2/">Trainer
   V2 Documentation</a>
-- <a href="https://github.com/kubeflow/training-operator/tree/master/examples">Training
+- <a href="https://github.com/kubeflow/trainer/tree/master/examples">Training
   Operator Examples</a>
 
 ### Community Resources
@@ -331,7 +339,7 @@ workflows. See [ArgoCD for AI Workloads](./argocd.md) for more details.
 ## Contributing
 
 Contributions to Kubeflow and the Training Operator are welcome! See the
-<a href="https://github.com/kubeflow/training-operator/blob/master/CONTRIBUTING.md">contributing
+<a href="https://github.com/kubeflow/trainer/blob/master/CONTRIBUTING.md">contributing
 guide</a> for more information.
 
 ---

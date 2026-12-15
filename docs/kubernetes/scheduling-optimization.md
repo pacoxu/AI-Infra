@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-03-24
+last_updated: 2026-08-25
 tags: kubernetes, scheduling, optimization, large-scale
 canonical_path: docs/kubernetes/scheduling-optimization.md
 ---
@@ -102,7 +102,7 @@ pools to reduce scheduling conflicts and improve cache locality.
 
 - <a href="https://github.com/koordinator-sh/koordinator">`Koordinator`</a>:
   CNCF Sandbox project with colocation and QoS management
-- <a href="https://github.com/ai-dynamo/grove">`NVIDIA Grove`</a>: Gang
+- <a href="https://github.com/NVIDIA/grove">`NVIDIA Grove`</a>: Gang
   scheduling for AI workloads with topology awareness
 
 ### 1.3 Hierarchical Scheduling
@@ -367,11 +367,16 @@ preemptionPolicy: PreemptLowerPriority
 - <a href="https://github.com/kubernetes-sigs/kueue">`Kueue`</a>: Preemption
   within cohorts and borrowing limits
 
-### 2.5 Gang Scheduling
+### 2.5 Gang Scheduling and Workload-Aware Scheduling
 
 **Concept**: All-or-nothing scheduling for distributed workloads. Either all
 pods in a group are scheduled or none are, preventing partial scheduling and
 deadlocks.
+
+For AI and large batch workloads, gang scheduling is part of a broader
+**workload-aware scheduling** problem. The scheduler must decide not only
+"where should this Pod go?" but also "can this group run together, and which
+topology or queue policy should govern it?"
 
 **Use Cases:**
 
@@ -386,16 +391,47 @@ deadlocks.
 3. **Binding**: Schedule all pods simultaneously
 4. **Timeout**: Release resources if gang cannot be scheduled within timeout
 
-**Implementation:**
+**Key implementation routes:**
 
-- <a href="https://github.com/volcano-sh/volcano">`Volcano`</a>: PodGroup CRD
-  with minMember field for gang scheduling
-- <a href="https://github.com/ai-dynamo/grove">`NVIDIA Grove`</a>: Gang
-  scheduling optimized for NVIDIA GPUs
+- **Native `kube-scheduler` workload-aware scheduling**: Kubernetes v1.35
+  introduced the alpha Workload API and native gang scheduling. Kubernetes
+  v1.36 advanced this work with a dedicated PodGroup scheduling cycle,
+  topology-aware placement, workload-aware preemption, and Job controller
+  integration. In v1.37, the Workload/PodGroup core, gang scheduling, and
+  workload-aware preemption reach Beta; advanced topology and Job integration
+  remain Alpha. These paths are still disabled by default.
+- <a href="https://github.com/volcano-sh/volcano">`Volcano`</a>: Production
+  scheduling platform centered on `PodGroup`, queueing, fairness, preemption,
+  reclaim, and topology-aware placement for batch and AI clusters.
+- <a href="https://github.com/NVIDIA/grove">`NVIDIA Grove`</a> +
+  <a href="https://github.com/kai-scheduler/KAI-Scheduler">`KAI Scheduler`</a>:
+  Inference-oriented route for hierarchical gangs, startup ordering,
+  topology-aware placement, and multi-role serving systems.
 - <a href="https://github.com/kubernetes-sigs/kueue">`Kueue`</a>: Workload
-  admission control with gang scheduling
+  admission control and queueing, commonly paired with a scheduler that
+  performs placement.
 - <a href="https://github.com/kubernetes-sigs/lws">`LeaderWorkerSet (LWS)`</a>:
-  Kubernetes SIG Project with gang scheduling support
+  Kubernetes SIG workload abstraction for leader-worker applications. See the
+  [LWS high-priority KEP learning path](./lws-keps-learning-path.md) for
+  subgroup, startup ordering, per-replica gang, resizing, and multi-role
+  orchestration semantics.
+
+**How to interpret the major routes:**
+
+| Route | Layer | What it mainly solves | Best fit |
+| --- | --- | --- | --- |
+| Native `kube-scheduler` | Upstream scheduler evolution | Add Workload and PodGroup semantics, placement cycles, and workload-level preemption to Kubernetes | Evaluation and teams tracking upstream convergence |
+| `Volcano` | Unified scheduling platform | Combine gangs with queueing, quota, fairness, reclaim, and topology-aware scheduling | Shared AI clusters, batch and training, mixed tenancy |
+| `Grove + KAI` | Inference orchestration plus AI-aware scheduling | Express and place multi-role inference systems with hierarchical gangs and topology sensitivity | Disaggregated or multi-node inference |
+
+**Why this distinction matters:**
+
+- Native Kubernetes defines how workload semantics become part of the default
+  scheduler. Its v1.37 core APIs are Beta but opt-in, while several topology,
+  hierarchy, and controller-integration APIs remain Alpha.
+- `Volcano` combines gang placement with production queue and fairness policy.
+- `Grove` is an inference orchestration layer, not a drop-in scheduler; it
+  relies on a scheduling backend such as KAI Scheduler for placement.
 
 **Example (Volcano PodGroup):**
 
@@ -419,6 +455,37 @@ spec:
 - Use elastic gang scheduling (minMember < maxMember) when possible
 - Combine with coscheduling plugins for topology-aware placement
 - Monitor gang scheduling failures and adjust resource quotas
+- Choose the scheduling layer deliberately: evaluate native Kubernetes for
+  upstream convergence, use `Volcano` for integrated queue and fairness
+  control, and use `Grove + KAI` for inference-system orchestration
+
+#### Native Workload-Aware Scheduling in Kubernetes v1.37
+
+Kubernetes v1.37 promotes the Workload and PodGroup core APIs, gang
+scheduling, and workload-aware preemption to Beta. The scheduler treats a
+PodGroup as a queueing and scheduling unit, verifies that at least `minCount`
+members fit, and then binds the group atomically. Mutable `minCount` provides a
+foundation for elastic gangs.
+
+This path remains opt-in: `GenericWorkload` is Beta but disabled by default.
+The older `GangScheduling` and `WorkloadAwarePreemption` gates are folded into
+`GenericWorkload`. Clusters that tested v1.36 must also migrate away from the
+removed `scheduling.k8s.io/v1alpha2` API before upgrading.
+
+The following related capabilities have different maturity levels:
+
+- `DRAWorkloadResourceClaims` is Beta and lets a PodGroup share one
+  ResourceClaim across its Pods.
+- `TopologyAwareWorkloadScheduling`, `CompositePodGroup`, and
+  `WorkloadWithJob` remain Alpha and disabled by default.
+- JobSet, LeaderWorkerSet, RayJob, Kueue, and other external controllers do not
+  gain automatic integration merely because the core APIs reached Beta.
+
+Use [the v1.37 DRA and WAS release notes](./sig-release/v1.37/release.md) for
+the component-level feature-gate matrix and rollout checklist. If Kueue,
+Volcano, or another batch scheduler is already installed, assign clear owners
+for admission/quota, gang semantics, node placement, and device allocation so
+two systems do not control the same decision layer.
 
 ### 2.6 Topology-Aware Scheduling
 
@@ -464,7 +531,7 @@ topology can degrade performance by 30-50% or more:
   scheduling with node labels
 - <a href="https://github.com/volcano-sh/volcano">`Volcano`</a>: Gang scheduling
   with topology plugin
-- <a href="https://github.com/NVIDIA/KAI-Scheduler">`NVIDIA KAI Scheduler`</a>:
+- <a href="https://github.com/kai-scheduler/KAI-Scheduler">`KAI Scheduler`</a>:
   GPU-optimized topology-aware scheduling
 - **Kubernetes Topology Manager**: NUMA-aware pod placement
 
@@ -623,13 +690,16 @@ are becoming tightly coupled platform concerns. For platform teams, this means
 GPU should be treated as a schedulable resource layer, not only a node-level
 device flag.
 
+For the full platform decision matrix across HAMi, MIG, time-slicing, MPS,
+vGPU, and DRA, see [HAMi / MIG / GPU Sharing](./hami-gpu-sharing.md).
+
 | Option | Best For | Main Trade-offs |
 | --- | --- | --- |
 | MIG (hardware partitioning) | Strong isolation and predictable slices | Static partitioning, lower elasticity for mixed workloads |
 | Time-slicing / MPS | Higher utilization for bursty inference | Weaker isolation and noisy-neighbor risk |
-| HAMI | Multi-tenant sharing with scheduler-visible GPU fractions | Extra control-plane complexity and compatibility validation |
+| HAMi | Multi-tenant sharing with scheduler-visible GPU fractions | Extra control-plane complexity and compatibility validation |
 
-**When HAMI is worth evaluating:**
+**When HAMi is worth evaluating:**
 
 - You need multi-tenant GPU sharing beyond basic MIG partitioning
 - You need scheduler-visible sharing ratios/quotas for mixed workloads
@@ -637,7 +707,7 @@ device flag.
 
 **Guardrails (keep adoption pragmatic):**
 
-- Treat HAMI as an optional implementation, not a mandatory architecture layer
+- Treat HAMi as an optional implementation, not a mandatory architecture layer
 - Validate compatibility matrix in staging first: Kubernetes version, driver,
   container runtime, CUDA stack, and observability pipeline
 - Benchmark against your baseline (`MIG + native scheduler` or
@@ -896,10 +966,10 @@ SLA-based scheduling complements other optimization strategies:
   Scheduler`</a>: ByteDance, high-throughput scheduling
 - <a href="https://github.com/apache/yunikorn-core">`Apache YuniKorn`</a>:
   Apache, DRF and multi-tenancy
-- <a href="https://github.com/NVIDIA/kai-scheduler">`NVIDIA Kai
-  Scheduler`</a>: NVIDIA, GPU-optimized scheduling
-- <a href="https://github.com/ai-dynamo/grove">`NVIDIA Grove`</a>: Gang
-  scheduling for AI workloads
+- <a href="https://github.com/kai-scheduler/KAI-Scheduler">`KAI
+  Scheduler`</a>: Kubernetes-native scheduling for AI workloads
+- <a href="https://github.com/NVIDIA/grove">`NVIDIA Grove`</a>: Hierarchical
+  gang orchestration and autoscaling for AI inference
 
 **Device Management:**
 
@@ -907,8 +977,8 @@ SLA-based scheduling complements other optimization strategies:
   Dynamic Resource Allocation for Kubernetes
 - <a href="https://github.com/containerd/nri">`NRI`</a>: Node Resource
   Interface for containerd
-- <a href="https://github.com/Project-HAMi/HAMi">`HAMI`</a>: CNCF Sandbox,
-  GPU sharing
+- <a href="https://github.com/Project-HAMi/HAMi">`HAMi`</a>: GPU sharing and
+  accelerator virtualization
 
 **Monitoring:**
 
@@ -925,6 +995,7 @@ SLA-based scheduling complements other optimization strategies:
   Preemption](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)
 - [Dynamic Resource Allocation
   (DRA)](./dra.md)
+- [LWS High-Priority KEP Learning Path](./lws-keps-learning-path.md)
 
 ## RoadMap (Ongoing Proposals)
 

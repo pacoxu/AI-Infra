@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-05-12
+last_updated: 2026-12-14
 tags: kubernetes, pod, lifecycle, scheduling, restart-policy, KEP-5307, KEP-5532
 canonical_path: docs/kubernetes/pod-lifecycle.md
 ---
@@ -34,7 +34,9 @@ for several key reasons:
 
 ## Pod Lifecycle Overview
 
-This overview is now split into four focused diagrams for readability:
+Use the [overview](../../diagrams/pod-lifecycle.png) for the big picture or one of the four views below.
+To regenerate the four focused views, run `python3 scripts/generate_pod_lifecycle_diagrams.py`
+with Pillow and Arial or DejaVu Sans installed.
 
 ### 1. APIServer And External Interfaces
 
@@ -52,7 +54,7 @@ This overview is now split into four focused diagrams for readability:
 
 ![pod-lifecycle-probe-hook](../../diagrams/pod-lifecycle-probe-hook.png)
 
-Updated for Kubernetes v1.36. The diagram now includes `SchedulingGates`,
+The Kubernetes v1.37 views include `SchedulingGates`,
 `PodReadyToStartContainers`, container-level restart rules,
 `RestartAllContainers`, `DisruptionTarget`, sidecar shutdown ordering, and
 Pod resize conditions.
@@ -89,11 +91,10 @@ Reality Check" - [KubeCon NA 2025](https://sched.co/28D8Z)*
 
 ---
 
-## Pod Lifecycle Highlights (Kubernetes 1.36)
+## Pod Lifecycle Highlights (Kubernetes 1.37)
 
-By Kubernetes 1.36, several Pod lifecycle enhancements are either stable or
-enabled by default, and they are important enough to model directly in the
-diagram and in day-2 troubleshooting:
+The [v1.37.4 feature gates](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/features/kube_features.go)
+are the baseline for the diagrams and runbook below.
 
 <img src="https://github.com/user-attachments/assets/1cc61c54-6cde-4bda-ab88-6c6568aa51b0" alt="restartPolicy may be enough">
 
@@ -115,7 +116,8 @@ certain conditions are met, preventing premature scheduling.
 
 ### 2. Container Restart Rules (KEP-5307)
 
-**Status**: FEATURE STATE: Kubernetes v1.35 [beta] (enabled by default)
+**Status**: Alpha in 1.34, Beta (enabled by default) since Kubernetes 1.35
+(`ContainerRestartRules` feature gate)
 
 [KEP-5307](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/5307-container-restart-policy/README.md)
 introduces fine-grained container-level restart policy rules with more
@@ -137,8 +139,8 @@ flexibility than the traditional Pod-level `restartPolicy`.
   - **Restart**: Traditional container-level restart without Pod termination
   - **RestartAllContainers**: Restart all containers in the Pod, including
     init containers (see KEP-5532)
-  - **TerminatePod** (TBD): Terminate the entire Pod
-  - **Complete** (TBD): Treat the container as completed
+  - **TerminatePod** and **Complete** are proposals, not accepted values in the
+    [v1.37.4 API](https://github.com/kubernetes/kubernetes/blob/v1.37.4/staging/src/k8s.io/api/core/v1/types.go).
 
 #### Benefits
 
@@ -154,7 +156,8 @@ policies](https://mp.weixin.qq.com/s/X_yhEtvkYh2RSp1F0p1UZA), including:
 
 ### 3. RestartAllContainers Action (KEP-5532)
 
-**Status**: FEATURE STATE: Kubernetes v1.36 [beta] (enabled by default)
+**Status**: Alpha in 1.35, Beta (enabled by default) since Kubernetes 1.36
+(`RestartAllContainersOnContainerExits` feature gate)
 
 [KEP-5532](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/5532-restart-all-containers-on-container-exits/README.md)
 introduces a new action that can be triggered by container exits: restarting
@@ -178,21 +181,19 @@ all containers in a Pod.
 3. **Coordinated updates**: Enable containers to coordinate restarts when
    certain conditions are met
 
-### 4. Additional Conditions And Resize Signals Reflected In The v1.36 Diagram
+### 4. Conditions and Resize Signals
 
-- **`PodReadyToStartContainers`**: A kubelet-managed condition that becomes
-  visible by default in Kubernetes 1.36 once sandbox creation, networking,
-  volume mounts, and dynamic resource allocation are complete.
+- **`PodReadyToStartContainers`**: The kubelet sets this condition once the Pod sandbox and
+  networking are ready; it does not mean that application containers have started.
 - **`DisruptionTarget`**: Indicates the Pod is about to be terminated because
   of disruption such as eviction, preemption, or garbage collection.
 - **`PodResizePending` / `PodResizeInProgress`**: Expose in-place resize
   progress directly on the Pod.
-- **Pod-level in-place resize**: Pod-level resources in `spec.resources`
-  reached Beta in Kubernetes 1.36. Pod-level resource changes are applied
-  in-place, while each container's `resizePolicy` still decides whether a
-  container restart is required for specific CPU or memory changes.
+- **Pod-level in-place resize**: Declaring `spec.resources` (`PodLevelResources`) has been Beta since v1.34.
+  Resizing that budget on a running Pod (`InPlacePodLevelResourcesVerticalScaling`) became Beta in v1.36.
+  Both are enabled by default in v1.37.4. A container's `resizePolicy` applies when its own requests or limits change.
 
-## Restart Decision Runbook (Kubernetes 1.36)
+## Restart Decision Runbook (Kubernetes 1.37)
 
 In production incidents, "Pod restarted" often mixes different events. Use this
 matrix first, then decide remediation:
@@ -608,7 +609,7 @@ containers can become sidecar containers with the new restart policy "always".
 
 ![pod-lifecycle-probe-hook](../../diagrams/pod-lifecycle-probe-hook.png)
 
-已按 Kubernetes v1.36 更新图示，补入了 `SchedulingGates`、
+Kubernetes v1.37 图示包括 `SchedulingGates`、
 `PodReadyToStartContainers`、容器级重启规则、`RestartAllContainers`、
 `DisruptionTarget`、sidecar 终止顺序，以及 Pod resize 条件。
 
@@ -639,10 +640,10 @@ Reality Check" - [KubeCon NA 2025](https://sched.co/28D8Z)*
 
 ---
 
-## Pod 生命周期的关键增强（Kubernetes 1.36）
+## Pod 生命周期的关键增强（Kubernetes 1.37）
 
-到 Kubernetes 1.36 为止，多个 Pod 生命周期相关增强已经进入 stable 或默认开启
-的 beta，值得直接体现在生命周期图和日常排障模型里：
+下列图示和排障说明以
+[v1.37.4 特性门控](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/features/kube_features.go)为准。
 
 <img src="https://github.com/user-attachments/assets/1cc61c54-6cde-4bda-ab88-6c6568aa51b0" alt="restartPolicy 可能就足够了">
 
@@ -663,7 +664,8 @@ SchedulingGates 允许您控制何时应调度 Pod。通过添加调度门控，
 
 ### 2. Container Restart Rules（容器重启规则，KEP-5307）
 
-**状态**：FEATURE STATE: Kubernetes v1.35 [beta]（默认开启）
+**状态**：1.34 Alpha，自 Kubernetes 1.35 起 Beta 并默认开启
+（`ContainerRestartRules` feature gate）
 
 [KEP-5307](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/5307-container-restart-policy/README.md)
 引入了细粒度的容器级重启策略规则，比传统的 Pod
@@ -683,8 +685,8 @@ SchedulingGates 允许您控制何时应调度 Pod。通过添加调度门控，
   - **Restart（重启）**：传统的容器级重启，不终止 Pod
   - **RestartAllContainers（重启所有容器）**：重启 Pod
     中的所有容器，包括 init 容器（参见 KEP-5532）
-  - **TerminatePod（待定）**：终止整个 Pod
-  - **Complete（待定）**：将容器视为已完成
+  - **TerminatePod** 和 **Complete** 仍是提案，不是
+    [v1.37.4 API](https://github.com/kubernetes/kubernetes/blob/v1.37.4/staging/src/k8s.io/api/core/v1/types.go) 支持的动作。
 
 #### 优势
 
@@ -696,7 +698,8 @@ SchedulingGates 允许您控制何时应调度 Pod。通过添加调度门控，
 
 ### 3. RestartAllContainers Action（重启所有容器动作，KEP-5532）
 
-**状态**：FEATURE STATE: Kubernetes v1.36 [beta]（默认开启）
+**状态**：1.35 Alpha，自 Kubernetes 1.36 起 Beta 并默认开启
+（`RestartAllContainersOnContainerExits` feature gate）
 
 [KEP-5532](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/5532-restart-all-containers-on-container-exits/README.md)
 引入了一个可以由容器退出触发的新动作：重启 Pod 中的所有容器。
@@ -715,19 +718,18 @@ SchedulingGates 允许您控制何时应调度 Pod。通过添加调度门控，
 2. **依赖管理**：当关键 sidecar 失败时，重启所有容器以确保一致状态
 3. **协调更新**：使容器能够在满足某些条件时协调重启
 
-### 4. v1.36 图中额外体现的条件与 Resize 信号
+### 4. Pod 条件与原地调整信号
 
-- **`PodReadyToStartContainers`**：kubelet 管理的条件；在 Kubernetes 1.36
-  默认可见，表示 sandbox 创建、网络配置、卷挂载以及动态资源分配已经完成。
+- **`PodReadyToStartContainers`**：kubelet 在 Pod 沙箱和网络就绪后设置此条件，并不表示应用容器已经启动。
 - **`DisruptionTarget`**：表示 Pod 即将因为驱逐、抢占或垃圾回收等 disruption
   而终止。
 - **`PodResizePending` / `PodResizeInProgress`**：直接在 Pod 上暴露原地 resize
   的进度。
-- **Pod 级原地 resize**：`spec.resources` 的 Pod 级资源原地调整在 Kubernetes
-  1.36 进入 Beta。Pod 级资源本身原地生效，但每个容器的 `resizePolicy`
-  仍决定特定 CPU / memory 变化是否需要重启容器。
+- **Pod 级原地调整**：声明 `spec.resources`（`PodLevelResources`）自 v1.34 起为 Beta；
+  运行时调整这份预算（`InPlacePodLevelResourcesVerticalScaling`）在 v1.36 进入 Beta。
+  两者在 v1.37.4 均默认开启。容器自身的资源配置变化时，才按该容器的 `resizePolicy` 判断是否需要重启。
 
-## 重启判定 Runbook（Kubernetes 1.36）
+## 重启判定 Runbook（Kubernetes 1.37）
 
 在生产故障里，“Pod 重启了”常常混淆了多种事件。建议先用下表判定，再决定处理动作：
 

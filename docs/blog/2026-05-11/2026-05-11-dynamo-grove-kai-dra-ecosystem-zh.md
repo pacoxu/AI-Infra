@@ -8,8 +8,8 @@ source_urls:
   - https://github.com/ai-dynamo/dynamo
   - https://github.com/ai-dynamo/grove
   - https://github.com/ai-dynamo/nixl
-  - https://docs.nvidia.com/dynamo/latest/kubernetes-deployment/multinode/grove
-  - https://docs.nvidia.com/dynamo/dev/kubernetes-deployment/deployment-guide/installation-guide
+  - https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/grove.md
+  - https://docs.nvidia.com/dynamo/latest/kubernetes/installation/install-dynamo
   - https://github.com/kai-scheduler/KAI-Scheduler
   - https://github.com/kubernetes-sigs/lws
   - https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu
@@ -658,14 +658,14 @@ Grove + KAI Scheduler + GPU DRA Driver
 - [Dynamo GitHub](https://github.com/ai-dynamo/dynamo)
 - [Grove GitHub](https://github.com/ai-dynamo/grove)
 - [NIXL GitHub](https://github.com/ai-dynamo/nixl)
-- [NVIDIA Dynamo: Grove 文档](https://docs.nvidia.com/dynamo/latest/kubernetes-deployment/multinode/grove)
-- [NVIDIA Dynamo: Installation Guide](https://docs.nvidia.com/dynamo/dev/kubernetes-deployment/deployment-guide/installation-guide)
+- [NVIDIA Dynamo: Grove 文档](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/docs/kubernetes/grove.md)
+- [NVIDIA Dynamo: Installation Guide](https://docs.nvidia.com/dynamo/latest/kubernetes/installation/install-dynamo)
 - [KAI Scheduler GitHub](https://github.com/kai-scheduler/KAI-Scheduler)
 - [LWS GitHub](https://github.com/kubernetes-sigs/lws)
 - [Koordinator GitHub](https://github.com/koordinator-sh/koordinator)
-- [Koordinator: Gang Scheduling](https://koordinator.sh/docs/user-manuals/gang-scheduling/)
-- [Koordinator: Capacity Scheduling](https://koordinator.sh/docs/v1.5/user-manuals/capacity-scheduling/)
-- [Koordinator: Network Topology Aware Scheduling](https://koordinator.sh/docs/user-manuals/network-topology-aware-scheduling/)
+- [Koordinator: Gang Scheduling](https://koordinator.sh/docs/user-manuals/gang-scheduling)
+- [Koordinator: Hierarchical Elastic Quota](https://koordinator.sh/docs/user-manuals/capacity-scheduling)
+- [Koordinator: Network Topology Aware Scheduling](https://koordinator.sh/docs/user-manuals/network-topology-aware-scheduling)
 - [DRA Driver for NVIDIA GPUs](https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu)
 - [NVIDIA AICR GitHub](https://github.com/NVIDIA/aicr)
 - [NVIDIA GPU Operator GitHub](https://github.com/NVIDIA/gpu-operator)

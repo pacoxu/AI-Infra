@@ -1,8 +1,8 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-05-09
-tags: kubernetes, ai-infrastructure, scheduling, resource-management
+last_updated: 2026-12-11
+tags: kubernetes, ai-infrastructure, scheduling, resource-management, topology-aware-scheduling
 canonical_path: docs/kubernetes/README.md
 ---
 
@@ -11,6 +11,16 @@ canonical_path: docs/kubernetes/README.md
 Comprehensive guides for running AI workloads on Kubernetes, covering
 container lifecycle, scheduling optimization, resource management, and
 workload isolation.
+
+## AI/ML SIGs and Working Groups
+
+This 10 December 2026 snapshot shows which Special Interest Groups (SIGs)
+and Working Groups (WGs) support AI/ML workloads, and where the work of
+four archived WGs continues.
+
+![Kubernetes AI/ML SIGs, active WGs, and archived WG successors](../../diagrams/kubernetes-ai-ml-sigs-wgs.png)
+
+[Editable SVG](../../diagrams/kubernetes-ai-ml-sigs-wgs.svg)
 
 ## Learning Path
 
@@ -27,6 +37,9 @@ workload isolation.
 - **[Pod Startup Speed Optimization](./pod-startup-speed.md)**: Strategies
   for accelerating pod startup including image optimization, scheduling
   improvements, and GPU workload considerations
+- **[GPU Pod Cold Start](./gpu-pod-cold-start.md)**: Strategies to minimize
+  cold-start latency for GPU Pods, with an editable startup critical-path
+  diagram
 
 ### Advanced Topics
 
@@ -34,8 +47,14 @@ workload isolation.
 
 - **[Scheduling Optimization](./scheduling-optimization.md)**: Comprehensive
   guide covering high-throughput scheduling, multi-scheduler patterns,
-  gang scheduling, topology-aware scheduling, load balancing, and
-  descheduling strategies
+  native workload-aware scheduling, gang scheduling, topology-aware
+  scheduling, load balancing, and descheduling strategies
+- **[LWS High-Priority KEP Learning Path](./lws-keps-learning-path.md)**:
+  Structured reading path for subgroup topology, startup ordering, per-replica
+  gang scheduling, worker resizing, and DisaggregatedSet orchestration
+- **[TAS Validation Report](./tas-validation.md)**: Topology-aware scheduling
+  validation plan, A/B experiment checklist, strategy matrix, and next-stage
+  decision gates for AI workloads
 - **[Swap Memory Management](./swap-memory-management.md)**: Practical guide to
   kubelet swap behaviors (`NoSwap`/`LimitedSwap`), observability, and memory
   pressure tuning in Kubernetes
@@ -44,9 +63,21 @@ workload isolation.
 - **[DRA Driver Feature Matrix](./dra-driver-feature-matrix.md)**: Public DRA
   implementation ecosystem mapped to explicit Beta / GA feature signals,
   active WIP, and current public gaps
+- **[DRA Performance Testing](./dra-performance-testing.md)**: Testing
+  strategies, metrics, and infrastructure used to validate DRA performance and
+  scalability
+- **[DRA + Kueue KWOK-only PoC](./dra-kueue-kwok-poc.md)**: Reproducible
+  Kubernetes 1.36 control-plane baseline for DRA allocation, Kueue admission,
+  borrowing, reclaim, failure recovery, and scale
+- **[DRA + Kueue KWOK-only Results](./dra-kueue-kwok-results.md)**: Three-round
+  acceptance contract, result status, failure attribution, and MultiKueue
+  consumer boundary
 - **[NVIDIA GPU Operator](./nvidia-gpu-operator.md)**: Automated GPU driver
   installation, device plugin deployment, DRA driver integration, and GPU
   monitoring with DCGM
+- **[HAMi / MIG / GPU Sharing](./hami-gpu-sharing.md)**: Systematic guide to
+  GPU partition, time-sharing, and isolation — HAMi, MIG, MPS, vGPU, DRA
+  selection matrices, dynamic MIG trade-offs, and queue integration
 - **[NVIDIA AI Cluster Runtime (AICR)](./nvidia-aicr.md)**: CLI tooling for
   generating optimized, validated, and reproducible GPU-accelerated Kubernetes
   cluster recipes across EKS, GKE, and self-managed clusters
@@ -56,6 +87,12 @@ workload isolation.
   remediation strategies
 - **[Node Resource Interface (NRI)](./nri.md)**: Fine-grained container
   resource management at the runtime level
+- **[Kubernetes v1.37 DRA and WAS Release Notes](./sig-release/v1.37/release.md)**:
+  AI-infrastructure-focused review of DRA migration and device management,
+  Workload-Aware Scheduling Beta, feature gates, and upgrade risks
+- **[Kubernetes v1.36 Release Article (Chinese)](./sig-release/v1.36/release.md)**:
+  Release-day walkthrough of v1.36 themes, DRA updates, and Workload-Aware
+  Scheduling progress
 - **[Kubernetes v1.36 AI Infra Highlights](./v1.36-ai-infra-highlights.md)**:
   Curated v1.36 release signals focused on AI infrastructure relevance,
   upgrade risks, and recommended actions
@@ -66,6 +103,9 @@ workload isolation.
   isolation techniques including cgroups, security contexts, user namespaces,
   VM-based isolation (Kata Containers, gVisor), and checkpoint/restore for
   AI workloads
+- **[Kubernetes v1.38 Agent Execution Environment (Chinese)](../blog/2026-11-26/2026-11-26-kubernetes-v1.38-agent-execution-environment_zh.md)**:
+  Dynamic Containers, node-local volumes, Pod-level resources, authorization
+  guardrails, control-plane scaling, and Volcano AgentCube
 
 #### Scalability and Large-Scale Clusters
 
@@ -81,12 +121,18 @@ workload isolation.
 
 1. Start with [Scheduling Optimization](./scheduling-optimization.md) for
    production patterns
-2. Review [DRA](./dra.md) and [NVIDIA GPU Operator](./nvidia-gpu-operator.md)
-   for GPU resource management
-3. Explore [NRI](./nri.md) for fine-grained container control
-4. Understand [Pod Lifecycle](./pod-lifecycle.md) for debugging
-5. Use [Swap Memory Management](./swap-memory-management.md) when tuning
+2. Use the [LWS KEP Learning Path](./lws-keps-learning-path.md) for
+   leader-worker, subgroup, gang, and multi-role workload semantics
+3. Review [TAS Validation](./tas-validation.md) when evaluating topology-aware
+   scheduling for training, inference, or `GPU + NIC` workloads
+4. Review [DRA](./dra.md), [NVIDIA GPU Operator](./nvidia-gpu-operator.md),
+   and [HAMi / GPU Sharing](./hami-gpu-sharing.md) for GPU resource management
+5. Explore [NRI](./nri.md) for fine-grained container control
+6. Understand [Pod Lifecycle](./pod-lifecycle.md) for debugging
+7. Use [Swap Memory Management](./swap-memory-management.md) when tuning
    kubelet behavior under memory pressure
+8. Review [Kubernetes v1.37 DRA and WAS Release Notes](./sig-release/v1.37/release.md)
+   before testing native PodGroup scheduling or DRA-backed extended resources
 
 ### For Platform Engineers
 
@@ -103,12 +149,14 @@ workload isolation.
    GPU workloads
 2. Review [NVIDIA GPU Operator](./nvidia-gpu-operator.md) for GPU setup and
    monitoring
-3. Use [NVIDIA AICR](./nvidia-aicr.md) for validated, reproducible cluster
+3. Use [HAMi / MIG / GPU Sharing](./hami-gpu-sharing.md) when choosing between
+   full GPUs, MIG, time-slicing, MPS, vGPU, HAMi, and DRA-backed devices
+4. Use [NVIDIA AICR](./nvidia-aicr.md) for validated, reproducible cluster
    recipes on EKS, GKE, or self-managed clusters
-4. Study [GPU Fault Detection](./gpu-fault-detection.md) for production
+5. Study [GPU Fault Detection](./gpu-fault-detection.md) for production
    reliability and automated recovery
-5. Study [Isolation Guide](./isolation.md) for checkpoint/restore
-6. Understand [DRA](./dra.md) for complex device requirements
+6. Study [Isolation Guide](./isolation.md) for checkpoint/restore
+7. Understand [DRA](./dra.md) for complex device requirements
 
 ## Related Topics
 
