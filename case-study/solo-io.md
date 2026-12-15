@@ -1,8 +1,17 @@
+---
+status: Active
+maintainer: pacoxu
+last_updated: 2026-11-03
+tags: case-study, cloud-native, open-source, solo-io
+canonical_path: case-study/solo-io.md
+---
+
 # Solo.io 云原生开源案例（全景版）
 
 ## 一句话结论
 
-Solo.io 从 Istio maintainer 级参与出发，把 `Gloo → kgateway` 做成云原生 API / AI Gateway，再延伸到 `kagent` 与 Agent Registry / Gateway / agentevals 的 Agent 运行栈。
+Solo.io 从 Istio maintainer 级参与出发，把 `Gloo → kgateway` 做成云原生 API / AI Gateway，再延伸到 `kagent` 与 Agent
+Registry / Gateway / agentevals 的 Agent 运行栈。
 
 ## 关键观察
 

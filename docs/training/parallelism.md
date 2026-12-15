@@ -278,7 +278,7 @@ parallelism_config = {
 For a model with M parameters trained on N GPUs:
 
 | Strategy | Memory per GPU | Communication Volume |
-|----------|----------------|---------------------|
+| ---------- | ---------------- | --------------------- |
 | DP | M + Optimizer + Gradients | Gradients only |
 | FSDP | M/N + Optimizer/N + Gradients/N | Parameters + Gradients |
 | CP | Reduced by sequence sharding | K-V in attention |
@@ -292,7 +292,7 @@ For a model with M parameters trained on N GPUs:
 ### When to Use Each Strategy
 
 | Use Case | Recommended Strategy |
-|----------|---------------------|
+| ---------- | --------------------- |
 | Model fits in single GPU | DP (DDP) |
 | Model too large for single GPU | FSDP or Model Parallel |
 | Long context lengths (>8K) | CP + FSDP |
@@ -318,12 +318,12 @@ For a model with M parameters trained on N GPUs:
   TP, PP, and CP.
 - [`Megatron-LM`](https://github.com/NVIDIA/Megatron-LM):
   NVIDIA's framework with advanced parallelism techniques
-- [`DeepSpeed`](https://github.com/microsoft/DeepSpeed):
+- [`DeepSpeed`](https://github.com/deepspeedai/DeepSpeed):
   Microsoft's optimization library with ZeRO (similar to FSDP)
 
 ### Training Operators
 
-- [`Kubeflow Training Operator`](https://github.com/kubeflow/training-operator):
+- [`Kubeflow Training Operator`](https://github.com/kubeflow/trainer):
   Kubernetes-native operator supporting distributed PyTorch training
 - [`Volcano`](https://github.com/volcano-sh/volcano):
   Batch scheduling with gang scheduling for multi-GPU jobs

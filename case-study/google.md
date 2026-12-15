@@ -1,3 +1,11 @@
+---
+status: Active
+maintainer: pacoxu
+last_updated: 2026-11-03
+tags: case-study, cloud-native, open-source, google
+canonical_path: case-study/google.md
+---
+
 # Google 云原生开源案例（全景版）
 
 ## 一句话结论
@@ -91,7 +99,7 @@ flowchart TB
   class U1,U2,U3 base;
 ```
 
-## 可编辑开源全景图（Mermaid）
+## 分层项目全景图（Mermaid）
 
 ```mermaid
 flowchart TB
@@ -168,7 +176,7 @@ flowchart TB
 ## 补充：Google 生态重点项目（可纳入全景图）
 
 - [kubernetes-sigs/kueue](https://github.com/kubernetes-sigs/kueue)
-- [google/dranet](https://github.com/google/dranet)
+- [google/dranet](https://github.com/google/dranet)（已归档，项目已迁至下一行的 kubernetes-sigs/dranet）
 - [kubernetes-sigs/dranet](https://github.com/kubernetes-sigs/dranet)
 - [kubeflow/kubeflow](https://github.com/kubeflow/kubeflow)
 - [SchedMD/slurm](https://github.com/SchedMD/slurm)

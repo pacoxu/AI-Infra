@@ -1,8 +1,17 @@
+---
+status: Active
+maintainer: pacoxu
+last_updated: 2026-11-03
+tags: case-study, cloud-native, open-source, huawei
+canonical_path: case-study/huawei.md
+---
+
 # 华为云（Huawei）云原生开源案例（全景版）
 
 ## 一句话结论
 
-华为云原生「三驾马车」是 **Karmada（多集群）+ Volcano（批/AI 调度）+ KubeEdge（边云）**；周围补齐 kmesh / kuasar / Sermant / openGemini，AI 侧有 vLLM Ascend 与 Kthena / AgentCube。
+华为云原生「三驾马车」是 **Karmada（多集群）+ Volcano（批/AI 调度）+ KubeEdge（边云）**；周围补齐 kmesh / kuasar / Sermant / openGemini，
+AI 侧有 vLLM Ascend 与 Kthena / AgentCube。
 
 ## 分析基线
 

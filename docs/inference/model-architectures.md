@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2025-10-30
+last_updated: 2026-11-13
 tags: inference, llm, model-architecture, moe, dense, llama, qwen, deepseek, flux
 canonical_path: docs/inference/model-architectures.md
 ---
@@ -74,7 +74,7 @@ performance for open-source dense models.
 **Key Specifications (Llama 3.1):**
 
 | Model | Parameters | Hidden Size | Layers | Attention Heads | KV Heads |
-|-------|-----------|-------------|--------|-----------------|----------|
+| ------- | ----------- | ------------- | -------- | ----------------- | ---------- |
 | Llama 3.1 8B | 8B | 4096 | 32 | 32 | 8 |
 | Llama 3.1 70B | 70B | 8192 | 80 | 64 | 8 |
 | Llama 3.1 405B | 405B | 16384 | 126 | 128 | 8 |
@@ -125,27 +125,26 @@ For comprehensive details on MoE architectures, see
 
 ### Llama 4
 
-**Note:** Llama 4 is anticipated but not yet released. All specifications
-presented here are hypothetical and based on expected architectural trends
-in MoE evolution from Llama 3. These details should be verified against
-official documentation when the model is released.
+Meta released Llama 4 on 2025-04-05 as its first open-weight, natively
+multimodal model family built on a Mixture-of-Experts architecture
+([Meta AI announcement](https://ai.meta.com/blog/llama-4-multimodal-intelligence/)).
 
-Llama 4 is expected to represent Meta's evolution to Mixture-of-Experts
-architecture, combining the architectural advances of Llama 3 with sparse
-expert activation for improved efficiency and scale.
+| Model | Active params | Experts | Total params | Context window |
+| --- | --- | --- | --- | --- |
+| Llama 4 Scout | 17B | 16 | 109B | 10M tokens |
+| Llama 4 Maverick | 17B | 128 routed + 1 shared | 400B | 1M tokens |
+| Llama 4 Behemoth (announced teacher model; no public weights) | 288B | 16 | ~2T | - |
 
 **Architecture Characteristics:**
 
-- **Model Type:** MoE transformer (decoder-only)
-- **Expert Configuration:** Multiple specialized expert networks
-- **Routing Strategy:** Top-K expert selection per token
-- **Total Parameters:** Significantly larger than Llama 3, but with
-  comparable active parameters per token
-- **Core Features:**
-  - Inherits GQA from Llama 3 architecture
-  - RoPE positional embeddings
-  - SwiGLU activation in expert networks
-  - Load-balanced routing for expert utilization
+- **Model Type:** MoE transformer (decoder-only), natively multimodal
+  (text and image input)
+- **Layer Layout:** Maverick alternates dense and MoE layers; each MoE layer
+  uses 128 routed experts plus a shared expert
+- **Long Context:** Scout's 10M-token window uses interleaved attention
+  layers without positional embeddings (iRoPE)
+- **Footprint:** Meta positions Scout as fitting on a single H100 GPU with
+  Int4 quantization
 
 **MoE Design:**
 
@@ -167,7 +166,8 @@ Output
 
 **Advantages over Dense Llama 3:**
 
-- **Inference Speed:** 2-3x faster inference for similar quality levels
+- **Inference Speed:** Per-token compute tracks the 17B active parameters,
+  not the 109B / 400B total
 - **Memory Efficiency:** Lower active parameter count per token
 - **Scalability:** Can scale to larger total parameter counts
 - **Specialization:** Experts can specialize for different domains/languages
@@ -206,7 +206,7 @@ use cases.
 **MoE Configuration (Qwen2.5-MoE):**
 
 | Model | Total Params | Active Params | Experts | Experts/Token |
-|-------|-------------|---------------|---------|---------------|
+| ------- | ------------- | --------------- | --------- | --------------- |
 | Qwen2.5-MoE-A2.7B | ~14B | 2.7B | 60 | 8 |
 | Qwen2.5-MoE-A14B | ~65B | 14B | 64 | 8 |
 
@@ -309,7 +309,7 @@ Attention Heads: 128 (16 KV heads with GQA)
 **Performance Characteristics:**
 
 | Metric | DeepSeek-V3 | GPT-4 | Notes |
-|--------|------------|-------|-------|
+| -------- | ------------ | ------- | ------- |
 | Active Params | 37B | ~1.7T (est.) | ~46x fewer active params |
 | Inference Speed | 3x faster | Baseline | At similar quality |
 | Memory per Token | 65% lower | Baseline | Due to sparse activation |
@@ -424,7 +424,7 @@ Generated Image
 **Specifications by Variant:**
 
 | Variant | Steps | Speed | Quality | License |
-|---------|-------|-------|---------|---------|
+| --------- | ------- | ------- | --------- | --------- |
 | Flux.1 [pro] | 50 | Slower | Highest | Proprietary (API) |
 | Flux.1 [dev] | 50 | Medium | High | Non-commercial |
 | Flux.1 [schnell] | 4 | Fast | Good | Apache 2.0 |
@@ -492,7 +492,7 @@ selecting the right model for your use case.
 ### Dense vs. MoE Comparison
 
 | Aspect | Dense (Llama 3) | MoE (DeepSeek-V3, Llama 4) |
-|--------|----------------|---------------------------|
+| -------- | ---------------- | --------------------------- |
 | **Active Parameters** | All parameters | 5-20% of total parameters |
 | **Inference Speed** | Baseline | 2-3x faster (same quality) |
 | **Memory per Token** | 100% | 35-40% |
@@ -540,15 +540,16 @@ selecting the right model for your use case.
 Based on public benchmarks and production deployments:
 
 | Model | Type | Active Params | Throughput (relative) | Latency (TTFT) |
-|-------|------|--------------|---------------------|---------------|
+| ------- | ------ | -------------- | --------------------- | --------------- |
 | Llama 3 8B | Dense | 8B | 1.0x | 50ms |
 | Llama 3 70B | Dense | 70B | 0.3x | 180ms |
-| Llama 4 (est.) | MoE | ~10B | 2.5x | 45ms |
+| Llama 4 Scout | MoE | 17B | - | - |
 | Qwen2.5-MoE-A2.7B | MoE | 2.7B | 3.0x | 35ms |
 | DeepSeek-V3 | MoE | 37B | 2.5x | 60ms |
 
 *Note: Throughput and latency are approximate and depend heavily on
-hardware, batch size, and workload characteristics.*
+hardware, batch size, and workload characteristics. The Llama 4 row used to
+carry pre-release estimates; measure Scout / Maverick on your own hardware.*
 
 ---
 
@@ -602,7 +603,7 @@ while keeping inference costs manageable.
 **Real-World Example:**
 
 | Model | Total Params | Active Params | Memory (FP16) | Inference Speed |
-|-------|-------------|---------------|---------------|----------------|
+| ------- | ------------- | --------------- | --------------- | ---------------- |
 | Dense GPT-4 (est.) | ~1.7T | ~1.7T | ~3.4TB | Baseline |
 | DeepSeek-V3 | 671B | 37B | ~1.3TB | 3x faster |
 | Quality | Comparable | Comparable | 62% less | - |
@@ -635,7 +636,7 @@ models, enabling faster iteration and lower training costs.
 **Training Speed Comparison:**
 
 | Model Type | FLOPs to Target Quality | Training Time | Cost |
-|------------|------------------------|---------------|------|
+| ------------ | ------------------------ | --------------- | ------ |
 | Dense | 1.0x (baseline) | 100 days | $10M |
 | MoE (similar total params) | 0.25x | 25 days | $2.5M |
 | MoE (4x total params) | 0.4x | 40 days | $4M (better quality) |
@@ -732,6 +733,7 @@ For detailed implementation guidance, see:
 ### Official Model Documentation
 
 - [Llama 3 Model Card](https://github.com/meta-llama/llama3)
+- [Llama 4 announcement (Meta AI)](https://ai.meta.com/blog/llama-4-multimodal-intelligence/)
 - [Qwen 3 Documentation](https://github.com/QwenLM/Qwen)
 - [DeepSeek-V3 Technical Report](https://github.com/deepseek-ai/DeepSeek-V3)
 - [Flux Model Repository](https://github.com/black-forest-labs/flux)

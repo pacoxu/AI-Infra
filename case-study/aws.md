@@ -1,8 +1,17 @@
+---
+status: Active
+maintainer: pacoxu
+last_updated: 2026-11-03
+tags: case-study, cloud-native, open-source, aws
+canonical_path: case-study/aws.md
+---
+
 # AWS 云原生开源案例（全景版）
 
 ## 一句话结论
 
-AWS 的云原生开源重心在 **EKS 发行与节点供给**：从发行版（EKS Distro / Anywhere）到弹性节点（Karpenter）、微虚机（Firecracker）、容器 OS（Bottlerocket）和镜像懒加载（SOCI），把「跑 Kubernetes 的那一层」开源出来。
+AWS 的云原生开源重心在 **EKS 发行与节点供给**：从发行版（EKS Distro / Anywhere）到弹性节点（Karpenter）、微虚机（Firecracker）、容器
+OS（Bottlerocket）和镜像懒加载（SOCI），把「跑 Kubernetes 的那一层」开源出来。
 
 ## 分层视角
 

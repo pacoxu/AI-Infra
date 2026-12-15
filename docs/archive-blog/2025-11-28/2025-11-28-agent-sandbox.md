@@ -1,3 +1,11 @@
+---
+status: Active
+maintainer: pacoxu
+date: 2025-11-28
+tags: kubernetes, agent-sandbox, sandbox, gvisor, kata, ai-agents
+canonical_path: docs/archive-blog/2025-11-28/2025-11-28-agent-sandbox.md
+---
+
 # Agent Sandbox: Secure AI Agents on Kubernetes
 
 > Agent Sandbox provides a secure, isolated, and efficient execution environment
@@ -151,7 +159,7 @@ spec:
 ### Comparison
 
 | Feature | gVisor | Kata Containers |
-|---------|--------|-----------------|
+| --------- | -------- | ----------------- |
 | Isolation | User-space kernel | Hardware virtualization |
 | Startup Time | Faster (~100ms) | Slower (~1-2s) |
 | Memory Overhead | Lower | Higher |
@@ -244,7 +252,7 @@ The project roadmap includes:
 - **GitHub Repository**:
   [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox)
 - **Documentation**: [agent-sandbox.sigs.k8s.io](https://agent-sandbox.sigs.k8s.io)
-- **Slack**: [#sig-apps](https://kubernetes.slack.com/messages/sig-apps)
+- **Slack**: [Join the Kubernetes workspace](https://www.kubernetes.dev/docs/comms/slack/) and open `#sig-apps`.
 - **Mailing List**:
   [sig-apps@kubernetes.io](https://groups.google.com/a/kubernetes.io/g/sig-apps)
 

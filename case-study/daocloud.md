@@ -1,3 +1,11 @@
+---
+status: Active
+maintainer: pacoxu
+last_updated: 2026-11-03
+tags: case-study, cloud-native, open-source, daocloud
+canonical_path: case-study/daocloud.md
+---
+
 # DaoCloud 云原生开源案例（Portfolio 全景版）
 
 ## 参考输入
@@ -157,7 +165,7 @@ flowchart TB
 - [kdoctor-io/kdoctor](https://github.com/kdoctor-io/kdoctor)（自）
 - [BaizeAI/kcover](https://github.com/BaizeAI/kcover)（自）
 - [DaoCloud/public-image-mirror](https://github.com/DaoCloud/public-image-mirror)（自）
-- [OpenCIDN/OpenCIDN](https://github.com/OpenCIDN/OpenCIDN)（自）
+- [OpenCIDN/ocimirror](https://github.com/OpenCIDN/ocimirror)（自）
 - [apache/skywalking](https://github.com/apache/skywalking)（参）
 - [open-telemetry](https://github.com/open-telemetry)（参）
 - [apolloconfig/apollo](https://github.com/apolloconfig/apollo)（参）

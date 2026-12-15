@@ -1,3 +1,11 @@
+---
+status: Active
+maintainer: pacoxu
+last_updated: 2026-11-03
+tags: case-study, cloud-native, open-source, nvidia, gpu
+canonical_path: case-study/nvidia.md
+---
+
 # NVIDIA 云原生开源案例（GPU-on-Kubernetes 全景版）
 
 ## 参考输入
@@ -8,7 +16,8 @@
 
 ## 一句话结论
 
-NVIDIA 在 Kubernetes 上的开源不是「几个 Operator」，而是一条从裸金属发现、节点准备、GPU 栈安装、调度运行，到观测、故障修复与升级退役的完整栈；公开盘点约 **70** 个组件（`github.com/NVIDIA` 833 个公开仓库中筛出），其中约 **21** 个是 GPU Operator operands。
+NVIDIA 在 Kubernetes 上的开源不是「几个 Operator」，而是一条从裸金属发现、节点准备、GPU 栈安装、调度运行，到观测、故障修复与升级退役的完整栈；
+公开盘点约 **70** 个组件（`github.com/NVIDIA` 833 个公开仓库中筛出），其中约 **21** 个是 GPU Operator operands。
 
 | 统计 | 数量 |
 | --- | --- |
@@ -276,14 +285,14 @@ Dynamo -> Grove -> KAI Scheduler -> GPU DRA Driver
 
 - [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes)
 - [containerd/containerd](https://github.com/containerd/containerd)
-- [ovn-org/ovn-kubernetes](https://github.com/ovn-org/ovn-kubernetes)
+- [ovn-kubernetes/ovn-kubernetes](https://github.com/ovn-kubernetes/ovn-kubernetes)
 
 ## 生态交叉项目入口
 
 - [llm-d/llm-d](https://github.com/llm-d/llm-d)
 - [matrixhub-ai/matrixhub](https://github.com/matrixhub-ai/matrixhub)
 - [Dynamo: Load Models from MatrixHub](https://docs.nvidia.com/dynamo/dev/kubernetes/model-deployment/model-loading/matrix-hub)
-- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/main/lib/bindings/kvbm/README.md)
+- [Dynamo KVBM README](https://github.com/ai-dynamo/dynamo/blob/v1.0.0/lib/bindings/kvbm/README.md)
 - [KVCR design overview](https://github.com/ai-dynamo/kvcr/blob/main/docs/design_overview.md)
 
 ## 延伸阅读

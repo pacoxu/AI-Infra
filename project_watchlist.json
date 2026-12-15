@@ -109,6 +109,10 @@
       "url": "https://github.com/internlm/lmdeploy"
     },
     {
+      "repo": "k8snetworkplumbingwg/multus-cni",
+      "url": "https://github.com/k8snetworkplumbingwg/multus-cni"
+    },
+    {
       "repo": "kagent-dev/kagent",
       "url": "https://github.com/kagent-dev/kagent"
     },
@@ -213,6 +217,10 @@
       "url": "https://github.com/lmcache/lmcache"
     },
     {
+      "repo": "loft-sh/vcluster",
+      "url": "https://github.com/loft-sh/vcluster"
+    },
+    {
       "repo": "milvus-io/milvus",
       "url": "https://github.com/milvus-io/milvus"
     },
@@ -229,8 +237,16 @@
       "url": "https://github.com/netflix/metaflow"
     },
     {
+      "repo": "nvidia/enroot",
+      "url": "https://github.com/NVIDIA/enroot"
+    },
+    {
       "repo": "nvidia/gpu-operator",
       "url": "https://github.com/NVIDIA/gpu-operator"
+    },
+    {
+      "repo": "nvidia/pyxis",
+      "url": "https://github.com/NVIDIA/pyxis"
     },
     {
       "repo": "ollama/ollama",
@@ -239,6 +255,10 @@
     {
       "repo": "open-compass/opencompass",
       "url": "https://github.com/open-compass/opencompass"
+    },
+    {
+      "repo": "opencost/opencost",
+      "url": "https://github.com/opencost/opencost"
     },
     {
       "repo": "openlit/openlit",
@@ -295,6 +315,10 @@
     {
       "repo": "sgl-project/sglang",
       "url": "https://github.com/sgl-project/sglang"
+    },
+    {
+      "repo": "slinkyproject/slurm-operator",
+      "url": "https://github.com/SlinkyProject/slurm-operator"
     },
     {
       "repo": "theagentrouter/agent-router",

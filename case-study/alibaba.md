@@ -1,8 +1,17 @@
+---
+status: Active
+maintainer: pacoxu
+last_updated: 2026-11-03
+tags: case-study, cloud-native, open-source, alibaba
+canonical_path: case-study/alibaba.md
+---
+
 # 阿里巴巴（Alibaba）云原生开源案例（全景版）
 
 ## 一句话结论
 
-阿里云原生开源横跨 **网关（Higress）、应用交付（KubeVela / OpenKruise）、混部调度（Koordinator）、边缘（OpenYurt）、安全运行时（Kata）与数据分发（Fluid / Dragonfly）**；AI 侧以 SGLang / RBG 补齐推理引擎与批路由。
+阿里云原生开源横跨 **网关（Higress）、应用交付（KubeVela / OpenKruise）、混部调度（Koordinator）、边缘（OpenYurt）、
+安全运行时（Kata）与数据分发（Fluid / Dragonfly）**；AI 侧以 SGLang / RBG 补齐推理引擎与批路由。
 
 ## 重点整理
 
@@ -85,7 +94,7 @@ flowchart TB
 
 ## 发起/主导项目（代表）
 
-- [alibaba/higress](https://github.com/alibaba/higress)
+- [higress-group/higress](https://github.com/higress-group/higress)
 - [openyurtio/openyurt](https://github.com/openyurtio/openyurt)
 - [kata-containers/kata-containers](https://github.com/kata-containers/kata-containers)
 - [koordinator-sh/koordinator](https://github.com/koordinator-sh/koordinator)

@@ -1,7 +1,7 @@
 ---
 status: Active
 maintainer: pacoxu
-last_updated: 2026-08-25
+last_updated: 2026-12-12
 tags: kubernetes, dra, resource-allocation, device-management, topology
 canonical_path: docs/kubernetes/dra.md
 ---
@@ -194,10 +194,8 @@ lifecycle management.
 - **Device Attributes Downward API (KEP-5304)**: carries driver-generated
   metadata such as PCI addresses or MACs into containers through CDI metadata.
 
-The v1.37 release materials are not fully consistent yet for **Resource Health
-Status (KEP-4680)**: the release branch still marks it Beta and enabled by
-default, while a release announcement draft listed it as Stable. Verify the
-final v1.37 CHANGELOG and feature-gate definitions before documenting it as GA.
+**Resource Health Status (KEP-4680)** is Beta and enabled by default in the
+[v1.37.4 feature gates](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/features/kube_features.go).
 
 ### DRA + Workload-Aware Scheduling
 
@@ -217,11 +215,24 @@ The two main gates remain opt-in in v1.37:
 See [Kubernetes v1.37 DRA and WAS release notes](./sig-release/v1.37/release.md)
 for the complete gate matrix, upgrade risks, and recommended rollout order.
 
+### What changes in the v1.38 release candidate
+
+The [v1.38.0-rc.1 gate definitions](https://github.com/kubernetes/kubernetes/blob/v1.38.0-rc.1/pkg/features/kube_features.go)
+mark `DRAPartitionableDevices` and `DRADeviceBindingConditions` GA and locked on.
+`DRAConsumableCapacity` and `DRAFractionalCapacityRange` are also marked GA and default on,
+but are not locked on in this candidate. `DRAListTypeAttributes` is Beta and defaults on;
+`DRAPreemption` is Alpha and defaults off. These are API stages, not evidence that a
+particular GPU/NIC driver implements the corresponding behavior.
+
 ## Topology Management with DRA
 
 DRA enables sophisticated topology-aware scheduling through device attributes
 and constraints. This is essential for AI workloads that require GPU + NIC
 coordination on the same PCIe fabric.
+
+A matching `resource.kubernetes.io/numaNode` is not proof of a shared PCIe root or peer-to-peer DMA.
+The [GPU/NIC locality experiment](https://github.com/pacoxu/AI-Infra/issues/438) calls for recording the
+driver attributes, physical topology and measured communication performance alongside the claim outcome.
 
 ### How DRA Handles Topology
 

@@ -375,6 +375,7 @@ Workload uses `ResourceClaimTemplate` with `deviceClassName` from
 - [#258 — GPU sandbox matrix (Kata, MIG, VM)](https://github.com/pacoxu/AI-Infra/issues/258)
 - [KubeCon China 2026 schedule](https://www.lfopensource.cn/kubecon-cloudnativecon-openinfra-summit-pytorch-conference-china/program/schedule/)
 - [Project-HAMi](https://github.com/Project-HAMi/HAMi)
+- [Kueue and HAMi integration example](https://github.com/ForceInjection/AI-fundamentals/blob/main/04_cloud_native_ai_platform/k8s/03_kueue_hami_integration.md)
 - [MIG vs vGPU — cold start perspective](../blog/2026-04-06/2026-04-06-gpu-pod-cold-start-optimization_zh.md#mig-与-vgpu-不是一回事)
 
 ---

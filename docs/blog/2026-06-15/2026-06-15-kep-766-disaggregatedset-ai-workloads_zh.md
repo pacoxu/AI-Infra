@@ -274,7 +274,8 @@ LWS，但日常判断不再需要从一组无关对象里还原拓扑。
 - `AIBrix`、`Kthena`、`KServe + llm-d`：更接近平台或 serving stack，覆盖入口、路由、可观测、扩缩、模型治理或调度集成。
 
 所以它们不是简单替代关系。已经采用 LWS 和 llm-d 路线的团队，会更自然地关注
-`DisaggregatedSet`。如果团队需要跨 backend 的通用 role abstraction，`RBG` 可能更适合。如果团队希望平台直接处理更多路由、autoscaling 和硬件拓扑策略，则应该继续看 AIBrix、Kthena、Dynamo/Grove 或 KServe 这类更高层方案。
+`DisaggregatedSet`。如果团队需要跨 backend 的通用 role abstraction，`RBG` 可能更适合。如果团队希望平台直接处理更多路由、autoscaling 和硬件拓扑策略，
+则应该继续看 AIBrix、Kthena、Dynamo/Grove 或 KServe 这类更高层方案。
 
 ## 7. 实践建议
 
@@ -294,7 +295,8 @@ LWS，但日常判断不再需要从一组无关对象里还原拓扑。
 - 强依赖 service mesh 或 ingress 级流量切分
 - 需要平台统一处理模型发布、灰度策略、SLO、成本和租户治理
 
-一句话总结：`DisaggregatedSet` 把 LWS 从“能表达单个 leader-worker group”推进到“能表达一个由多个 LWS 组成的分离式推理服务”。它不是 AI inference 平台的终点，但很可能成为 LWS 路线里重要的底层积木。
+一句话总结：`DisaggregatedSet` 把 LWS 从“能表达单个 leader-worker group”推进到“能表达一个由多个 LWS 组成的分离式推理服务”。
+它不是 AI inference 平台的终点，但很可能成为 LWS 路线里重要的底层积木。
 
 ## 事实校对
 

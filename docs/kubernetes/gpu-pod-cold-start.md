@@ -16,6 +16,7 @@ providers.
 ## Related 2026 Deep Dive
 
 - [GPU Pod 冷启动优化：AI 工作负载的性能突破 (Chinese)](../blog/2026-04-06/2026-04-06-gpu-pod-cold-start-optimization_zh.md)
+- [KCD Hangzhou 2026 Serving 专场：镜像、权重、GPU 状态的冷启动 (Chinese)](../inference/kcd-hangzhou-2026-serving-zh.md)
 
 ## Editable GPU Pod Startup Flow (Critical Path)
 
@@ -948,7 +949,7 @@ The most effective approach often combines multiple strategies:
 ### Strategy Matrix
 
 | Workload Type | Primary Strategy | Secondary Strategy | Tertiary |
-|---------------|------------------|-------------------|----------|
+| --------------- | ------------------ | ------------------- | ---------- |
 | High QPS, latency-critical | Pre-warmed pools | Faster format | — |
 | Moderate QPS, cost-sensitive | Faster format | Lazy loading | Warm pool |
 | Low QPS, bursty traffic | Lazy loading | Faster format | — |
@@ -1172,7 +1173,7 @@ Cost Metrics:
 - [GKE Agent Sandbox: Strong Guardrails for Agentic AI on Kubernetes](https://cloud.google.com/blog/products/containers-kubernetes/agentic-ai-on-kubernetes-and-gke)
 - [Run:ai Model Streamer on GKE](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/run-ai-model-streamer?hl=zh-cn)
 - [vLLM: High-throughput LLM Inference](https://github.com/vllm-project/vllm)
-- [Safetensors: Safe Tensor Serialization](https://github.com/huggingface/safetensors)
+- [Safetensors: Safe Tensor Serialization](https://github.com/safetensors/safetensors)
 
 ### Related Documentation
 
